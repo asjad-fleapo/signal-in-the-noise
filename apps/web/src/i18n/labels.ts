@@ -94,7 +94,6 @@ export const KIT_COPY = {
   backtestAria: { en: "Backtest figure, not a live track record", hi: "बैकटेस्ट का आँकड़ा, असली रिकॉर्ड नहीं" },
   liveAria: { en: "Measured live", hi: "असल में मापा गया" },
   fullStop: { en: ".", hi: "।" },
-  kitTitle: { en: "Dost component sheet", hi: "दोस्त कंपोनेंट शीट" },
   kitIntro: {
     en: "Every screen is built from these pieces. The values below are samples for this sheet only.",
     hi: "हर स्क्रीन इन्हीं टुकड़ों से बनी है। नीचे के आँकड़े सिर्फ़ इस शीट के नमूने हैं।",

@@ -20,7 +20,7 @@ const BANNED = /buy|sell|guaranteed/i;
 describe("KitSheet", () => {
   it("shows every kit component", () => {
     const { container } = renderKit();
-    expect(screen.getByRole("heading", { level: 1, name: "Dost component sheet" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Component kit" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "62 of 100 dots filled" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "54 of 100 dots filled, was 62" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "49 of 100 dots filled, was 47" })).toBeInTheDocument();
@@ -95,7 +95,7 @@ describe("KitSheet", () => {
 
   it("switches its own words to Hindi", () => {
     renderKit("hi");
-    expect(screen.getByRole("heading", { level: 1, name: "दोस्त कंपोनेंट शीट" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "कंपोनेंट किट" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "मॉडल खोलें" })).toBeInTheDocument();
     expect(screen.getByText("सबसे बड़ा एक शेयर")).toBeInTheDocument();
   });
