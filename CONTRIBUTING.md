@@ -43,6 +43,8 @@ All commands run from the repository root.
 | An outside data source | `data/<source>.py`, returning typed dicts and raising on failure | `tests/data/`, with the network mocked |
 | Tables or queries | `store/` | `tests/store/` |
 | Agents, citations, guardrails, portfolio, explain logic | the package of that name | the matching `tests/<package>/` folder |
+| A new domain area (forecast, feed, shock) | a new package `app/<area>/` whose `__init__.py` docstring states what it owns | `tests/<area>/` |
+| A one-off script (demo reset) | `apps/api/scripts/` | `tests/scripts/` |
 | A setting | `core/config.py` (`Settings`) and `apps/api/.env.example` | `tests/core/test_config.py` |
 
 Routers stay thin. Errors the client can act on are raised as `ApiError(status, code, detail)` with a `code` from the contract.

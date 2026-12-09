@@ -66,7 +66,7 @@ flowchart TB
 | `app/store/` | Schema, connections, the append-only forecast ledger, a kv table | Business rules beyond integrity constraints |
 | `app/domain/` | Pydantic models that mirror `apps/web/src/types.ts` field for field | Logic |
 | `app/core/` | `Settings` (every environment variable, typed, read once) and `ApiError` | Import from other layers |
-| `app/agents/`, `citations/`, `guardrails/`, `portfolio/`, `explain/` | The research pipeline, receipts, trust and injection checks, paper portfolio and plain-language text, as their phases land | |
+| `app/agents/`, `citations/`, `guardrails/`, `portfolio/`, `explain/` | The research pipeline, receipts, trust and injection checks, paper portfolio and plain-language text, as their phases land. Later areas (`forecast/`, `feed/`, `shock/`) get packages of their own beside these. | |
 
 ### Request flow: `GET /api/market`
 
