@@ -1,5 +1,5 @@
-import { useLang } from "../../i18n";
-import { Icon } from "../ui/Sprite";
+import { useLang } from "@/i18n";
+import { Icon } from "@/components/ui/Sprite";
 
 /** Always visible, never dismissible (spec 00, Guardrails). */
 export default function GuardrailFooter() {

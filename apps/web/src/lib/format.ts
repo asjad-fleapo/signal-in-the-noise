@@ -1,4 +1,4 @@
-import type { Lang } from "../types";
+import type { Lang } from "@/types";
 
 /** Display formatting for money, numbers, chances and IST dates. Latin digits in both languages. */
 

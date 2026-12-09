@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { apiGet } from "../api";
-import type { MarketStrip } from "../types";
+import { apiGet } from "@/lib/api";
+import type { MarketStrip } from "@/types";
 
-const POLL_MS = 60_000;
+/** How often the strip refreshes. The API caches for 60 s in market hours, so polling faster gains nothing. */
+export const POLL_MS = 60_000;
 
 export interface MarketState {
   data: MarketStrip | null;

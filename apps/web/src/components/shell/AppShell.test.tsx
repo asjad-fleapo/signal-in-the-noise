@@ -1,12 +1,13 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { describe, expect, it } from "vitest";
-import en from "../../i18n/en";
-import hi from "../../i18n/hi";
-import { LangProvider } from "../../i18n";
-import { MARKET_STRIP, jsonResponse, mockFetch } from "../../test/fixtures";
+import { describe, expect, it, vi } from "vitest";
+import en from "@/i18n/en";
+import hi from "@/i18n/hi";
+import { LangProvider } from "@/i18n";
+import { FEED, MARKET_STRIP, PORTFOLIO, RUN, jsonResponse, mockFetch } from "@/test/fixtures";
 import AppShell from "./AppShell";
+import { useShellData } from "./ShellData";
 
 function renderShell(path = "/") {
   return render(
@@ -81,10 +82,62 @@ describe("AppShell", () => {
     expect(screen.getByText(en["side.notStarted"])).toBeInTheDocument();
   });
 
-  it("marks the active nav section from the path", () => {
+  it.each([
+    ["/", "home"],
+    ["/research/TCS", "research"],
+    ["/sources/S1", "research"],
+    ["/report-card", "report"],
+    ["/news", "news"],
+    ["/shock/sh-1", "shock"],
+    ["/portfolio/what-if", "portfolio"],
+    ["/explain/TCS", "explain"],
+    ["/behind", "behind"],
+    ["/welcome", ""],
+  ])("marks %s as nav section '%s'", (path, key) => {
     mockFetch({});
-    renderShell("/research/TCS");
-    expect(document.body.dataset.active).toBe("research");
+    renderShell(path);
+    expect(document.body.dataset.active).toBe(key);
+  });
+
+  it("shows skeletons while the shell data loads", () => {
+    mockFetch({});
+    const { container } = renderShell();
+    expect(container.querySelectorAll(".sk").length).toBeGreaterThan(0);
+  });
+
+  it("fills the sidebar from the last run, the portfolio and the feed", async () => {
+    mockFetch({
+      "/api/market": () => jsonResponse(MARKET_STRIP),
+      "/api/runs/latest": () => jsonResponse(RUN),
+      "/api/portfolio": () => jsonResponse(PORTFOLIO),
+      "/api/feed?limit=1": () => jsonResponse(FEED),
+    });
+    renderShell();
+    expect(await screen.findByText("#7 · 9 Dec, 09:36 IST")).toBeInTheDocument();
+    expect(screen.getByText("40 of 40 stocks · ₹186 · 6 min 40 s")).toBeInTheDocument();
+    expect(screen.getByText("₹10,01,240")).toBeInTheDocument();
+    expect(screen.getByText("+0.12% · day 3 · not real money")).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: en["nav.aria"] });
+    expect(within(nav).getByRole("link", { name: new RegExp(`^${en["nav.news"]}\\s*3$`) })).toBeInTheDocument();
+  });
+
+  it("shows when the market is open and how delayed prices are", async () => {
+    mockFetch({ "/api/market": () => jsonResponse({ ...MARKET_STRIP, market_open: true, delayed_minutes: 15 }) });
+    renderShell();
+    expect(await screen.findByText(/market open · 15 min delayed/)).toBeInTheDocument();
+  });
+
+  it("leaves out the day change when an index has none", async () => {
+    mockFetch({
+      "/api/market": () =>
+        jsonResponse({
+          ...MARKET_STRIP,
+          indices: [{ key: "NIFTY50", label: "NIFTY 50", value: 26142.35, change_pct: null }],
+        }),
+    });
+    renderShell();
+    expect(await screen.findByText("26,142.35")).toBeInTheDocument();
+    expect(screen.queryByText(/▲|▼/)).not.toBeInTheDocument();
   });
 
   it("switches the chrome to Hindi from the top bar", async () => {
@@ -95,5 +148,18 @@ describe("AppShell", () => {
       expect(screen.getByRole("link", { name: hi["nav.home"] })).toBeInTheDocument();
     });
     expect(screen.getByRole("button", { name: "हिं" })).toHaveAttribute("aria-pressed", "true");
+
+    await userEvent.click(screen.getByRole("button", { name: "EN" }));
+    expect(screen.getByRole("link", { name: en["nav.home"] })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("throws a clear error when shell parts are used outside the provider", () => {
+    function Orphan() {
+      useShellData();
+      return null;
+    }
+    vi.spyOn(console, "error").mockImplementation(() => undefined); // React logs the thrown error
+    expect(() => render(<Orphan />)).toThrow(/ShellDataProvider/);
   });
 });

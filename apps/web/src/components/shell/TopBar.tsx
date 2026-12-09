@@ -1,6 +1,6 @@
-import { useLang } from "../../i18n";
-import { istShort, num, pct } from "../../lib/format";
-import { Icon } from "../ui/Sprite";
+import { useLang } from "@/i18n";
+import { istShort, num, pct } from "@/lib/format";
+import { Icon } from "@/components/ui/Sprite";
 import { useShellData } from "./ShellData";
 
 /** Indices whose day change is shown; VIX and USD/INR show the level only. */
@@ -58,6 +58,7 @@ export default function TopBar() {
       <div className="ml-auto flex items-center gap-2.5">
         <div className="seg !rounded-xl !p-[3px]" role="group" aria-label={t("top.langAria")}>
           <button
+            type="button"
             className="lang-en !py-1.5 !px-3 !text-[13px] !rounded-[9px] !bg-transparent !shadow-none"
             aria-pressed={lang === "en"}
             onClick={() => setLang("en")}
@@ -65,6 +66,7 @@ export default function TopBar() {
             EN
           </button>
           <button
+            type="button"
             className="lang-hi deva !py-1.5 !px-3 !text-[13px] !rounded-[9px] !bg-transparent !shadow-none"
             aria-pressed={lang === "hi"}
             onClick={() => setLang("hi")}

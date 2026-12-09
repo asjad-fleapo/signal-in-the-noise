@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router";
-import { useLang, type StringKey } from "../i18n";
-import { setLastTicker } from "../lib/lastTicker";
+import { useLang, type StringKey } from "@/i18n";
+import { setLastTicker } from "@/lib/lastTicker";
 
 interface Props {
   title: StringKey;

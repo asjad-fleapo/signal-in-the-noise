@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router";
-import Sprite from "../ui/Sprite";
+import Sprite from "@/components/ui/Sprite";
 import GuardrailFooter from "./GuardrailFooter";
 import { ShellDataProvider } from "./ShellData";
 import Sidebar, { type NavKey } from "./Sidebar";

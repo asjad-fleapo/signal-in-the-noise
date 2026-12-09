@@ -1,5 +1,5 @@
 /** Thin fetch wrapper for the FastAPI service. Errors always arrive as `ApiError` with a contract `code`. */
-import type { ApiErrorBody } from "./types";
+import type { ApiErrorBody } from "@/types";
 
 const DEFAULT_API_URL = "http://localhost:8000";
 

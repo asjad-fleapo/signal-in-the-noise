@@ -1,8 +1,8 @@
 import { NavLink } from "react-router";
-import { useLang, type StringKey } from "../../i18n";
-import { duration, inr, istShort, pct } from "../../lib/format";
-import { lastTicker } from "../../lib/lastTicker";
-import { Icon } from "../ui/Sprite";
+import { useLang, type StringKey } from "@/i18n";
+import { duration, inr, istShort, pct } from "@/lib/format";
+import { lastTicker } from "@/lib/lastTicker";
+import { Icon } from "@/components/ui/Sprite";
 import { useShellData } from "./ShellData";
 
 export type NavKey = "home" | "research" | "report" | "news" | "shock" | "portfolio" | "explain" | "behind";

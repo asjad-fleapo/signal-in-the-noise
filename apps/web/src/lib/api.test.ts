@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { API_URL, ApiError, NETWORK_ERROR_CODE, apiGet } from "./api";
-import { jsonResponse } from "./test/fixtures";
+import { jsonResponse } from "@/test/fixtures";
 
 function stubFetch(impl: () => Promise<Response>) {
   const fn = vi.fn(impl);

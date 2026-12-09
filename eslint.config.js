@@ -9,7 +9,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "**/node_modules/**", "apps/api/**", "design/**"] },
+  { ignores: ["**/dist/**", "**/coverage/**", "**/node_modules/**", "apps/api/**", "design/**"] },
   {
     files: ["apps/web/**/*.{ts,tsx}"],
     extends: [
@@ -40,14 +40,6 @@ export default tseslint.config(
       ],
       "@typescript-eslint/no-confusing-void-expression": ["error", { ignoreArrowShorthand: true }],
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
-    },
-  },
-  {
-    // Tests may use non-null assertions and loose mocks.
-    files: ["apps/web/**/*.test.{ts,tsx}", "apps/web/src/test/**"],
-    rules: {
-      "@typescript-eslint/no-non-null-assertion": "off",
-      "@typescript-eslint/require-await": "off",
     },
   },
 );

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { apiGet } from "../../api";
-import { useMarket } from "../../hooks/useMarket";
-import type { FeedResponse, MarketStrip, Portfolio, Run } from "../../types";
+import { apiGet } from "@/lib/api";
+import { useMarket } from "@/features/market/useMarket";
+import type { FeedResponse, MarketStrip, Portfolio, Run } from "@/types";
 
 interface ShellData {
   market: { data: MarketStrip | null; error: string | null; loading: boolean };

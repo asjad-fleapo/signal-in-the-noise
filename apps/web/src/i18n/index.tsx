@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { Lang } from "../types";
+import type { Lang } from "@/types";
 import en, { type StringKey } from "./en";
 import hi from "./hi";
 

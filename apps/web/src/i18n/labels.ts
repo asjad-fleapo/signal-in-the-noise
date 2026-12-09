@@ -1,5 +1,5 @@
 // Single source for trust + support labels (spec 00, Logic 1).
-import type { Lang, Support, Trust } from "../types";
+import type { Lang, Support, Trust } from "@/types";
 
 export const TRUST_LABELS: Record<Trust, { icon: string; tone: string; label: Record<Lang, string> }> = {
   verified: { icon: "i-check", tone: "tb-ok", label: { en: "Checked & true", hi: "जाँचा, सही है" } },

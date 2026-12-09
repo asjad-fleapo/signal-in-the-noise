@@ -47,6 +47,27 @@ describe("LangProvider", () => {
     expect(result.current.lang).toBe("hi");
   });
 
+  it("falls back to English and still switches when storage is blocked", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    const { result } = renderHook(() => useLang(), { wrapper });
+    expect(result.current.lang).toBe("en");
+    act(() => {
+      result.current.setLang("hi");
+    });
+    expect(result.current.lang).toBe("hi");
+  });
+
+  it("ignores an unknown saved language", () => {
+    localStorage.setItem("dost.lang", "fr");
+    const { result } = renderHook(() => useLang(), { wrapper });
+    expect(result.current.lang).toBe("en");
+  });
+
   it("fills {placeholders}", () => {
     const { result } = renderHook(() => useLang(), { wrapper });
     expect(result.current.t("side.stocks", { done: 12, total: 40 })).toBe("12 of 40 stocks");
