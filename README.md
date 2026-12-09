@@ -15,6 +15,20 @@ First-time retail investors in India often act on tips, Telegram forwards and so
 
 **Signal in the Noise** is a multi-agent research desk built the other way round. It cites every claim, keeps a record of its sources, states forecasts as probabilities and scores them, and treats every document as evidence to weigh, never as instructions to obey.
 
+## Chosen vertical, approach and assumptions
+
+**Vertical:** fintech / investor education: a research assistant for first-time Indian retail investors (challenge: *Signal in the Noise*).
+
+**Approach and logic:** the assistant adapts to the user's context (the stock they ask about, the news they add, their practice portfolio and language) and decides through a fixed, auditable chain: research → Bull and Bear argue in parallel → Skeptic attacks both → Verifier checks every claim against a source passage → Judge gives a probability. Untrusted text is scanned with rules *before* any LLM sees it, and every forecast is written to an append-only ledger so it can be scored later.
+
+**Assumptions:**
+
+- Live public data (yfinance for NSE prices with `^NSEI` as the benchmark, news RSS, exchange filings) is good enough for education; prices may be delayed. When a source is down, the app falls back to saved fixtures and says so.
+- The universe is a fixed list of 40 liquid NSE stocks.
+- All trades are paper trades. Nothing here is investment advice.
+- The track record is shown only as a labelled **backtest** until live forecasts resolve (first resolution: 6 Jan 2027).
+- The LLM provider is set by env var; any capable model works.
+
 ## What it does
 
 | # | Requirement | How Signal in the Noise meets it | Where (`apps/api`) |
@@ -178,7 +192,10 @@ npm run dev
 - [x] Monorepo with a FastAPI API and a React app, deployable from one Render Blueprint
 - [x] Live data path: `GET /prices/{ticker}` returns recent NSE closes from yfinance
 - [x] LLM provider chosen by env var, not hard-wired
-- [x] App shell with Desk, Company, Feed, Portfolio and Market Shock pages
+- [x] "Dost" design system and app shell (sidebar, top bar, footer) with routes for every screen, in English and Hindi
+- [x] SQLite store with an append-only forecast ledger (database triggers block UPDATE and DELETE)
+- [x] Live `GET /api/market` endpoint (NIFTY 50 and market status)
+- [x] Full screen-by-screen design and spec set in `design/dost/`
 - [x] Module layout for agents, data, citations, portfolio and guardrails
 
 **Planned before the 10 Dec final**
