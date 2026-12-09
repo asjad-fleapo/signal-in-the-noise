@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal in the Noise — Design directions</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-stone-100 text-stone-900">
+<main class="max-w-6xl mx-auto px-6 py-12">
+  <p class="text-xs font-semibold tracking-widest uppercase text-stone-500">Signal in the Noise · design review</p>
+  <h1 class="text-4xl font-bold mt-2">Three design directions</h1>
+  <p class="mt-3 text-stone-600 max-w-2xl">Each direction covers the Desk, Company research and the Market Shock flow at high fidelity, and the Source viewer, Feed &amp; trust, Paper portfolio and Explain mode at lower fidelity. All three use the same sample data (HDFC Bank, RBI rate-hike shock, Reliance fraud rumour, TCS injected PDF) so they compare like for like.</p>
+
+  <div class="grid md:grid-cols-3 gap-5 mt-10">
+    <a href="a-editorial.html" class="group block rounded-xl overflow-hidden border border-stone-300 bg-[#FAF7F2] hover:shadow-lg transition">
+      <div class="h-28 flex items-end p-5 border-b border-stone-300" style="font-family:Georgia,serif">
+        <span class="text-3xl">The Research Note</span>
+      </div>
+      <div class="p-5 text-sm text-stone-700">
+        <p class="font-semibold text-stone-900">A · Calm, editorial, trust-first</p>
+        <p class="mt-1">A newspaper-style research note: serif headlines, footnote citations, lots of white space.</p>
+        <p class="mt-3 text-teal-800 font-medium group-hover:underline">Open direction A →</p>
+      </div>
+    </a>
+    <a href="b-terminal.html" class="group block rounded-xl overflow-hidden border border-slate-800 bg-[#0A0D12] text-slate-300 hover:shadow-lg transition">
+      <div class="h-28 flex items-end p-5 border-b border-slate-800 font-mono">
+        <span class="text-2xl text-amber-400">Signal Terminal_</span>
+      </div>
+      <div class="p-5 text-sm">
+        <p class="font-semibold text-slate-100">B · Dense terminal, dark mode</p>
+        <p class="mt-1">A trading desk crossed with an agent console: live logs, gauges and diff views.</p>
+        <p class="mt-3 text-amber-400 font-medium group-hover:underline">Open direction B →</p>
+      </div>
+    </a>
+    <a href="c-conversational.html" class="group block rounded-xl overflow-hidden border border-orange-200 bg-[#FFFBF5] hover:shadow-lg transition">
+      <div class="h-28 flex items-end p-5 border-b border-orange-200">
+        <span class="text-3xl font-bold text-indigo-600">Dost</span>
+      </div>
+      <div class="p-5 text-sm text-stone-700">
+        <p class="font-semibold text-stone-900">C · Friendly, conversational, mobile-first</p>
+        <p class="mt-1">An AI analyst friend: agent characters in chat bubbles, "62 in 100" dot grids, Hindi and voice.</p>
+        <p class="mt-3 text-indigo-600 font-medium group-hover:underline">Open direction C →</p>
+      </div>
+    </a>
+  </div>
+
+  <h2 class="text-2xl font-bold mt-14">How they compare</h2>
+  <div class="mt-4 overflow-x-auto rounded-xl border border-stone-300 bg-white">
+    <table class="w-full text-sm">
+      <thead class="bg-stone-50 text-left text-stone-500">
+        <tr><th class="p-4 font-semibold">Criterion</th><th class="p-4 font-semibold">A · Research Note</th><th class="p-4 font-semibold">B · Signal Terminal</th><th class="p-4 font-semibold">C · Dost</th></tr>
+      </thead>
+      <tbody class="divide-y divide-stone-200 align-top">
+        <tr>
+          <td class="p-4 font-semibold">Clarity for beginners</td>
+          <td class="p-4"><b>High.</b> Reads like an article; footnotes make sources feel natural. Some finance vocabulary remains.</td>
+          <td class="p-4"><b>Low.</b> Dense panels and reason codes intimidate first-time investors; Explain mode carries the load.</td>
+          <td class="p-4"><b>Highest.</b> Plain language, "62 in 100" visuals, characters, Hindi and voice built in.</td>
+        </tr>
+        <tr>
+          <td class="p-4 font-semibold">Demo impact for judges</td>
+          <td class="p-4"><b>Medium-high.</b> Feels credible and rigorous; less visible "machine at work".</td>
+          <td class="p-4"><b>Highest.</b> Streaming agent logs, verify checks and a code-style diff make the shock moment dramatic; projector mode.</td>
+          <td class="p-4"><b>High.</b> Very memorable and on-brief for the target user; phone frames need the projector view to read at distance.</td>
+        </tr>
+        <tr>
+          <td class="p-4 font-semibold">Build effort (React + Tailwind, 2 days)</td>
+          <td class="p-4"><b>Low-medium.</b> Mostly typography and layout; few custom widgets.</td>
+          <td class="p-4"><b>Medium-high.</b> Many panels, gauges, sparklines and a streaming log to wire to the API.</td>
+          <td class="p-4"><b>Medium.</b> Chat UI and dot grid are simple; needs a desktop layout for judging and Hindi copy.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-4 text-sm text-stone-600"><b>Possible mix:</b> B's shock-flow pipeline and diff for the live judging moment, A's citation footnotes and thesis layout for research pages, and C's Explain mode (dot grid, Hindi, voice) for beginners.</p>
+
+  <footer class="mt-14 pt-6 border-t border-stone-300 text-xs text-stone-500">
+    Education, not investment advice. Signal in the Noise is not a SEBI-registered adviser. All trades are paper trades. Forecasts are probabilities, not promises — past performance does not guarantee future returns. All figures on these pages are illustrative sample data.
+  </footer>
+</main>
+</body>
+</html>
