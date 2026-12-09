@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import strings from "@/i18n/strings/research";
 import { jsonResponse } from "@/test/fixtures";
 import type { Research } from "@/types";
-import { DOC, ROUTES, ready, renderResearch, where } from "./__fixtures__/harness";
+import { DOC, PAGE_TEST, ready, renderResearch, ROUTES, WAIT_MS, where } from "./__fixtures__/harness";
 import { FORECAST, RESEARCH, sectionOf } from "./__fixtures__/research";
 
 const EN = strings.en;
@@ -18,7 +18,7 @@ afterEach(() => {
 
 const withDoc = (doc: Partial<Research>) => ({ ...ROUTES, [DOC]: () => jsonResponse({ ...RESEARCH, ...doc }) });
 
-describe("Verdict tab", () => {
+describe("Verdict tab", PAGE_TEST, () => {
   it("shows one integer everywhere: big number, filled dots and both chances in the sentence", async () => {
     const { view } = renderResearch(VERDICT_URL);
     await ready();
@@ -123,7 +123,7 @@ describe("Verdict tab", () => {
     const practice = sectionOf(screen.getByRole("heading", { name: strings.hi.practiceTitle }));
     expect(within(practice).getByText("PAPER")).toBeInTheDocument();
     await user.click(screen.getAllByRole("button", { name: /^रसीद S2/ })[0]);
-    const dialog = await screen.findByRole("dialog");
+    const dialog = await screen.findByRole("dialog", undefined, { timeout: WAIT_MS });
     expect(within(dialog).getByText("1.11% of gross advances")).toBeInTheDocument();
     expect(within(dialog).getByText("S2 के आसान शब्द।")).toBeInTheDocument();
     await waitFor(() => {

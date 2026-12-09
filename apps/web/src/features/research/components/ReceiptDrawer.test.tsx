@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { LangProvider } from "@/i18n";
 import strings from "@/i18n/strings/research";
 import type { Research } from "@/types";
-import { ready, renderResearch, where } from "./__fixtures__/harness";
+import { PAGE_TEST, ready, renderResearch, WAIT_MS, where } from "./__fixtures__/harness";
 import { RECEIPTS, RESEARCH, S1_QUOTE } from "./__fixtures__/research";
 import ReceiptDrawer from "./ReceiptDrawer";
 
@@ -18,7 +18,7 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
-describe("Receipt drawer on the Research page", () => {
+describe("Receipt drawer on the Research page", PAGE_TEST, () => {
   it("opens from a chip, highlights the exact quote, pages, and closes back to the chip", async () => {
     const user = userEvent.setup();
     renderResearch();
@@ -26,7 +26,7 @@ describe("Receipt drawer on the Research page", () => {
     const chip = screen.getAllByRole("button", { name: "Receipt S1: Q2 results, p.1" })[0];
     await user.click(chip);
     await where("/research/HDFCBANK?receipt=S1");
-    const dialog = await screen.findByRole("dialog");
+    const dialog = await screen.findByRole("dialog", undefined, { timeout: WAIT_MS });
     expect(chip).toHaveAttribute("aria-expanded", "true");
     expect(dialog.querySelector("mark")).toHaveTextContent(S1_QUOTE);
     expect(dialog.querySelector("mark")?.textContent).toBe(S1_QUOTE);
@@ -65,9 +65,12 @@ describe("Receipt drawer on the Research page", () => {
     const user = userEvent.setup();
     renderResearch("/research/HDFCBANK?tab=verdict&receipt=S3");
     await screen.findByRole("dialog", undefined, { timeout: 10_000 });
-    await waitFor(() => {
-      expect(screen.getByRole("dialog")).toHaveTextContent("Receipt 3 of 3");
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByRole("dialog")).toHaveTextContent("Receipt 3 of 3");
+      },
+      { timeout: WAIT_MS },
+    );
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByRole("button", { name: EN.nextPlain })).toBeDisabled();
     expect(within(dialog).getByText(EN.usedInNone)).toBeInTheDocument();

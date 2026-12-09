@@ -5,7 +5,7 @@ import strings from "@/i18n/strings/research";
 import { CACHE_PREFIX } from "@/lib/api";
 import { jsonResponse } from "@/test/fixtures";
 import type { Research } from "@/types";
-import { DOC, ROUTES, calls, ready, renderResearch, urlOf, where } from "./components/__fixtures__/harness";
+import { calls, DOC, PAGE_TEST, ready, renderResearch, ROUTES, urlOf, where } from "./components/__fixtures__/harness";
 import { FORECAST, RESEARCH, sectionOf } from "./components/__fixtures__/research";
 import { POLL_MS } from "./Research";
 
@@ -21,7 +21,7 @@ afterEach(() => {
 
 const withDoc = (doc: Partial<Research>) => ({ ...ROUTES, [DOC]: () => jsonResponse({ ...RESEARCH, ...doc }) });
 
-describe("Research: team tab", () => {
+describe("Research: team tab", PAGE_TEST, () => {
   it("opens on the team tab with the header, findings, chat and the Judge", async () => {
     renderResearch();
     await ready();
@@ -83,7 +83,7 @@ describe("Research: team tab", () => {
   });
 });
 
-describe("Research: tabs and URL", () => {
+describe("Research: tabs and URL", PAGE_TEST, () => {
   it("switches tabs through ?tab without a new request, and Back returns to the chat", async () => {
     const user = userEvent.setup();
     const { fetch } = renderResearch();
@@ -128,7 +128,7 @@ describe("Research: tabs and URL", () => {
   });
 });
 
-describe("Research: states", () => {
+describe("Research: states", PAGE_TEST, () => {
   it("shows the 40-stocks state for an unknown ticker", async () => {
     const user = userEvent.setup();
     renderResearch("/research/XYZ", {

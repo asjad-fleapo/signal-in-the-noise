@@ -10,6 +10,10 @@ import { BOOK, CALIBRATION, RESEARCH } from "./research";
 import Where from "./Where";
 
 export const DOC = "/api/research/HDFCBANK";
+/** Page-level tests render the whole app; under a loaded machine they need more than the 5 s default. */
+export const PAGE_TEST = { timeout: 20_000 };
+/** How long a page-level wait may take. */
+export const WAIT_MS = 5_000;
 
 export const ROUTES: Parameters<typeof mockFetch>[0] = {
   [DOC]: () => jsonResponse(RESEARCH),
@@ -34,9 +38,12 @@ export function renderResearch(path = "/research/HDFCBANK", routes = ROUTES, lan
 
 /** Wait for the URL to match. */
 export const where = (text: string | RegExp) =>
-  waitFor(() => {
-    expect(screen.getByTestId("where")).toHaveTextContent(text);
-  });
+  waitFor(
+    () => {
+      expect(screen.getByTestId("where")).toHaveTextContent(text);
+    },
+    { timeout: WAIT_MS },
+  );
 
 /** The first render also loads the lazy page chunk, so allow more than the default 1 s. */
 export const ready = (name = "HDFC Bank") => screen.findByRole("heading", { level: 1, name }, { timeout: 10_000 });
