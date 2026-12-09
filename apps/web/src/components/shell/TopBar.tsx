@@ -1,6 +1,7 @@
 import { useLang } from "@/i18n";
 import { istShort, num, pct } from "@/lib/format";
 import { Icon } from "@/components/ui/Sprite";
+import { useAppStateContext } from "@/hooks/useAppState";
 import { useShellData } from "./ShellData";
 
 /** Indices whose day change is shown; VIX and USD/INR show the level only. */
@@ -13,6 +14,7 @@ const CHANGE_DECIMALS = 2;
 export default function TopBar() {
   const { t, lang, setLang } = useLang();
   const { market } = useShellData();
+  const app = useAppStateContext();
   const m = market.data;
 
   return (
@@ -39,14 +41,21 @@ export default function TopBar() {
               ))}
       </div>
 
-      <span className="text-[11.5px] font-semibold text-muted flex items-center gap-1.5 whitespace-nowrap">
+      {/* Stale, closed and offline words (spec 20): they come from the app state, so ?state= can force them. */}
+      <span
+        className="text-[11.5px] font-semibold text-muted flex items-center gap-1.5 whitespace-nowrap"
+        role="status"
+        aria-label={t("top.statusAria")}
+      >
         <Icon id="i-clock" className="w-3.5 h-3.5" />
         {m ? (
           <>
-            {istShort(m.as_of, lang)} · {m.market_open ? t("top.open", { n: m.delayed_minutes }) : t("top.closed")}
-            {m.stale ? (
+            {app.offline ? t("top.asOf", { time: istShort(m.as_of, lang) }) : istShort(m.as_of, lang)} ·{" "}
+            {app.closed || !m.market_open ? t("top.closed") : t("top.open", { n: m.delayed_minutes })}
+            {app.stale ? (
               <span className="ml-1 rounded-md bg-skep-soft text-skep-deep px-1.5 py-px text-[10.5px] font-extrabold">
                 {t("top.old")}
+                {app.staleMinutes !== null ? ` · ${t("top.staleFor", { n: app.staleMinutes })}` : null}
               </span>
             ) : null}
           </>

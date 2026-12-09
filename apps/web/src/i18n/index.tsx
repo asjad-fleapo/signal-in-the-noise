@@ -1,9 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Lang } from "@/types";
-import en, { type StringKey } from "./en";
+import en, { type ShellKey } from "./en";
 import hi from "./hi";
+import { type AreaKey, areaStrings } from "./strings";
 
-const DICTS: Record<Lang, Record<StringKey, string>> = { en, hi };
+/** Any UI string: a shell key (`nav.home`) or a screen key (`state.emptyTitle`) from `strings/<area>.ts`. */
+export type StringKey = ShellKey | AreaKey;
+
+const DICTS: Record<Lang, Record<StringKey, string>> = {
+  en: { ...en, ...areaStrings("en") },
+  hi: { ...hi, ...areaStrings("hi") },
+};
 const STORAGE_KEY = "dost.lang";
 
 function readLang(): Lang {
@@ -58,5 +65,3 @@ export function useLang(): LangCtx {
   if (!v) throw new Error("useLang must be used inside <LangProvider>");
   return v;
 }
-
-export type { StringKey };

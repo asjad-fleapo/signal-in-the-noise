@@ -1,10 +1,11 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import en from "@/i18n/en";
 import hi from "@/i18n/hi";
 import { LangProvider } from "@/i18n";
+import stateStrings from "@/i18n/strings/state";
 import { FEED, MARKET_STRIP, PORTFOLIO, RUN, jsonResponse, mockFetch } from "@/test/fixtures";
 import AppShell from "./AppShell";
 import { useShellData } from "./ShellData";
@@ -66,7 +67,7 @@ describe("AppShell", () => {
   it("flags stale prices", async () => {
     mockFetch({ "/api/market": () => jsonResponse({ ...MARKET_STRIP, stale: true }) });
     renderShell();
-    expect(await screen.findByText(en["top.old"])).toBeInTheDocument();
+    expect(await screen.findByText(new RegExp(`^${en["top.old"]} · \\d+ min old$`))).toBeInTheDocument();
   });
 
   it("says prices are unavailable when the market call fails", async () => {
@@ -161,5 +162,97 @@ describe("AppShell", () => {
     }
     vi.spyOn(console, "error").mockImplementation(() => undefined); // React logs the thrown error
     expect(() => render(<Orphan />)).toThrow(/ShellDataProvider/);
+  });
+});
+
+describe("AppShell states (spec 20)", () => {
+  const S = stateStrings;
+
+  /** Fetch stub: /health follows `up`, the market strip is the fixture (open market), the rest is 404. */
+  function stubApi(market = { ...MARKET_STRIP, market_open: true }) {
+    const api = { up: true, paths: [] as string[] };
+    const fn = vi.fn((input: RequestInfo | URL) => {
+      const path = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url).pathname;
+      api.paths.push(path);
+      if (!api.up) return Promise.reject(new TypeError("Failed to fetch"));
+      if (path === "/health") return Promise.resolve(jsonResponse({ status: "ok" }));
+      if (path === "/api/market") return Promise.resolve(jsonResponse(market));
+      return Promise.resolve(jsonResponse({ detail: "Not Found", code: "not_found" }, 404));
+    });
+    vi.stubGlobal("fetch", fn);
+    return api;
+  }
+
+  async function advance(ms = 0) {
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(ms);
+    });
+  }
+
+  it("shows the offline banner above main when the API stops, keeps the page, and clears it by itself", async () => {
+    vi.useFakeTimers();
+    const api = stubApi();
+    renderShell();
+    await advance();
+    expect(screen.getByText("26,142.35")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+    api.up = false;
+    await advance(11_000); // the 10 s health poll fails, then its 1 s retry: offline in well under 15 s
+    const banner = screen.getByRole("alert");
+    expect(banner).toHaveTextContent(S.en.offlineTitle);
+    expect(banner).toHaveTextContent(S.en.offlinePaused);
+    expect(screen.getByText("page body")).toBeInTheDocument();
+    expect(screen.getByText("26,142.35")).toBeInTheDocument(); // the last data stays
+    expect(screen.getByRole("status", { name: en["top.statusAria"] })).toHaveTextContent(/^as of /);
+    expect(screen.getByRole("contentinfo")).toHaveTextContent(en["guard.footerLead"]);
+    await advance(1_000);
+    expect(screen.getByText(/^Trying by itself in \d+ s$/)).toBeInTheDocument();
+
+    const shellCalls = () => api.paths.filter((p) => p === "/api/runs/latest").length;
+    const before = shellCalls();
+    api.up = true;
+    await advance(15_000);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(shellCalls()).toBe(before + 1); // the sidebar refetches once the API is back
+    vi.useRealTimers();
+  });
+
+  it("tries again at once from the banner button", async () => {
+    vi.useFakeTimers();
+    const api = stubApi();
+    api.up = false;
+    renderShell();
+    await advance(1_000);
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    api.up = true;
+    await act(async () => {
+      screen.getByRole("button", { name: S.en.offlineAction }).click();
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it("forces the offline banner with ?state=offline and translates it to Hindi", async () => {
+    stubApi();
+    renderShell("/?state=offline");
+    expect(screen.getByRole("alert")).toHaveTextContent(S.en.offlineTitle);
+    await userEvent.click(screen.getByRole("button", { name: "हिं" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(S.hi.offlineTitle);
+    expect(screen.getByRole("alert")).toHaveTextContent(S.hi.offlineWorks);
+    expect(screen.getByRole("button", { name: S.hi.offlineAction })).toBeInTheDocument();
+  });
+
+  it("forces stale and closed words in the top bar", async () => {
+    stubApi();
+    const { unmount } = renderShell("/?state=stale");
+    expect(await screen.findByText(new RegExp(`^${en["top.old"]}`))).toBeInTheDocument();
+    unmount();
+    renderShell("/?state=closed");
+    await waitFor(() => {
+      expect(screen.getByRole("status", { name: en["top.statusAria"] })).toHaveTextContent(en["top.closed"]);
+    });
+    expect(screen.queryByText(new RegExp(`^${en["top.old"]}`))).not.toBeInTheDocument();
   });
 });

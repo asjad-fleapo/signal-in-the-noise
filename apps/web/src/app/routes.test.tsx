@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { LangProvider } from "@/i18n";
 import en from "@/i18n/en";
+import stateStrings from "@/i18n/strings/state";
 import { lastTicker } from "@/lib/lastTicker";
 import { mockFetch } from "@/test/fixtures";
 import AppRoutes from "./routes";
@@ -23,11 +24,19 @@ function renderAt(path: string) {
   return renderRoutes(path);
 }
 
-const heading = () => screen.getByRole("heading", { level: 1 });
+const heading = () => screen.findByRole("heading", { level: 1 });
 const navLink = (label: string) =>
   within(screen.getByRole("navigation", { name: en["nav.aria"] })).getByRole("link", { name: label });
 
 describe("AppRoutes", () => {
+  it("shows a loading skeleton in <main> while a page chunk loads", () => {
+    // First test in the file, so this chunk has not been loaded yet.
+    renderAt("/report-card");
+    const main = screen.getByRole("main");
+    expect(main.querySelector(".sk")).not.toBeNull();
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+  });
+
   it.each([
     ["/", en["page.home"]],
     ["/welcome", en["page.welcome"]],
@@ -42,24 +51,46 @@ describe("AppRoutes", () => {
     ["/explain/TCS", en["page.explain"]],
     ["/behind", en["page.behind"]],
     ["/kit", en["page.kit"]], // dev-only route; Vitest runs in dev mode
-  ])("renders %s inside the shell", (path, title) => {
+    ["/states", stateStrings.en.sheetTitle], // dev-only reference sheet
+    ["/no-such-page", en["page.notFound"]],
+  ])("renders %s from its own page module inside the shell", async (path, title) => {
     renderAt(path);
-    expect(heading()).toHaveTextContent(title);
+    expect(await heading()).toHaveTextContent(title);
     expect(screen.getByRole("contentinfo")).toHaveTextContent(en["guard.footerLead"]);
   });
 
-  it("shows the not-found screen for an unknown path", () => {
+  it("draws all six states on the /states sheet from the real StateCard", async () => {
+    renderAt("/states");
+    await heading();
+    const kinds = [...document.querySelectorAll("section[data-kind]")].map((el) => el.getAttribute("data-kind"));
+    expect(kinds).toEqual(["empty", "loading", "error", "stale", "closed", "offline"]);
+    expect(screen.getByText(stateStrings.en.emptyTitle)).toBeInTheDocument();
+    expect(screen.getByText(stateStrings.en.offlineTitle)).toBeInTheDocument();
+    // The sheet is a reference: no panel steals focus.
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it.each(["empty", "loading", "error", "stale", "closed", "offline"])(
+    "keeps the page and the footer with ?state=%s",
+    async (state) => {
+      renderAt(`/?state=${state}`);
+      expect(await heading()).toHaveTextContent(en["page.home"]);
+      expect(screen.getByRole("contentinfo")).toHaveTextContent(en["guard.footer"]);
+    },
+  );
+
+  it("links the not-found screen back to Home", async () => {
     renderAt("/no-such-page");
-    expect(heading()).toHaveTextContent(en["page.notFound"]);
+    expect(await heading()).toHaveTextContent(en["page.notFound"]);
     expect(screen.getByRole("link", { name: en["page.goHome"] })).toHaveAttribute("href", "/");
   });
 
   it.each([
     ["/research", en["page.research"]],
     ["/explain", en["page.explain"]],
-  ])("redirects bare %s to the default ticker", (path, title) => {
+  ])("redirects bare %s to the default ticker", async (path, title) => {
     renderAt(path);
-    expect(heading()).toHaveTextContent(title);
+    expect(await heading()).toHaveTextContent(title);
     expect(screen.getByText("HDFCBANK")).toBeInTheDocument();
   });
 
@@ -78,13 +109,21 @@ describe("AppRoutes", () => {
   it("keeps the nav links on that ticker after leaving it", async () => {
     renderAt("/research/infy");
     await userEvent.click(navLink(en["nav.news"]));
-    expect(heading()).toHaveTextContent(en["page.news"]);
+    expect(await heading()).toHaveTextContent(en["page.news"]);
     expect(navLink(en["nav.explain"])).toHaveAttribute("href", "/explain/INFY");
     expect(navLink(en["nav.research"])).toHaveAttribute("href", "/research/INFY");
   });
 
-  it("labels a screen without params by its design frame", () => {
+  it("labels a screen without params by its design frame", async () => {
     renderAt("/report-card");
-    expect(screen.getByText("Frame 07-report-card")).toBeInTheDocument();
+    expect(await screen.findByText("Frame 07-report-card")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["/shock", "10-shock-idle"],
+    ["/shock/sh-1", "11-shock-checking"],
+  ])("points %s at its design frame", async (path, frame) => {
+    renderAt(path);
+    expect(await screen.findByText(new RegExp(`screens/${frame}\\.html`))).toBeInTheDocument();
   });
 });

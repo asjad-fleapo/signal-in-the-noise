@@ -1,6 +1,6 @@
-import type { StringKey } from "./en";
+import type { ShellKey } from "./en";
 
-const hi: Record<StringKey, string> = {
+const hi: Record<ShellKey, string> = {
   "brand.name": "Signal in the Noise",
   "brand.tag": "आपका रिसर्च",
   "brand.dost": "दोस्त",
@@ -28,6 +28,9 @@ const hi: Record<StringKey, string> = {
   "top.open": "बाज़ार खुला · {n} मि देर से",
   "top.old": "पुराने भाव",
   "top.unavailable": "अभी भाव उपलब्ध नहीं हैं",
+  "top.staleFor": "{n} मिनट पुराने",
+  "top.asOf": "{time} तक का",
+  "top.statusAria": "डेटा की स्थिति",
   "top.langAria": "भाषा",
   "top.listen": "सुनिए",
   "top.stop": "रोकिए",

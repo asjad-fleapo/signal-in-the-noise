@@ -1,4 +1,4 @@
-// UI chrome strings. Agent text stays English (api-contract.md, "Additions").
+// Shell (chrome) strings: sidebar, top bar, footer, page titles. Screen strings live in strings/<area>.ts. Agent text stays English (api-contract.md, "Additions").
 const en = {
   "brand.name": "Signal in the Noise",
   "brand.tag": "Your research",
@@ -27,6 +27,9 @@ const en = {
   "top.open": "market open · {n} min delayed",
   "top.old": "old prices",
   "top.unavailable": "Prices not available right now",
+  "top.staleFor": "{n} min old",
+  "top.asOf": "as of {time}",
+  "top.statusAria": "Data status",
   "top.langAria": "Language",
   "top.listen": "Listen",
   "top.stop": "Stop",
@@ -52,5 +55,6 @@ const en = {
   "receipt.why": "Why I think this",
 } as const;
 
-export type StringKey = keyof typeof en;
+/** Keys of the shell strings. Screen strings live in `strings/<area>.ts`; `StringKey` in `./index` covers both. */
+export type ShellKey = keyof typeof en;
 export default en;
