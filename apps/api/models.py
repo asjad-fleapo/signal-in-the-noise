@@ -5,7 +5,7 @@ Probabilities are integers 0-100. Money is whole rupees. Times are ISO 8601 with
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -26,6 +26,7 @@ class ApiErrorBody(BaseModel):
 # ---------- market strip ----------
 
 IndexKey = Literal["NIFTY50", "SENSEX", "BANKNIFTY", "INDIAVIX", "USDINR"]
+MoodKey = Literal["calm", "mixed", "jumpy"]
 
 
 class IndexTick(BaseModel):
@@ -36,7 +37,7 @@ class IndexTick(BaseModel):
 
 
 class Mood(BaseModel):
-    key: Literal["calm", "mixed", "jumpy"]
+    key: MoodKey
     text: Bilingual
 
 
@@ -50,6 +51,7 @@ class MarketStrip(BaseModel):
 
 
 # ---------- runs ----------
+
 
 class Cost(BaseModel):
     llm_calls: int = 0
@@ -107,6 +109,7 @@ class Run(BaseModel):
 
 
 # ---------- forecasts + ledger ----------
+
 
 class ForecastPrev(BaseModel):
     p_yes: int
@@ -169,6 +172,7 @@ class LedgerSummary(BaseModel):
 
 
 # ---------- sources, receipts, research ----------
+
 
 class Source(BaseModel):
     id: str
@@ -289,6 +293,7 @@ class Research(BaseModel):
 
 # ---------- feed + market shock ----------
 
+
 class FeedReason(BaseModel):
     ok: bool | None = None
     text: str
@@ -387,6 +392,7 @@ class ShockResult(BaseModel):
 
 # ---------- portfolio ----------
 
+
 class Holding(BaseModel):
     ticker: str
     name: str
@@ -439,7 +445,7 @@ class Portfolio(BaseModel):
     change_pct: float
     nifty_change_pct: float
     cash_pct: float
-    sharpe: float | None = None          # None until 20 trading days: never invent a live Sharpe
+    sharpe: float | None = None  # None until 20 trading days: never invent a live Sharpe
     sharpe_ready_in_days: int
     drawdown_pct: float
     peak_value: float
@@ -478,7 +484,7 @@ class StressResult(BaseModel):
     shocks: dict[str, float]
     portfolio_pct: float
     breaches_stop: bool
-    worst: list[dict]
+    worst: list[dict[str, Any]]
     plan: list[WeightChange] | None = None
     plan_text: str | None = None
 
@@ -508,6 +514,7 @@ class Calibration(BaseModel):
 
 
 # ---------- explain ----------
+
 
 class GlossaryEntry(BaseModel):
     term: str

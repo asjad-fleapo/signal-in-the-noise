@@ -11,11 +11,12 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterator
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent / "dost.db"
+BUSY_TIMEOUT_S = 10  # wait this long for a write lock before raising "database is locked"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (
@@ -195,13 +196,15 @@ CREATE TABLE IF NOT EXISTS kv (
 
 
 def db_path() -> Path:
+    """DB_PATH from the environment, else store/dost.db next to this file."""
     return Path(os.getenv("DB_PATH") or DEFAULT_DB_PATH)
 
 
 def connect() -> sqlite3.Connection:
+    """Open the database (creating its folder), with foreign keys on and WAL journaling."""
     path = db_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path, timeout=10, check_same_thread=False)
+    conn = sqlite3.connect(path, timeout=BUSY_TIMEOUT_S, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")
@@ -223,17 +226,20 @@ def session() -> Iterator[sqlite3.Connection]:
 
 
 def init_db() -> None:
+    """Create every table, index and trigger that does not exist yet. Safe to run on each start."""
     with session() as conn:
         conn.executescript(SCHEMA)
 
 
 def kv_get(key: str) -> str | None:
+    """Value stored under `key` in the kv table, or None."""
     with session() as conn:
         row = conn.execute("SELECT value FROM kv WHERE key = ?", (key,)).fetchone()
-    return row["value"] if row else None
+    return str(row["value"]) if row and row["value"] is not None else None
 
 
 def kv_set(key: str, value: str) -> None:
+    """Insert or replace the value under `key`."""
     with session() as conn:
         conn.execute(
             "INSERT INTO kv(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",

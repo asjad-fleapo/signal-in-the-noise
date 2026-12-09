@@ -1,0 +1,31 @@
+# Tool config for the API. Runtime deps stay in requirements.txt (Render installs from it).
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, pep8-naming, pyupgrade, bugbear, simplify, return, pytest style
+select = ["E", "W", "F", "I", "N", "UP", "B", "SIM", "RET", "PT", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+# Contract mirrors the web types: field names like `open` and `from_` are fixed.
+"models.py" = ["N815"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+exclude = ["^\\.venv/"]
+
+[[tool.mypy.overrides]]
+module = ["yfinance", "yfinance.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+# Starlette warns about its httpx-based TestClient; nothing for us to change.
+filterwarnings = ["ignore::DeprecationWarning:fastapi.testclient", "ignore:Using `httpx`"]

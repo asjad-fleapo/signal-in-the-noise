@@ -9,38 +9,58 @@ from __future__ import annotations
 
 import json
 import threading
-import time
 from datetime import datetime
+from time import monotonic
+from typing import TypedDict
 
 from fastapi import APIRouter
 
-from data.market import fetch_indices
+from data.market import IndexQuote, fetch_indices
 from data.universe import IST, is_market_open, last_close, now_ist
 from errors import ApiError
 from explain.mood import mood
-from models import MarketStrip
+from models import IndexTick, MarketStrip
 from store.db import kv_get, kv_set
 
 router = APIRouter(prefix="/api", tags=["market"])
 
-DELAY_MINUTES = 15
-STALE_AFTER_S = 30 * 60
+DELAY_MINUTES = 15  # yfinance index quotes lag the exchange by about this much
+STALE_AFTER_S = 30 * 60  # in market hours, data older than this is flagged "old prices"
+TTL_OPEN_S = 60
+TTL_CLOSED_S = 15 * 60
 KV_KEY = "market.last_good"
 
+
+class Snapshot(TypedDict):
+    indices: list[IndexQuote]
+    fetched_at: str  # ISO 8601, IST
+
+
+class _Cache(TypedDict):
+    at: float  # monotonic() of the last successful fetch
+    value: Snapshot | None
+
+
 _lock = threading.Lock()
-_cache: dict = {"at": 0.0, "value": None}  # value = {"indices": [...], "fetched_at": iso}
+_cache: _Cache = {"at": 0.0, "value": None}
+
+
+def reset_cache() -> None:
+    """Forget the in-memory snapshot (the kv copy stays). Used by tests."""
+    with _lock:
+        _cache["at"], _cache["value"] = 0.0, None
 
 
 def _ttl(open_now: bool) -> int:
-    return 60 if open_now else 15 * 60
+    return TTL_OPEN_S if open_now else TTL_CLOSED_S
 
 
-def _load_last_good() -> dict | None:
+def _load_last_good() -> Snapshot | None:
     raw = kv_get(KV_KEY)
     return json.loads(raw) if raw else None
 
 
-def _build(snapshot: dict, open_now: bool) -> MarketStrip:
+def _build(snapshot: Snapshot, open_now: bool) -> MarketStrip:
     fetched_at = datetime.fromisoformat(snapshot["fetched_at"])
     now = now_ist()
     # Outside market hours the numbers are the last close and never stale.
@@ -54,7 +74,7 @@ def _build(snapshot: dict, open_now: bool) -> MarketStrip:
         market_open=open_now,
         delayed_minutes=DELAY_MINUTES if open_now else 0,
         stale=stale,
-        indices=snapshot["indices"],
+        indices=[IndexTick.model_validate(i) for i in snapshot["indices"]],
         mood=mood(
             vix["value"] if vix else None,
             vix["change_pct"] if vix else None,
@@ -65,19 +85,21 @@ def _build(snapshot: dict, open_now: bool) -> MarketStrip:
 
 @router.get("/market", response_model=MarketStrip)
 def market() -> MarketStrip:
+    """The index strip, from cache when fresh; on a failed fetch, the last good snapshot marked stale."""
     open_now = is_market_open()
     with _lock:
-        fresh = _cache["value"] and (time.monotonic() - _cache["at"]) < _ttl(open_now)
-        if not fresh:
-            try:
-                snapshot = {"indices": fetch_indices(), "fetched_at": now_ist().isoformat(timespec="seconds")}
-                kv_set(KV_KEY, json.dumps(snapshot))
-            except Exception:
-                snapshot = _cache["value"] or _load_last_good()
-                if snapshot is None:
-                    raise ApiError(502, "price_fetch_failed", "Prices are not available right now.")
-                strip = _build(snapshot, open_now)
-                strip.stale = True  # we tried and failed: say so
-                return strip
-            _cache.update(at=time.monotonic(), value=snapshot)
-        return _build(_cache["value"], open_now)
+        cached = _cache["value"]
+        if cached is not None and (monotonic() - _cache["at"]) < _ttl(open_now):
+            return _build(cached, open_now)
+        try:
+            snapshot: Snapshot = {"indices": fetch_indices(), "fetched_at": now_ist().isoformat(timespec="seconds")}
+            kv_set(KV_KEY, json.dumps(snapshot))
+        except Exception as exc:
+            fallback = cached or _load_last_good()
+            if fallback is None:
+                raise ApiError(502, "price_fetch_failed", "Prices are not available right now.") from exc
+            strip = _build(fallback, open_now)
+            strip.stale = True  # we tried and failed: say so
+            return strip
+        _cache["at"], _cache["value"] = monotonic(), snapshot
+        return _build(snapshot, open_now)

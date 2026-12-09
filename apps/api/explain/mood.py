@@ -5,7 +5,9 @@ See design/dost/logic/explain-i18n-voice.md section 4.
 
 from __future__ import annotations
 
-MOOD_TEXT = {
+from models import Bilingual, Mood, MoodKey
+
+MOOD_TEXT: dict[MoodKey, Bilingual] = {
     "calm": {
         "en": "Markets are calm today. Prices are moving less than usual.",
         "hi": "आज बाज़ार शांत है। भाव सामान्य से कम हिल रहे हैं।",
@@ -21,19 +23,29 @@ MOOD_TEXT = {
 }
 
 
-def mood_key(vix: float | None, vix_chg: float | None, nifty_chg: float | None) -> str:
-    n = abs(nifty_chg or 0.0)
+# Thresholds from the spec. VIX is India VIX level; changes are day percentages.
+JUMPY_VIX = 20.0
+CALM_VIX = 14.0
+JUMPY_NIFTY_MOVE_PCT = 1.5
+CALM_NIFTY_MOVE_PCT = 0.75
+JUMPY_VIX_RISE_PCT = 10.0
+
+
+def mood_key(vix: float | None, vix_chg: float | None, nifty_chg: float | None) -> MoodKey:
+    """Classify the day as calm, mixed or jumpy. Without VIX, the NIFTY move alone decides."""
+    nifty_move = abs(nifty_chg or 0.0)
     if vix is None:
-        if n >= 1.5:
+        if nifty_move >= JUMPY_NIFTY_MOVE_PCT:
             return "jumpy"
-        return "calm" if n < 0.75 else "mixed"
-    if vix >= 20 or n >= 1.5 or (vix_chg or 0.0) >= 10:
+        return "calm" if nifty_move < CALM_NIFTY_MOVE_PCT else "mixed"
+    if vix >= JUMPY_VIX or nifty_move >= JUMPY_NIFTY_MOVE_PCT or (vix_chg or 0.0) >= JUMPY_VIX_RISE_PCT:
         return "jumpy"
-    if vix < 14 and n < 0.75:
+    if vix < CALM_VIX and nifty_move < CALM_NIFTY_MOVE_PCT:
         return "calm"
     return "mixed"
 
 
-def mood(vix: float | None, vix_chg: float | None, nifty_chg: float | None) -> dict:
+def mood(vix: float | None, vix_chg: float | None, nifty_chg: float | None) -> Mood:
+    """The mood key plus its EN/HI sentence, ready for the market strip."""
     key = mood_key(vix, vix_chg, nifty_chg)
-    return {"key": key, "text": MOOD_TEXT[key]}
+    return Mood(key=key, text=MOOD_TEXT[key])

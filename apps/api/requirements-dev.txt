@@ -1,0 +1,5 @@
+# Test and lint tools (not installed on Render).
+-r requirements.txt
+pytest
+ruff
+mypy
