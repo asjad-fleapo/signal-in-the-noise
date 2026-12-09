@@ -3,8 +3,14 @@
 Path comes from DB_PATH (default apps/api/var/dost.db, see app.core.config). On Render,
 put it on a persistent disk or the ledger is lost on redeploy.
 
-The forecast ledger (`forecast_versions`) is append-only: triggers abort any
-UPDATE or DELETE. A revision is a new row with version + 1 and a reason.
+The forecast ledger (`forecast_versions`) and its `resolutions` are append-only,
+enforced in SQL so even a mistake in our own code cannot rewrite history:
+- UPDATE and DELETE abort on both tables, and a forecast is resolved at most once
+  (which also stops INSERT OR REPLACE, whose implicit delete skips DELETE triggers);
+- a new version must be the previous version + 1 (`fv_seq`);
+- no version may be added once the forecast is resolved (`fv_closed`);
+- a published chance must sit inside its own band (`fv_band`).
+A revision is a new row with version + 1 and a reason. Repo functions: app.store.ledger.
 """
 
 from __future__ import annotations
@@ -82,6 +88,54 @@ CREATE TABLE IF NOT EXISTS resolutions (
     stock_return REAL,
     nifty_return REAL
 );
+
+CREATE TRIGGER IF NOT EXISTS fv_seq
+BEFORE INSERT ON forecast_versions
+WHEN NEW.version != COALESCE((SELECT MAX(version) FROM forecast_versions WHERE forecast_id = NEW.forecast_id), 0) + 1
+BEGIN
+    SELECT RAISE(ABORT, 'forecast_versions: version must be previous + 1');
+END;
+
+CREATE TRIGGER IF NOT EXISTS fv_closed
+BEFORE INSERT ON forecast_versions
+WHEN EXISTS (SELECT 1 FROM resolutions WHERE forecast_id = NEW.forecast_id)
+BEGIN
+    SELECT RAISE(ABORT, 'forecast_versions: forecast already resolved');
+END;
+
+CREATE TRIGGER IF NOT EXISTS fv_band
+BEFORE INSERT ON forecast_versions
+WHEN NEW.band_lo > NEW.p_yes OR NEW.band_hi < NEW.p_yes
+BEGIN
+    SELECT RAISE(ABORT, 'forecast_versions: p_yes must lie inside its band');
+END;
+
+-- Also blocks INSERT OR REPLACE / upserts, whose implicit delete skips the DELETE trigger.
+CREATE TRIGGER IF NOT EXISTS resolutions_once
+BEFORE INSERT ON resolutions
+WHEN EXISTS (SELECT 1 FROM resolutions WHERE forecast_id = NEW.forecast_id)
+BEGIN
+    SELECT RAISE(ABORT, 'resolutions is append-only: a resolution is final');
+END;
+
+CREATE TRIGGER IF NOT EXISTS resolutions_known
+BEFORE INSERT ON resolutions
+WHEN NOT EXISTS (SELECT 1 FROM forecast_versions WHERE forecast_id = NEW.forecast_id)
+BEGIN
+    SELECT RAISE(ABORT, 'resolutions: unknown forecast');
+END;
+
+CREATE TRIGGER IF NOT EXISTS resolutions_no_update
+BEFORE UPDATE ON resolutions
+BEGIN
+    SELECT RAISE(ABORT, 'resolutions is append-only: a resolution is final');
+END;
+
+CREATE TRIGGER IF NOT EXISTS resolutions_no_delete
+BEFORE DELETE ON resolutions
+BEGIN
+    SELECT RAISE(ABORT, 'resolutions is append-only: rows are never deleted');
+END;
 
 CREATE TABLE IF NOT EXISTS sources (
     id           TEXT PRIMARY KEY,

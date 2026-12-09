@@ -1,4 +1,4 @@
-"""app/store/db.py: schema creation, the append-only forecast ledger, the kv table."""
+"""app/store/db.py: schema creation, the append-only ledger triggers (raw SQL), the kv table."""
 
 from __future__ import annotations
 
@@ -29,6 +29,18 @@ EXPECTED_TABLES = {
     "kv",
 }
 
+EXPECTED_TRIGGERS = {
+    "forecast_versions_no_update",
+    "forecast_versions_no_delete",
+    "fv_seq",
+    "fv_closed",
+    "fv_band",
+    "resolutions_once",
+    "resolutions_known",
+    "resolutions_no_update",
+    "resolutions_no_delete",
+}
+
 
 def _insert_run(conn: sqlite3.Connection) -> int:
     cur = conn.execute(
@@ -38,12 +50,25 @@ def _insert_run(conn: sqlite3.Connection) -> int:
     return cur.lastrowid
 
 
-def _insert_forecast(conn: sqlite3.Connection, run_id: int, version: int = 1, reason: str | None = None) -> None:
+def _insert_forecast(
+    conn: sqlite3.Connection,
+    run_id: int,
+    version: int = 1,
+    reason: str | None = None,
+    band: tuple[int, int] = (55, 68),
+) -> None:
     conn.execute(
         """INSERT INTO forecast_versions
            (forecast_id, version, run_id, ticker, question, p_yes, p_raw, band_lo, band_hi, reason, committed_at)
-           VALUES ('F-0001', ?, ?, 'HDFCBANK', 'Beats NIFTY 50?', 62, 65, 55, 68, ?, '2026-12-09T10:00:00+05:30')""",
-        (version, run_id, reason),
+           VALUES ('F-0001', ?, ?, 'HDFCBANK', 'Beats NIFTY 50?', 62, 65, ?, ?, ?, '2026-12-09T10:00:00+05:30')""",
+        (version, run_id, band[0], band[1], reason),
+    )
+
+
+def _insert_resolution(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """INSERT INTO resolutions(forecast_id, resolved_at, outcome, stock_return, nifty_return)
+           VALUES ('F-0001', '2027-01-06T16:05:00+05:30', 1, 0.03, 0.01)"""
     )
 
 
@@ -77,7 +102,7 @@ def test_init_db_is_idempotent_and_keeps_data() -> None:
     assert kv_get("k") == "kept"
     with session() as conn:
         triggers = {r["name"] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'trigger'")}
-    assert triggers == {"forecast_versions_no_update", "forecast_versions_no_delete"}
+    assert triggers == EXPECTED_TRIGGERS
 
 
 def test_connect_enables_foreign_keys_and_wal() -> None:
@@ -126,6 +151,71 @@ def test_ledger_blocks_delete() -> None:
         _insert_forecast(conn, _insert_run(conn))
     with pytest.raises(sqlite3.IntegrityError, match="append-only"), session() as conn:
         conn.execute("DELETE FROM forecast_versions")
+    with session() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM forecast_versions").fetchone()[0] == 1
+
+
+@pytest.mark.parametrize("versions", [[2], [1, 3], [1, 1], [1, 2, 2]])
+def test_ledger_versions_must_go_up_by_one(versions: list[int]) -> None:
+    with session() as conn:
+        run_id = _insert_run(conn)
+
+    def insert_all() -> None:
+        with session() as conn:
+            for v in versions:
+                _insert_forecast(conn, run_id, version=v, reason=None if v == 1 else "shock")
+
+    with pytest.raises(sqlite3.IntegrityError, match="previous \\+ 1"):
+        insert_all()
+    with session() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM forecast_versions").fetchone()[0] == 0
+
+
+def test_ledger_closed_after_resolution() -> None:
+    with session() as conn:
+        run_id = _insert_run(conn)
+        _insert_forecast(conn, run_id)
+        _insert_resolution(conn)
+    with pytest.raises(sqlite3.IntegrityError, match="already resolved"), session() as conn:
+        _insert_forecast(conn, run_id, version=2, reason="late shock")
+
+
+@pytest.mark.parametrize("band", [(63, 70), (50, 61)])
+def test_ledger_chance_must_sit_inside_its_band(band: tuple[int, int]) -> None:
+    with pytest.raises(sqlite3.IntegrityError, match="inside its band"), session() as conn:
+        _insert_forecast(conn, _insert_run(conn), band=band)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "UPDATE resolutions SET outcome = 0",
+        "DELETE FROM resolutions",
+        "INSERT OR REPLACE INTO resolutions SELECT forecast_id, resolved_at, 0, 0, 0 FROM resolutions",
+        "INSERT INTO resolutions SELECT forecast_id, resolved_at, 0, 0, 0 FROM resolutions WHERE true"
+        " ON CONFLICT(forecast_id) DO UPDATE SET outcome = 0",
+    ],
+)
+def test_resolutions_are_final(sql: str) -> None:
+    with session() as conn:
+        _insert_forecast(conn, _insert_run(conn))
+        _insert_resolution(conn)
+    with pytest.raises(sqlite3.IntegrityError, match="append-only"), session() as conn:
+        conn.execute(sql)
+    with session() as conn:
+        assert tuple(conn.execute("SELECT outcome FROM resolutions").fetchall()[0]) == (1,)
+
+
+def test_resolution_needs_a_forecast() -> None:
+    with pytest.raises(sqlite3.IntegrityError, match="unknown forecast"), session() as conn:
+        _insert_resolution(conn)
+
+
+def test_ledger_insert_or_replace_cannot_rewrite_a_version() -> None:
+    with session() as conn:
+        _insert_forecast(conn, _insert_run(conn))
+    with pytest.raises(sqlite3.IntegrityError), session() as conn:
+        conn.execute("INSERT OR REPLACE INTO forecast_versions SELECT * FROM forecast_versions")
     with session() as conn:
         assert conn.execute("SELECT COUNT(*) FROM forecast_versions").fetchone()[0] == 1
 
