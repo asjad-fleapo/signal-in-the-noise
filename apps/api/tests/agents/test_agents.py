@@ -128,7 +128,7 @@ def test_system_prompt_is_identical_bytes_for_two_stocks(fake_llm: FakeProvider)
             "findings": [{"text": "Profit rose.", "kind": "fact", "passage_ids": ["p1"], "quote": None}] * 3,
             "suspicious": [],
         },
-        {"findings": [fact().model_dump()] * 2, "suspicious": []},
+        {"findings": [], "suspicious": []},
         "not json at all",
     ],
 )

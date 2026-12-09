@@ -42,7 +42,7 @@ logger = logging.getLogger(__name__)
 
 Tier = Literal["cheap", "strong"]
 
-MAX_CONCURRENT_CALLS = 8  # provider calls in flight per process (pipeline.md §6)
+MAX_CONCURRENT_CALLS = 4  # provider calls in flight per process (pipeline.md §6)
 LLM_TIMEOUT_S = 45.0  # per provider attempt (pipeline.md §6)
 DEFAULT_MAX_TOKENS = 1500
 EFFORT_BY_TIER: dict[Tier, Effort] = {"cheap": "low", "strong": "medium"}  # pipeline.md §6

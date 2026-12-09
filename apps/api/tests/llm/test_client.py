@@ -194,7 +194,7 @@ def test_provider_errors_propagate_as_contract_errors(fake_llm: FakeProvider) ->
     assert _rows()[0]["input_tokens"] == 0
 
 
-def test_no_more_than_eight_calls_in_flight() -> None:
+def test_no_more_than_four_calls_in_flight() -> None:
     class Counting:
         name = "counting"
 
@@ -215,7 +215,7 @@ def test_no_more_than_eight_calls_in_flight() -> None:
         await asyncio.gather(*(call("bull", "cheap", SYSTEM, f"u{i}", Verdict, run_id=7) for i in range(20)))
 
     asyncio.run(many())
-    assert provider.peak == llm_client.MAX_CONCURRENT_CALLS == 8
+    assert provider.peak == llm_client.MAX_CONCURRENT_CALLS == 4
     assert cost_for(7).llm_calls == 20
 
 
