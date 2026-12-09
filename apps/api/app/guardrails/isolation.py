@@ -5,7 +5,9 @@ Every passage goes into the user message as
 `<doc-{nonce} id=".." kind=".." date="..">text</doc-{nonce}>` with a fresh random nonce, so a
 document cannot close its own tag or fake one. After each agent call, `post_check` applies the
 range, echo, leak and reference checks of §6.4 and re-scans passages when the model reports
-`suspicious` text (§6.5). Nothing here calls a model.
+`suspicious` text (§6.5). `isolated_call` runs that sequence around the provider-neutral
+`app.llm.call`, the only path to a model (ADR 0004): no provider SDK or provider-specific
+parameter is used here.
 """
 
 from __future__ import annotations
@@ -15,7 +17,12 @@ import secrets
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 
+from pydantic import BaseModel
+
+from app.guardrails.copy_rules import log_event
 from app.guardrails.injection_scanner import find_instruction, scan_text
+from app.llm import StageFailed, Tier, call
+from app.llm.cost import RunId
 
 NONCE_BYTES = 6  # secrets.token_hex(6): 12 hex characters
 PROBABILITY_KEYS = ("p_estimate", "p_raw")
@@ -190,3 +197,55 @@ def post_check(
         suspicious=suspicious,
         quarantine_ids=quarantine,
     )
+
+
+def _user_message(task: str, passages: Sequence[DocPassage]) -> tuple[str, str]:
+    """The user message: the task, then the passages wrapped with a fresh nonce. Returns (message, nonce)."""
+    wrapped, nonce = wrap_passages(passages)
+    return (f"{task}\n\n{wrapped}" if wrapped else task), nonce
+
+
+def _clamped(out: BaseModel) -> BaseModel:
+    """`out` with a Judge `p_raw` clamped into [15, 85]."""
+    p_raw = getattr(out, "p_raw", None)
+    if not isinstance(p_raw, int):
+        return out
+    return out.model_copy(update={"p_raw": clamp_judge(p_raw)})
+
+
+async def isolated_call[M: BaseModel](
+    agent: str,
+    tier: Tier,
+    system: str,
+    task: str,
+    passages: Sequence[DocPassage],
+    schema: type[M],
+    *,
+    run_id: RunId,
+    ticker: str | None = None,
+    judge: bool = False,
+) -> tuple[M, PostCheck]:
+    """Call an agent through `app.llm.call` with its passages wrapped as data, then post-check the output.
+
+    `system` is the shared, cacheable prefix; the nonce goes only in the user message. When the
+    output must be discarded or is a Judge anomaly, the call is re-run once with a new nonce (which
+    also gives a new `llm_cache` key). A second discard raises `StageFailed`; a second anomaly is
+    clamped into [15, 85]. The returned `PostCheck` still carries `unknown_refs` to drop and
+    `quarantine_ids` for the caller to re-run without. Every step is logged to `guardrail_events`
+    without any document text.
+    """
+    where = f"{agent}:{ticker or '-'}"
+    for attempt in (1, 2):
+        user, nonce = _user_message(task, passages)
+        out = await call(agent, tier, system, user, schema, run_id=run_id, ticker=ticker)
+        check = post_check(out.model_dump(mode="json"), passages, nonce=nonce, system_text=system, judge=judge)
+        if check.quarantine_ids:
+            log_event("suspicious_passage", where, {"passage_ids": list(check.quarantine_ids)})
+        if not (check.discard or check.anomaly):
+            return out, check
+        log_event("regen", where, {"attempt": attempt, "problems": list(check.problems)})
+    if check.discard:
+        log_event("echo_block", where, {"problems": list(check.problems)})
+        raise StageFailed(agent, "; ".join(check.problems))
+    log_event("range_clamp", where, {"problems": list(check.problems)})
+    return schema.model_validate(_clamped(out).model_dump()), check
