@@ -1,10 +1,12 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LangProvider } from "@/i18n";
 import en from "@/i18n/en";
+import onboarding from "@/i18n/strings/onboarding";
 import stateStrings from "@/i18n/strings/state";
+import { saveConsent } from "@/lib/consent";
 import { lastTicker } from "@/lib/lastTicker";
 import { mockFetch } from "@/test/fixtures";
 import AppRoutes from "./routes";
@@ -29,6 +31,10 @@ const navLink = (label: string) =>
   within(screen.getByRole("navigation", { name: en["nav.aria"] })).getByRole("link", { name: label });
 
 describe("AppRoutes", () => {
+  beforeEach(() => {
+    saveConsent("en"); // past the first-run card (spec 01); the gate itself is tested in AppShell.test.tsx
+  });
+
   it("shows a loading skeleton in <main> while a page chunk loads", () => {
     // First test in the file, so this chunk has not been loaded yet.
     renderAt("/report-card");
@@ -39,7 +45,7 @@ describe("AppRoutes", () => {
 
   it.each([
     ["/", en["page.home"]],
-    ["/welcome", en["page.welcome"]],
+    ["/welcome?reset=1", onboarding.en.title],
     ["/research/TCS", en["page.research"]],
     ["/sources/S1", en["page.source"]],
     ["/report-card", en["page.report"]],

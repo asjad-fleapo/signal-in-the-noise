@@ -1,11 +1,12 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import en from "@/i18n/en";
 import hi from "@/i18n/hi";
 import { LangProvider } from "@/i18n";
 import stateStrings from "@/i18n/strings/state";
+import { saveConsent } from "@/lib/consent";
 import { FEED, MARKET_STRIP, PORTFOLIO, RUN, jsonResponse, mockFetch } from "@/test/fixtures";
 import AppShell from "./AppShell";
 import { useShellData } from "./ShellData";
@@ -34,6 +35,10 @@ const NAV_LABELS = [
   en["nav.explain"],
   en["nav.behind"],
 ];
+
+beforeEach(() => {
+  saveConsent("en"); // these tests are about the unlocked shell; the consent gate has its own file
+});
 
 describe("AppShell", () => {
   it("shows every sidebar nav link with its route", () => {
@@ -93,7 +98,6 @@ describe("AppShell", () => {
     ["/portfolio/what-if", "portfolio"],
     ["/explain/TCS", "explain"],
     ["/behind", "behind"],
-    ["/welcome", ""],
   ])("marks %s as nav section '%s'", (path, key) => {
     mockFetch({});
     renderShell(path);
