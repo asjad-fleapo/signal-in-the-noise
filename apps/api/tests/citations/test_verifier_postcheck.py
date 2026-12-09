@@ -8,6 +8,8 @@ from collections.abc import Callable
 
 import pytest
 
+from app.agents.schemas import RawClaim
+from app.citations.store import add_source, get_passages
 from app.citations.verifier import (
     MAX_CLAIMS_PER_CALL,
     VERIFIER_SYSTEM,
@@ -18,7 +20,6 @@ from app.citations.verifier import (
     Note,
     Pack,
     PackPassage,
-    RawClaim,
     Verified,
     VerifierOut,
     opinion_states_fact,
@@ -30,7 +31,7 @@ from app.domain.models import Source
 from app.llm import LLMTimeout
 from app.store.db import session
 from tests.fakes import FakeProvider, Raise
-from tests.fixtures.citations import NIM, PROFIT, RBI, SECTOR, load_pack
+from tests.fixtures.citations import NIM, PROFIT, RBI, SECTOR, Raw, load_pack
 
 PACK = load_pack()
 NIM_QUOTE = "Net interest margin was 3.46% in Q2 FY27, against 3.40% in Q1 FY27."
@@ -38,11 +39,11 @@ SECTOR_QUOTE = "Deposit growth at private banks outpaced loan growth for the thi
 
 
 def fact(ref: str, text: str, ids: list[str], quote: str | None = None, agent: ClaimAgent = "bull") -> ClaimIn:
-    return ClaimIn(ref, agent, RawClaim(text=text, kind="fact", passage_ids=ids, quote=quote))
+    return ClaimIn(ref, agent, Raw(text=text, kind="fact", passage_ids=ids, quote=quote))
 
 
 def opinion(ref: str, text: str, agent: ClaimAgent = "bear") -> ClaimIn:
-    return ClaimIn(ref, agent, RawClaim(text=text, kind="opinion"))
+    return ClaimIn(ref, agent, Raw(text=text, kind="opinion"))
 
 
 NIM_CLAIM = fact("k1", "NIM 3.40% → 3.46% in Q2 FY27, up 6 bps.", [NIM], NIM_QUOTE)
@@ -164,7 +165,7 @@ def test_opinion_wrongly_marked_supported_without_a_quote_stays_an_opinion() -> 
 
 
 def test_opinion_reclassified_as_supported_with_a_real_quote_gets_a_receipt() -> None:
-    item = ClaimIn("k3", "bear", RawClaim(text="The repo rate went up.", kind="opinion", passage_ids=[RBI]))
+    item = ClaimIn("k3", "bear", Raw(text="The repo rate went up.", kind="opinion", passage_ids=[RBI]))
     v = check(item, Check(ref="k3", verdict="supported", quote="raise the policy repo rate", passage_id=RBI))
     assert v.support == "supported"
     assert v.passage_id == RBI
@@ -375,3 +376,27 @@ def test_forecast_numbers_let_an_opinion_restate_the_forecast(fake_llm: FakeProv
     fake_llm.script("verifier", VerifierOut(checks=[Check(ref="k1", verdict="opinion")]))
     (v,) = run([opinion("k1", "A 55% chance of beating the index feels fair.")], forecast_numbers=(55,))
     assert v.support == "opinion"
+
+
+def test_store_passages_and_agent_claims_fit_the_verifier(fake_llm: FakeProvider) -> None:
+    """The source store's rows (#3) and the agents' strict RawClaim (#8) go through `verify` unchanged."""
+    source = add_source(
+        kind="filing",
+        issuer="HDFCBANK",
+        slug="q2fy27",
+        title="HDFC Bank Q2 FY27 results",
+        publisher="NSE",
+        url="https://nsearchives.nseindia.com/x.pdf",
+        published_at="2026-10-18T10:00:00+05:30",
+        pages=["Net interest margin was 3.46% in Q2 FY27, against 3.40% in Q1 FY27."],
+        trust="verified",
+        trust_reason="Exchange filing",
+    )
+    passages = get_passages(source.id, for_agents=True)
+    pack = Pack.build(passages, [source], ["HDFC Bank"])
+    pid = passages[0]["id"]
+    claim = RawClaim(text="NIM rose 6 bps to 3.46%.", kind="fact", passage_ids=[pid], quote="margin was 3.46%")
+    fake_llm.script("verifier", VerifierOut(checks=[Check(ref="k1", verdict="supported", passage_id=pid)]))
+    (v,) = run([ClaimIn("k1", "research", claim)], pack)
+    assert v.support == "supported"
+    assert pack.passages[pid].text[v.quote_start or 0 : v.quote_end or 0] == "margin was 3.46%"

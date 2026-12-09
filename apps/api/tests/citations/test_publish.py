@@ -25,9 +25,9 @@ from app.citations.publish import (
     support_summary,
     to_claim,
 )
-from app.citations.verifier import ClaimAgent, Note, RawClaim, Verified
+from app.citations.verifier import ClaimAgent, Note, Verified
 from app.domain.models import Bilingual, Claim, Source
-from tests.fixtures.citations import NIM, PROFIT, RBI, SECTOR, load_pack
+from tests.fixtures.citations import NIM, PROFIT, RBI, SECTOR, Raw, load_pack
 
 PACK = load_pack()
 NIM_TEXT = PACK.passages[NIM].text
@@ -36,7 +36,7 @@ SECTOR_TEXT = PACK.passages[SECTOR].text
 
 def supported(ref: str, text: str, pid: str, quote: str, agent: ClaimAgent = "bull") -> Verified:
     start = PACK.passages[pid].text.index(quote)
-    raw = RawClaim(text=text, kind="fact", passage_ids=[pid], quote=quote)
+    raw = Raw(text=text, kind="fact", passage_ids=[pid], quote=quote)
     return Verified(ref, agent, raw, "supported", text, passage_id=pid, quote_start=start, quote_end=start + len(quote))
 
 
@@ -48,12 +48,12 @@ def reworded(ref: str, text: str, new_text: str, pid: str, quote: str, agent: Cl
 
 
 def cut(ref: str, text: str, agent: ClaimAgent = "bull") -> Verified:
-    raw = RawClaim(text=text, kind="fact")
+    raw = Raw(text=text, kind="fact")
     return Verified(ref, agent, raw, "cut", text, original_text=text, note=Note.NO_SOURCE)
 
 
 def opinion(ref: str, text: str, agent: ClaimAgent = "bear") -> Verified:
-    return Verified(ref, agent, RawClaim(text=text, kind="opinion"), "opinion", text)
+    return Verified(ref, agent, Raw(text=text, kind="opinion"), "opinion", text)
 
 
 NIM_V = supported("k1", "NIM rose to 3.46% in Q2 FY27.", NIM, "margin was 3.46%", agent="research")
@@ -120,7 +120,7 @@ def test_rewrite_rebuilds_from_surviving_claims_when_sentences_do_not_map() -> N
 
 
 def test_rewrite_adds_a_missing_marker_and_strips_opinion_markers() -> None:
-    plain = replace(BULL_NIM, claim=RawClaim(text="Margins widened to 3.46%!", kind="fact"))
+    plain = replace(BULL_NIM, claim=Raw(text="Margins widened to 3.46%!", kind="fact"))
     op = opinion("k7", f"Rates bite later [p:{RBI}].")
     text = rewrite_turn(f"Margins widened to 3.46%! Rates bite later [p:{RBI}].", [plain, op])
     assert text == f"Margins widened to 3.46% [p:{NIM}]! Rates bite later."

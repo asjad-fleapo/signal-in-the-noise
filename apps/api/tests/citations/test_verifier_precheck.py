@@ -12,7 +12,6 @@ from app.citations.verifier import (
     Note,
     Pack,
     PackPassage,
-    RawClaim,
     extract_figures,
     figure_supported,
     locate,
@@ -23,13 +22,13 @@ from app.citations.verifier import (
     sentence_spans,
     unsupported_figures,
 )
-from tests.fixtures.citations import BLOG, NIM, PROFIT, RBI, SECTOR, load_pack
+from tests.fixtures.citations import BLOG, NIM, PROFIT, RBI, SECTOR, Raw, load_pack
 
 PACK = load_pack()
 
 
 def fact(text: str, ids: list[str], quote: str | None = None, agent: ClaimAgent = "bull") -> ClaimIn:
-    return ClaimIn("k1", agent, RawClaim(text=text, kind="fact", passage_ids=ids, quote=quote))
+    return ClaimIn("k1", agent, Raw(text=text, kind="fact", passage_ids=ids, quote=quote))
 
 
 # ---------- numbers: table-driven ----------
@@ -254,9 +253,7 @@ def test_period_missing_from_passage_and_metadata_is_flagged() -> None:
 
 
 def test_opinions_skip_the_checks_but_keep_citable_ids() -> None:
-    item = ClaimIn(
-        "k9", "bear", RawClaim(text="Funding costs rise first for banks.", kind="opinion", passage_ids=[RBI])
-    )
+    item = ClaimIn("k9", "bear", Raw(text="Funding costs rise first for banks.", kind="opinion", passage_ids=[RBI]))
     pre = precheck(item, PACK)
     assert pre.decided is None
     assert pre.flags == frozenset()

@@ -24,7 +24,7 @@ from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, S
 from dataclasses import dataclass, field, replace
 from enum import StrEnum
 from itertools import permutations
-from typing import Literal
+from typing import Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict
 
@@ -68,13 +68,24 @@ class Note(StrEnum):
 # ---------- inputs ----------
 
 
-class RawClaim(BaseModel):
-    """One sentence from an agent: a fact (with passage ids and a quote) or an opinion (pipeline.md §4)."""
+class ClaimLike(Protocol):
+    """One sentence from an agent before checking: `app.agents.schemas.RawClaim` fits (pipeline.md §4).
 
-    text: str
-    kind: Literal["fact", "opinion"]
-    passage_ids: list[str] = []
-    quote: str | None = None
+    Read structurally, so this lower layer never imports the agents package. Inputs are not trusted to
+    be well formed: a fact with no ids or no quote is handled here (cut or repaired), not assumed away.
+    """
+
+    @property
+    def text(self) -> str: ...
+
+    @property
+    def kind(self) -> str: ...
+
+    @property
+    def passage_ids(self) -> Sequence[str]: ...
+
+    @property
+    def quote(self) -> str | None: ...
 
 
 class PackPassage(BaseModel):
@@ -134,7 +145,7 @@ class ClaimIn:
 
     ref: str
     agent: ClaimAgent
-    claim: RawClaim
+    claim: ClaimLike
 
 
 # ---------- outputs ----------
@@ -150,7 +161,7 @@ class Verified:
 
     ref: str
     agent: ClaimAgent
-    claim: RawClaim
+    claim: ClaimLike
     support: Support
     text: str
     original_text: str | None = None
