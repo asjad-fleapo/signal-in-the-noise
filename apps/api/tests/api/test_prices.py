@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -36,12 +38,19 @@ def test_prices_empty_is_404(client: TestClient, monkeypatch: pytest.MonkeyPatch
     assert res.json() == {"detail": "No price data for NOPE", "code": "no_price_data"}
 
 
-def test_prices_fetch_error_is_502(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_prices_fetch_error_is_502_without_internal_detail(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
     def fail(_ticker: str, _period: str) -> list[Close]:
-        raise ConnectionError("offline")
+        raise ConnectionError("proxy 10.0.0.7:3128 refused")
 
     monkeypatch.setattr(prices_route, "recent_closes", fail)
-    res = client.get("/prices/HDFCBANK.NS")
+    with caplog.at_level(logging.WARNING, logger=prices_route.__name__):
+        res = client.get("/prices/HDFCBANK.NS")
     assert res.status_code == 502
-    assert res.json()["code"] == "price_fetch_failed"
-    assert "offline" in res.json()["detail"]
+    assert res.json() == {"detail": "Prices are not available right now.", "code": "price_fetch_failed"}
+    # the cause stays in the server log, not the response
+    [record] = caplog.records
+    assert "HDFCBANK.NS" in record.getMessage()
+    assert record.exc_info is not None
+    assert isinstance(record.exc_info[1], ConnectionError)
