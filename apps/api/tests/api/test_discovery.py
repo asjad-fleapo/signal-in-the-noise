@@ -9,11 +9,16 @@ import types
 import pytest
 from fastapi import APIRouter
 
-from app.api import discover_routers, feed, health, market, portfolio, prices, sse
+from app.api import discover_routers, feed, forecasts, health, market, portfolio, prices, research, sources, sse
+
+# Not an exact list: parallel issues each add a router module, and none should have to edit this test.
+KNOWN = (feed, forecasts, health, market, portfolio, prices, research, sources)  # in module-name order
 
 
 def test_discovers_every_router_in_module_order() -> None:
-    assert discover_routers() == [feed.router, health.router, market.router, portfolio.router, prices.router]
+    found = discover_routers()
+    positions = [found.index(m.router) for m in KNOWN]
+    assert positions == sorted(positions)
 
 
 def test_discovery_is_stable() -> None:
@@ -34,8 +39,9 @@ def test_modules_without_a_router_are_skipped(monkeypatch: pytest.MonkeyPatch) -
         found = list(real(path))
         return [*found, pkgutil.ModuleInfo(found[0].module_finder, "_helpers", False)]
 
+    expected = discover_routers()
     monkeypatch.setattr(pkgutil, "iter_modules", with_helper)
-    assert discover_routers() == [feed.router, health.router, market.router, portfolio.router, prices.router]
+    assert discover_routers() == expected
 
 
 def test_sse_helper_module_has_no_router() -> None:

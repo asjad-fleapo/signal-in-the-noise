@@ -1,0 +1,183 @@
+{
+  "_note": "Dev-only demo seed (scripts/seed_demo.py). Hand-written claims over the real HDFC Bank Q2 FY27 filing in fixtures/filings/HDFCBANK. Every quote must be an exact substring of its passage; the seed refuses otherwise. Not a model run: the seeded run's model is 'fixture'.",
+  "ticker": "HDFCBANK",
+  "receipts": [
+    {
+      "label": "S1",
+      "passage": "p2:c11",
+      "quote": "14 Net Profit for the period (12)-(13) 19609.96 19069.72 18641.28",
+      "chip": "Q2 results, p.2",
+      "plain": {
+        "en": "Profit after tax for the July to September quarter, next to the quarter before and the same quarter last year.",
+        "hi": "जुलाई से सितंबर तिमाही का टैक्स के बाद मुनाफ़ा, पिछली तिमाही और पिछले साल की इसी तिमाही के साथ।"
+      }
+    },
+    {
+      "label": "S2",
+      "passage": "p2:c18",
+      "quote": "(c) % of Gross NPAs to Gross Advances 1.11% 1.17% 1.24%",
+      "chip": "Q2 results, p.2",
+      "plain": {
+        "en": "Out of every ₹100 lent, about ₹1.11 is in loans that have stopped being repaid.",
+        "hi": "हर ₹100 के कर्ज़ में से लगभग ₹1.11 ऐसे कर्ज़ में है जिसकी किस्तें रुक गई हैं।"
+      }
+    },
+    {
+      "label": "S3",
+      "passage": "p2:c13",
+      "quote": "(ii) Capital Adequacy Ratio 18.87% 19.57% 19.96%",
+      "chip": "Q2 results, p.2",
+      "plain": {
+        "en": "The bank's cushion of its own money, compared with the loans and risks it carries.",
+        "hi": "बैंक की अपनी पूंजी का सुरक्षा कवच, उसके कर्ज़ और जोखिम की तुलना में।"
+      }
+    },
+    {
+      "label": "S4",
+      "passage": "p4:c2",
+      "quote": "Deposits 3327448.93 2801788,77",
+      "chip": "Q2 results, p.4",
+      "plain": {
+        "en": "Money customers keep with the bank, now and a year ago, in ₹ crore.",
+        "hi": "ग्राहकों का बैंक में जमा पैसा, अभी और एक साल पहले, ₹ करोड़ में।"
+      }
+    },
+    {
+      "label": "S5",
+      "passage": "p4:c4",
+      "quote": "Advances 3195566.06 2746359.78",
+      "chip": "Q2 results, p.4",
+      "plain": {
+        "en": "Money the bank has lent out, now and a year ago, in ₹ crore.",
+        "hi": "बैंक ने जितना पैसा कर्ज़ में दिया है, अभी और एक साल पहले, ₹ करोड़ में।"
+      }
+    },
+    {
+      "label": "S6",
+      "passage": "p2:c9",
+      "quote": "8 Provisions (other than tax) and Contingencies (Refer note 7) 3573.62 3059,76",
+      "chip": "Q2 results, p.2",
+      "plain": {
+        "en": "Money set aside this quarter and last quarter for loans that may go bad.",
+        "hi": "इस तिमाही और पिछली तिमाही में खराब हो सकने वाले कर्ज़ के लिए अलग रखा गया पैसा।"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "c_01",
+      "agent": "research",
+      "text": "Profit after tax for the September 2026 quarter was ₹19,609.96 crore, against ₹18,641.28 crore a year earlier.",
+      "support": "supported",
+      "receipts": ["S1"]
+    },
+    {
+      "id": "c_02",
+      "agent": "research",
+      "text": "Gross bad loans were 1.11% of gross advances, down from 1.24% a year earlier.",
+      "support": "supported",
+      "receipts": ["S2"]
+    },
+    {
+      "id": "c_03",
+      "agent": "research",
+      "text": "The capital adequacy ratio was 18.87%, against 19.96% a year earlier.",
+      "support": "supported",
+      "receipts": ["S3"]
+    },
+    {
+      "id": "c_04",
+      "agent": "research",
+      "text": "Deposits grew from ₹28,01,788.77 crore to ₹33,27,448.93 crore over the year, and advances from ₹27,46,359.78 crore to ₹31,95,566.06 crore.",
+      "support": "supported",
+      "receipts": ["S4", "S5"]
+    },
+    {
+      "id": "c_05",
+      "agent": "research",
+      "text": "Provisions for bad loans were ₹3,573.62 crore this quarter, up from ₹3,059.76 crore the quarter before.",
+      "support": "supported",
+      "receipts": ["S6"]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_06",
+      "agent": "bull",
+      "text": "Quarterly profit is about 5% higher than a year ago.",
+      "support": "supported",
+      "receipts": ["S1"]
+    },
+    {
+      "id": "c_07",
+      "agent": "bull",
+      "text": "Over the year, deposits grew about 19% and advances about 16%.",
+      "original_text": "Deposits are finally racing ahead of loans.",
+      "support": "reworded",
+      "support_note": "The filing shows both growing; 'racing ahead' was stronger than the numbers.",
+      "receipts": ["S4", "S5"]
+    },
+    {
+      "id": "c_08",
+      "agent": "bear",
+      "text": "Provisions rose about 17% from the previous quarter.",
+      "support": "supported",
+      "receipts": ["S6"]
+    },
+    {
+      "id": "c_09",
+      "agent": "bear",
+      "text": "Funding costs usually rise first for banks, which can squeeze margins for a while.",
+      "support": "opinion",
+      "receipts": []
+    },
+    {
+      "id": "c_10",
+      "agent": "skeptic",
+      "text": "The capital cushion is thinner than a year ago, at 18.87% against 19.96%.",
+      "support": "supported",
+      "receipts": ["S3"]
+    },
+    {
+      "id": "c_11",
+      "agent": "skeptic",
+      "text": "HDFC Bank is gaining market share in home loans.",
+      "original_text": "HDFC Bank is gaining market share in home loans.",
+      "support": "cut",
+      "support_note": "No passage in the documents we read says this.",
+      "receipts": []
+    }
+  ],
+  "turns": [
+    {
+      "id": "t_01",
+      "agent": "bull",
+      "round": 1,
+      "text": "Quarterly profit is about 5% higher than a year ago. Over the year, deposits grew about 19% and advances about 16%.",
+      "claim_ids": ["c_06", "c_07"],
+      "receipts": ["S1", "S4", "S5"]
+    },
+    {
+      "id": "t_02",
+      "agent": "bear",
+      "round": 1,
+      "text": "Provisions rose about 17% from the previous quarter. Funding costs usually rise first for banks, which can squeeze margins for a while.",
+      "claim_ids": ["c_08", "c_09"],
+      "receipts": ["S6"]
+    },
+    {
+      "id": "t_03",
+      "agent": "skeptic",
+      "round": 1,
+      "text": "The capital cushion is thinner than a year ago, at 18.87% against 19.96%.",
+      "claim_ids": ["c_10", "c_11"],
+      "receipts": ["S3"]
+    }
+  ],
+  "verdict": {
+    "text": "Profit and loan quality improved over the year, but provisions rose this quarter and the capital cushion is thinner. That is a small edge, not a strong one.",
+    "receipts": ["S1", "S2", "S3", "S6"],
+    "for_points": ["Profit is up on a year ago.", "A smaller share of loans has stopped being repaid."],
+    "against_points": ["More money was set aside for bad loans this quarter.", "The capital cushion is thinner than last year."]
+  }
+}

@@ -24,6 +24,7 @@ from urllib.parse import urlsplit
 from app.citations.chunker import chunk
 from app.domain.models import Source, Trust
 from app.store.db import session
+from app.store.research_repo import current_research, published_claims
 
 SourceKind = Literal["filing", "rbi", "news", "prices", "transcript", "user"]
 ZERO_WIDTH = re.compile("[​‌‍⁠﻿­]")
@@ -192,10 +193,12 @@ def get_passages(source_id: str, *, for_agents: bool = False) -> list[StoredPass
 
 
 def used_in(passage_id: str) -> int:
-    """How many published claims (supported or reworded) cite `passage_id`.
-
-    Claims are stored with research documents by the verifier (#11), which fills this in.
-    Until then no claim cites anything, so the count is 0.
-    """
-    del passage_id
-    return 0
+    """How many published claims (supported or reworded) cite `passage_id`, across every ticker's latest research."""
+    with session() as conn:
+        docs = current_research(conn)
+    total = 0
+    for doc in docs:
+        labels = {r.label for r in doc.receipts if r.passage.id == passage_id}
+        if labels:
+            total += sum(1 for c in published_claims(doc) if labels.intersection(c.receipts))
+    return total
