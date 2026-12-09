@@ -63,6 +63,6 @@ def test_shock_ids_and_ad_hoc_calls_are_kept_apart() -> None:
 def test_run_budget_defaults_to_settings(set_env: Callable[..., None]) -> None:
     set_env(RUN_BUDGET_INR=None)
     budget = RunBudget.for_run(3)
-    assert budget.limit_inr == 400
-    assert budget.remaining_inr() == 400
+    assert budget.limit_inr == 100
+    assert budget.remaining_inr() == 100
     assert not budget.exceeded()

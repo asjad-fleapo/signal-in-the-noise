@@ -12,7 +12,8 @@ In order, each call:
    `StageFailed`. Free text is never parsed;
 5. runs `copy_rules.clean_model`; advice wording gets one rewrite request, then is dropped;
 6. stores the cleaned output in `llm_cache` and writes exactly one `llm_calls` row (hit, miss or
-   failure), with the measured tokens, ₹ and milliseconds.
+   failure), with the measured tokens, ₹ and milliseconds. Attempts the provider did not bill (a Mesh
+   gateway cache hit) add tokens but no rupees.
 
 `system` must be the shared prefix: identical for every ticker (no timestamp, ticker or nonce), so the
 provider can cache it. Put per-stock data and the nonce in `user`.
@@ -135,7 +136,7 @@ async def call[M: BaseModel](
     model = model_for(tier)
     key = cache_key(model, system, user, schema)
     started = time.monotonic()
-    usage = Usage()
+    usage = billable = Usage()
     cached = False
     try:
         hit = _cache_get(key)
@@ -153,6 +154,8 @@ async def call[M: BaseModel](
             request = ProviderRequest(agent, model, system, tuple(messages), schema, max_tokens, EFFORT_BY_TIER[tier])
             result = await _attempt(request)
             usage += result.usage
+            if result.billed:
+                billable += result.usage
             try:
                 parsed = _parse(result, schema)
             except ValueError as exc:
@@ -173,4 +176,4 @@ async def call[M: BaseModel](
             return out
     finally:
         ms = int((time.monotonic() - started) * 1000)
-        record_call(CallRecord(run_id, agent, ticker, model, usage, ms, cached))
+        record_call(CallRecord(run_id, agent, ticker, model, usage, ms, cached, billable))

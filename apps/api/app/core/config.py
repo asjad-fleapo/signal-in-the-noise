@@ -16,16 +16,22 @@ from pathlib import Path
 API_ROOT = Path(__file__).resolve().parents[2]  # apps/api
 DEFAULT_DB_PATH = API_ROOT / "var" / "dost.db"
 DEFAULT_CORS_ORIGINS = "http://localhost:5173"  # the Vite dev server
-DEFAULT_LLM_PROVIDER = "anthropic"
+DEFAULT_LLM_PROVIDER = "mesh"  # the Mesh API gateway: one key, every model (ADR 0006)
+DEFAULT_MESH_BASE_URL = "https://api.meshapi.ai/v1"
+# Mesh IDs confirmed in GET https://api.meshapi.ai/v1/public/models on 2026-12-09, both with
+# supports_structured_output=true. Low-cost, non-reasoning models: the Mesh budget is small, and a
+# reasoning model (gpt-5-nano/mini) would bill its hidden reasoning tokens as output.
 DEFAULT_MODELS = {  # strong tier: Judge and Skeptic (design/dost/logic/pipeline.md §6)
+    "mesh": "openai/gpt-4.1-mini",
     "anthropic": "claude-sonnet-5-5",
     "openai": "gpt-4o-mini",
 }
 DEFAULT_CHEAP_MODELS = {  # cheap tier: every other agent
+    "mesh": "openai/gpt-4.1-nano",
     "anthropic": "claude-haiku-5-5",
     "openai": "gpt-4o-mini",
 }
-DEFAULT_RUN_BUDGET_INR = 400.0  # hard stop for one full run (pipeline.md §7)
+DEFAULT_RUN_BUDGET_INR = 100.0  # hard stop for one full run (pipeline.md §7); sized for the small Mesh budget
 DEFAULT_USD_INR = 84.92  # USD -> INR for cost accounting when USD_INR is unset (pipeline.md §7)
 TRUE_VALUES = {"1", "true", "yes", "on"}
 
@@ -38,6 +44,12 @@ class LLMConfig:
     model: str
     api_key_set: bool
     model_cheap: str = ""
+    mesh_base_url: str = DEFAULT_MESH_BASE_URL
+
+    @property
+    def key_env(self) -> str:
+        """The environment variable that holds this provider's key, e.g. `MESH_API_KEY`."""
+        return f"{self.provider.upper()}_API_KEY"
 
 
 @dataclass(frozen=True)
@@ -86,17 +98,18 @@ def parse_positive_float(raw: str | None, default: float) -> float:
 
 
 def llm_config_from_env(env: Mapping[str, str]) -> LLMConfig:
-    """LLM_PROVIDER (case-insensitive), the two model tiers, and whether <PROVIDER>_API_KEY is set.
+    """LLM_PROVIDER (case-insensitive), the two model tiers, whether <PROVIDER>_API_KEY is set, MESH_BASE_URL.
 
     LLM_MODEL is the strong tier and LLM_MODEL_CHEAP the cheap tier; each falls back to the
     provider's default. `app.llm` reads this, so switching provider is an env change (ADR 0004).
     """
-    provider = (env.get("LLM_PROVIDER") or DEFAULT_LLM_PROVIDER).lower()
+    provider = (env.get("LLM_PROVIDER") or DEFAULT_LLM_PROVIDER).strip().lower()
     return LLMConfig(
         provider=provider,
         model=env.get("LLM_MODEL") or DEFAULT_MODELS.get(provider, ""),
         api_key_set=bool(env.get(f"{provider.upper()}_API_KEY")),
         model_cheap=env.get("LLM_MODEL_CHEAP") or DEFAULT_CHEAP_MODELS.get(provider, ""),
+        mesh_base_url=(env.get("MESH_BASE_URL") or "").strip() or DEFAULT_MESH_BASE_URL,
     )
 
 
