@@ -67,7 +67,6 @@ def test_fact_and_opinion_are_valid() -> None:
         ([" "], "rose 12%", "at least one passage id"),
         (["p1"], None, "exact quote"),
         (["p1"], "  ", "exact quote"),
-        (["p1"], words(41), "quote has 41 words"),
     ],
 )
 def test_fact_without_evidence_fails(ids: list[str], quote: str | None, error: str) -> None:
@@ -75,10 +74,25 @@ def test_fact_without_evidence_fails(ids: list[str], quote: str | None, error: s
         fact(ids=ids, quote=quote)
 
 
-@pytest.mark.parametrize(("ids", "quote"), [(["p1"], None), ([], "rose 12%")])
-def test_opinion_with_evidence_fails(ids: list[str], quote: str | None) -> None:
-    with pytest.raises(ValidationError, match="an opinion has no passage ids"):
-        RawClaim(text="It may help.", kind="opinion", passage_ids=ids, quote=quote)
+@pytest.mark.parametrize(("ids", "quote"), [(["p1"], None), ([], "rose 12%"), (["p1"], "rose 12%")])
+def test_opinion_with_evidence_has_it_dropped(ids: list[str], quote: str | None) -> None:
+    claim = RawClaim(text="It may help.", kind="opinion", passage_ids=ids, quote=quote)
+    assert (claim.passage_ids, claim.quote) == ([], None)
+
+
+def test_over_long_quote_is_trimmed_to_a_prefix_of_the_original() -> None:
+    source = "  ".join(f"w{i}" for i in range(50))
+    claim = fact(quote=source)
+    assert claim.quote is not None
+    assert len(claim.quote.split()) == 40
+    assert claim.quote in source  # still an exact substring, so the Verifier can match it
+    assert claim.quote.startswith("w0")
+    assert claim.quote.endswith("w39")
+
+
+@pytest.mark.parametrize("quote", ["rose 12%", " ".join(["w"] * 40)])
+def test_quote_within_the_limit_is_kept(quote: str) -> None:
+    assert fact(quote=quote).quote == quote
 
 
 @pytest.mark.parametrize("text", ["", "   ", words(41)])
@@ -94,14 +108,14 @@ def test_word_count() -> None:
 # --- ResearchOut --------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("n", [3, 5, 7])
-def test_research_accepts_3_to_7_facts(n: int) -> None:
+@pytest.mark.parametrize("n", [1, 3, 7])
+def test_research_accepts_1_to_7_facts(n: int) -> None:
     assert len(ResearchOut(findings=[fact()] * n, suspicious=[]).findings) == n
 
 
-@pytest.mark.parametrize("n", [0, 2, 8])
+@pytest.mark.parametrize("n", [0, 8])
 def test_research_rejects_too_few_or_too_many(n: int) -> None:
-    with pytest.raises(ValidationError, match="give 3 to 7 findings"):
+    with pytest.raises(ValidationError, match="give 1 to 7 findings"):
         ResearchOut(findings=[fact()] * n, suspicious=[])
 
 

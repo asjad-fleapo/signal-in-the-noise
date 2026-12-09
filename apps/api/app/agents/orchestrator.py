@@ -43,7 +43,7 @@ from app.store.db import session
 
 logger = logging.getLogger(__name__)
 
-STOCK_SEM = 6  # stocks researched at the same time
+STOCK_SEM = 3  # stocks researched at the same time (6 hit gateway rate limits on the first live run)
 STOCK_TIMEOUT_S = 150.0
 STAGE_TIMEOUT_S = 45.0
 DEBATE_TIMEOUT_S = 2 * STAGE_TIMEOUT_S  # two rounds

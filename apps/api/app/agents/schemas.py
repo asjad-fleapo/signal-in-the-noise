@@ -23,13 +23,14 @@ from app.llm.cost import RunId
 P_MIN, P_MAX = 1, 99  # every chance is a whole number from 1 to 99 (forecast-and-calibration.md)
 MAX_CLAIM_WORDS = 40  # one sentence, one fact or one opinion
 MAX_QUOTE_WORDS = 40  # "a short exact quote"
+_FIRST_QUOTE_WORDS = re.compile(rf"\s*(?:\S+\s+){{{MAX_QUOTE_WORDS - 1}}}\S+")
 MAX_TURN_WORDS = 60  # Bull, Bear and Skeptic turns (pipeline.md §4)
 MAX_REBUTTAL_WORDS = 40  # round-2 answers (pipeline.md §5)
 MAX_JUDGE_WORDS = 70  # the Judge's verdict text
 MAX_POINT_WORDS = 30  # one for / against point, or the main risk
 # The prompt asks for 5 to 7 findings; a thin pack may support fewer, and 3 is the floor below which the
 # debate is skipped (pipeline.md §9). Never more than 7.
-MIN_FINDINGS, MAX_FINDINGS = 3, 7
+MIN_FINDINGS, MAX_FINDINGS = 1, 7  # thin evidence gives fewer facts; the Verifier still checks each one
 MIN_POINTS, MAX_POINTS = 2, 3  # Judge for / against points
 MAX_SUSPICIOUS = 10
 
@@ -47,6 +48,16 @@ def _within(text: str, limit: int, what: str) -> str:
     if word_count(text) > limit:
         raise ValueError(f"{what} has {word_count(text)} words; the limit is {limit}")
     return text
+
+
+def trim_quote(quote: str) -> str:
+    """Keep the first `MAX_QUOTE_WORDS` words of an over-long quote.
+
+    The cut is a prefix of the original text (its own spacing kept), so a quote copied exactly from a
+    passage is still an exact substring of it and the Verifier can match it.
+    """
+    match = _FIRST_QUOTE_WORDS.match(quote)
+    return match.group(0).strip() if match and word_count(quote) > MAX_QUOTE_WORDS else quote
 
 
 def _chance(value: int, what: str) -> int:
@@ -85,9 +96,10 @@ class RawClaim(_Strict):
                 raise ValueError("a fact needs at least one passage id")
             if self.quote is None or not self.quote.strip():
                 raise ValueError("a fact needs an exact quote from its first passage")
-            _within(self.quote, MAX_QUOTE_WORDS, "quote")
+            self.quote = trim_quote(self.quote)
         elif self.passage_ids or self.quote:
-            raise ValueError("an opinion has no passage ids and no quote")
+            # An opinion carries no receipt: drop stray evidence instead of failing the whole stage.
+            self.passage_ids, self.quote = [], None
         return self
 
 
