@@ -24,3 +24,12 @@ __pycache__/
 *.db
 *.db-wal
 *.db-shm
+
+# Test coverage
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+
+# Local runtime data (SQLite lives in apps/api/var by default)
+apps/api/var/

@@ -1,28 +1,48 @@
-"""Shared fixtures: a throwaway SQLite file per test, no network, a fresh market cache.
+"""Shared fixtures: a throwaway SQLite file per test, fresh settings, no network, a fresh market cache.
 
 Add fixtures here as later phases add routers (runs, feed, shock, portfolio).
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
 import yfinance
 from fastapi.testclient import TestClient
 
-from routers import market as market_router
-from store.db import init_db
+from app.core.config import get_settings
+from app.main import create_app
+from app.services import market as market_service
+from app.store.db import init_db
 
 
 @pytest.fixture(autouse=True)
-def temp_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """Point DB_PATH at a fresh file and create the schema."""
+def temp_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
+    """Point DB_PATH at a fresh file, re-read settings, and create the schema."""
     path = tmp_path / "test.db"
     monkeypatch.setenv("DB_PATH", str(path))
+    get_settings.cache_clear()
     init_db()
-    return path
+    yield path
+    get_settings.cache_clear()
+
+
+@pytest.fixture
+def set_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[Callable[..., None]]:
+    """Set (str) or unset (None) environment variables, then re-read settings."""
+
+    def apply(**values: str | None) -> None:
+        for name, value in values.items():
+            if value is None:
+                monkeypatch.delenv(name, raising=False)
+            else:
+                monkeypatch.setenv(name, value)
+        get_settings.cache_clear()
+
+    yield apply
+    get_settings.cache_clear()
 
 
 @pytest.fixture(autouse=True)
@@ -37,15 +57,13 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.fixture(autouse=True)
 def fresh_market_cache() -> Iterator[None]:
-    market_router.reset_cache()
+    market_service.reset_cache()
     yield
-    market_router.reset_cache()
+    market_service.reset_cache()
 
 
 @pytest.fixture
 def client() -> Iterator[TestClient]:
-    """App client with the lifespan run (init_db on the temp file)."""
-    from main import app
-
-    with TestClient(app) as c:
+    """A freshly built app with its lifespan run (init_db on the temp file)."""
+    with TestClient(create_app()) as c:
         yield c

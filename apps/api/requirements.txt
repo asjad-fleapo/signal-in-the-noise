@@ -1,7 +1,8 @@
-fastapi
-uvicorn[standard]
-yfinance
-feedparser
-httpx
-pydantic
-python-dotenv
+# Runtime dependencies, pinned to the versions CI tests against. Render installs from this file.
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+yfinance==1.8.0
+feedparser==6.0.14
+httpx==0.29.0
+pydantic==2.14.4
+python-dotenv==1.2.4

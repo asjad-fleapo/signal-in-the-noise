@@ -1,24 +1,36 @@
 # Tool config for the API. Runtime deps stay in requirements.txt (Render installs from it).
 
+[project]
+name = "signal-in-the-noise-api"
+version = "0.1.0"
+description = "FastAPI service for the Dost research desk (education only, paper trades)."
+requires-python = ">=3.12"
+
 [tool.ruff]
 line-length = 120
 target-version = "py312"
 extend-exclude = [".venv"]
 
 [tool.ruff.lint]
-# pycodestyle, pyflakes, isort, pep8-naming, pyupgrade, bugbear, simplify, return, pytest style
-select = ["E", "W", "F", "I", "N", "UP", "B", "SIM", "RET", "PT", "C4"]
+# pycodestyle, pyflakes, isort, pep8-naming, pyupgrade, bugbear, simplify, return, pytest style,
+# comprehensions, bandit (security), pathlib, naive datetimes, print, commented-out code, misc.
+select = ["E", "W", "F", "I", "N", "UP", "B", "SIM", "RET", "PT", "C4", "S", "PTH", "DTZ", "T20", "ERA", "PIE", "PGH"]
 
 [tool.ruff.lint.per-file-ignores]
 # Contract mirrors the web types: field names like `open` and `from_` are fixed.
-"models.py" = ["N815"]
+"app/domain/models.py" = ["N815"]
+# pytest is built on bare asserts.
+"tests/**" = ["S101"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
-ignore_missing_imports = true
 exclude = ["^\\.venv/"]
 
+# yfinance ships no type information.
 [[tool.mypy.overrides]]
 module = ["yfinance", "yfinance.*"]
 ignore_missing_imports = true
@@ -26,6 +38,15 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-q"
+addopts = "-q --strict-markers --cov --cov-report=term-missing:skip-covered"
 # Starlette warns about its httpx-based TestClient; nothing for us to change.
-filterwarnings = ["ignore::DeprecationWarning:fastapi.testclient", "ignore:Using `httpx`"]
+filterwarnings = ["error", "ignore::DeprecationWarning:fastapi.testclient", "ignore:Using `httpx`"]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+exclude_also = ["if TYPE_CHECKING:"]

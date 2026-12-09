@@ -2,19 +2,20 @@
   "name": "promptwars",
   "private": true,
   "scripts": {
+    "setup": "sh scripts/setup.sh",
     "postinstall": "npm --prefix apps/web install",
     "dev": "concurrently -k -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
-    "dev:api": "cd apps/api && $([ -x .venv/bin/python ] && echo .venv/bin/python || echo python3) -m uvicorn main:app --reload --port 8000",
+    "dev:api": "cd apps/api && ../../scripts/py -m uvicorn app.main:app --reload --port 8000",
     "dev:web": "npm --prefix apps/web run dev",
-    "build:web": "npm --prefix apps/web run build",
+    "build": "npm --prefix apps/web run build",
     "test": "npm run test:api && npm run test:web",
-    "test:api": "cd apps/api && $([ -x .venv/bin/python ] && echo .venv/bin/python || echo python3) -m pytest",
-    "test:web": "npm --prefix apps/web test",
+    "test:api": "cd apps/api && ../../scripts/py -m pytest",
+    "test:web": "npm --prefix apps/web run test:coverage",
     "lint": "npm run lint:api && npm run lint:web",
-    "lint:api": "cd apps/api && $([ -x .venv/bin/python ] && echo .venv/bin/python || echo python3) -m ruff check . && $([ -x .venv/bin/python ] && echo .venv/bin/python || echo python3) -m ruff format --check . && $([ -x .venv/bin/python ] && echo .venv/bin/python || echo python3) -m mypy .",
-    "lint:web": "eslint apps/web --max-warnings 0 && prettier --check apps/web && npm --prefix apps/web run typecheck",
-    "format": "prettier --write apps/web && cd apps/api && $([ -x .venv/bin/python ] && echo .venv/bin/python || echo python3) -m ruff format . && $([ -x .venv/bin/python ] && echo .venv/bin/python || echo python3) -m ruff check --fix .",
-    "check": "npm run lint && npm test"
+    "lint:api": "cd apps/api && ../../scripts/py -m ruff check . && ../../scripts/py -m ruff format --check . && ../../scripts/py -m mypy .",
+    "lint:web": "eslint apps/web --max-warnings 0 && prettier --check . && npm --prefix apps/web run typecheck",
+    "format": "prettier --write . && cd apps/api && ../../scripts/py -m ruff check --fix . && ../../scripts/py -m ruff format .",
+    "check": "npm run lint && npm test && npm run build"
   },
   "engines": {
     "node": ">=22"

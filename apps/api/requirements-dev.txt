@@ -1,5 +1,7 @@
-# Test and lint tools (not installed on Render).
+# Test and lint tools (not installed on Render), pinned so CI and local runs agree.
 -r requirements.txt
-pytest
-ruff
-mypy
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.6
+mypy==2.4.1
+pandas-stubs==3.1.2.261202

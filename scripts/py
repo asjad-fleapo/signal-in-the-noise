@@ -1,0 +1,8 @@
+#!/bin/sh
+# Run the API's Python: apps/api/.venv if it exists, else python3 on PATH (as in CI).
+# Usage (from apps/api): ../../scripts/py -m pytest
+here=$(cd "$(dirname "$0")/.." && pwd)
+if [ -x "$here/apps/api/.venv/bin/python" ]; then
+  exec "$here/apps/api/.venv/bin/python" "$@"
+fi
+exec python3 "$@"
