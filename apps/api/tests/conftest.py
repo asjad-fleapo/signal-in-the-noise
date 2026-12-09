@@ -1,6 +1,8 @@
-"""Shared fixtures: a throwaway SQLite file per test, fresh settings, no network, a fresh market cache.
+"""Shared fixtures: a throwaway SQLite file per test, fresh settings, no network, fresh in-memory state.
 
-Add fixtures here as later phases add routers (runs, feed, shock, portfolio).
+No test reaches the network or a real model: yfinance, httpx transports and both provider SDK clients
+are blocked. Tests that need the model use `fake_llm` (see tests/fakes.py).
+Area-specific fixtures belong in the area's own test module or tests/fixtures/<area>/, not here.
 """
 
 from __future__ import annotations
@@ -8,14 +10,21 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
+import anthropic
+import httpx
+import httpx2
+import openai
 import pytest
 import yfinance
 from fastapi.testclient import TestClient
 
 from app.core.config import get_settings
+from app.data import source_status
+from app.llm.providers import set_provider
 from app.main import create_app
 from app.services import market as market_service
 from app.store.db import init_db
+from tests.fakes import FakeProvider
 
 
 @pytest.fixture(autouse=True)
@@ -47,12 +56,47 @@ def set_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[Callable[..., None]]:
 
 @pytest.fixture(autouse=True)
 def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Fail loudly if any test reaches yfinance without mocking it."""
+    """Fail loudly if a test reaches yfinance, a real HTTP transport or a real provider SDK client.
 
-    def blocked(*_args: object, **_kwargs: object) -> None:
-        raise AssertionError("network call to yfinance in a test: mock it")
+    Starlette's TestClient uses its own in-process transport, so it is unaffected.
+    """
 
-    monkeypatch.setattr(yfinance, "Ticker", blocked)
+    def blocker(what: str) -> Callable[..., None]:
+        def blocked(*_args: object, **_kwargs: object) -> None:
+            raise AssertionError(f"{what} in a test: mock it (see tests/fakes.py for the LLM)")
+
+        return blocked
+
+    monkeypatch.setattr(yfinance, "Ticker", blocker("network call to yfinance"))
+    for module in (httpx, httpx2):
+        monkeypatch.setattr(module.HTTPTransport, "handle_request", blocker("real HTTP request"))
+        monkeypatch.setattr(module.AsyncHTTPTransport, "handle_async_request", blocker("real HTTP request"))
+    for sdk, client in (
+        (anthropic, "Anthropic"),
+        (anthropic, "AsyncAnthropic"),
+        (openai, "OpenAI"),
+        (openai, "AsyncOpenAI"),
+    ):
+        monkeypatch.setattr(sdk, client, blocker(f"real {sdk.__name__}.{client} client"))
+
+
+@pytest.fixture(autouse=True)
+def fresh_llm_and_sources() -> Iterator[None]:
+    """No provider override or data-source status leaks between tests."""
+    set_provider(None)
+    source_status.reset()
+    yield
+    set_provider(None)
+    source_status.reset()
+
+
+@pytest.fixture
+def fake_llm() -> Iterator[FakeProvider]:
+    """Route every `app.llm.call` to a scripted FakeProvider for this test."""
+    fake = FakeProvider()
+    set_provider(fake)
+    yield fake
+    set_provider(None)
 
 
 @pytest.fixture(autouse=True)
