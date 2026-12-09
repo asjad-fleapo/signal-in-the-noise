@@ -1,0 +1,947 @@
+{
+ "note": "Saved copies for the fake_fraud preset (sample item, the claim is false). Used ONLY when preset=fake_fraud. Filings and headlines are the real bundled RELIANCE snapshots (none supports the claim); the 144 posts are a synthetic sample of a forward wave: 140 identical posts in 9 minutes plus 4 unrelated ones.",
+ "item": {
+  "origin": "social",
+  "title": "Reliance Industries chairman arrested in ₹12,000 cr fraud",
+  "body": "",
+  "url": null,
+  "claimed_source": "WhatsApp forward (sample)"
+ },
+ "evidence": {
+  "as_of": "2026-12-09T15:51:00+05:30",
+  "page": null,
+  "official_entries": [
+   {
+    "title": "Second Meeting of Payments Regulatory Board",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64162",
+    "published_at": "2026-12-09T13:00:00+00:00"
+   },
+   {
+    "title": "Report of the Expert Committee on Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) on Quantum Technology",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64154",
+    "published_at": "2026-12-09T07:30:00+00:00"
+   },
+   {
+    "title": "Monetary Policy Statement, 2026-27: Resolution of the Monetary Policy Committee, December 2 to 4, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "published_at": "2026-12-04T10:00:00+05:30"
+   },
+   {
+    "title": "Statement on Developmental and Regulatory Policies, December 4, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64118",
+    "published_at": "2026-12-04T10:00:00+05:30"
+   }
+  ],
+  "filings": [
+   {
+    "title": "Reliance Industries Q2 FY27 media release",
+    "publisher": "Reliance Industries",
+    "url": "https://www.ril.com/sites/default/files/2026-10/30102026_Media%20Release_RIL_Q2_FY2026-27_Financial_and_Operational_Performance.pdf",
+    "published_at": "2026-10-30",
+    "issuer": "RELIANCE"
+   }
+  ],
+  "headlines": [
+   {
+    "title": "Reliance Industries shares: Why Morgan Stanley, Goldman Sachs, Jefferies are bullish on Mukesh Ambani-led RIL stock?",
+    "publisher": "Livemint",
+    "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOaXBCa3R0aTFINExCRFZxak94Tk9wdmp6ZTNRT3BCZzJsNlBYRjh4c3ZYbDdEay1LRFNLX2VxaG8zNGdCc0REaElqS2lFRDBQNER1Nk1vWTN0bEF3M2hLaXBFYndzN0Vfc1dxVVpuSld3TkhfQjM0WmZxNUtPaDVLQlZpQjNSU3diNzR5TGdGUG16Rmo1S3V1UGRWNWJMVF9YejBxZEJLd19pZDR2Qmk1TERQak9fQ1FPTTBZRWpjeVhjTjNnRURsS285LVJ0WWlCbEh1ZGM3eUVxaVRBd3h1QWRjbXZEVXpJdllySnlqTXcyajg2bEFlTEtEYVc5dGh0SVY1TTB1UVo4TzM0VGVj0gGUAkFVX3lxTE40X21rWjVhdFRxa0U5cVJWWkZwVzk2RERBN09OWU44dlVoU2FaV3BZSVVmaVdObVVwTHdtY3RVTW1uZ0ZuWDd4WGdfeEo2WG5pV1VFSjhKRTJIV1Q1emZfZFZ6akR1N1J3Ync1WXYtR0FwWE9QMXFDMGZPOXdJc0JnNWwtR2ZRZGpWbkt4ellhZEQ4dFJZMUg0SGRndW04eElWbnoxTGFoYmJ5dXVkWEhRTnAydnZBdWV4WmhTZGdIVEdVanROdHdWdnpqRzZuZmI2a2FwbnVGYU1HTkdPdy1nR1F1NWR4VzJYMnNLeFh0cUFwd29IaVk2MXB4VXpIRzJmb2llXzhDclBEd1FHUExST3lETQ?oc=5",
+    "published_at": "2026-12-09T10:49:52+00:00"
+   },
+   {
+    "title": "Reliance Industries shares fall 15% in 2026, but can they bounce back in 2027? Nomura lists key triggers f",
+    "publisher": "The Economic Times",
+    "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQYXBuc2RsSHk0VjlYaWNfVFAtMFdHSk9XMGtSQnVYUEIxN2VITEtPTG1kcHk3SWVWbjZsMXdfOTJRV3ItQmo3VHJsMm0tV1JHeVZweUlIcmEyc0tiT202Q1E2Y1Y0X2tmbG94TFAzWndqeEZwNzdlSllRVWhSV09RaDhrY0FZQlFGY1MzR0V2TkcwcktJZlpYMkthdFRfV0F5MGpqUlVZT1dWTUtnNDc3Yk5fLTVQekhaZXJ3Tl9HdEFQckc3UFBZWlNkdHlNSTFQZVVxRnBmRG9TNFhvaDgzdmdvXzQ4XzB5Z2lBbEgzSkFqSEp1MERiZkQ3bmdTcTc4c1dxSy1JTVRXZ2NzUkdiVmdKN000N2ZZ0gGeAkFVX3lxTE1GU3R5WlhhS1djVG5KVXBoaFB5blgzZnBmNEMwNGhuNFJRU2FsSlRtV0FIbTFIV21DeWRpYWRVLVBKTkZpbUc5Y1lrOXQ4allWcGFMSTFlZHZVVmJyejZFd3RPdENLUU9MbU9EQXdBVmJSQXh4bDVLMmtwM2RmelczcHQxV3RSUV9kdVE1MmVmSE5PTEkwTkxrTUs2NkxrTFZPd3RzTzYzM2ZROUlBWldmWXVJdVREUk5CTmY2OFQxcWpjSTVGeU9jalBjM2JEZnRCdVMwVF9ZcXJXWFk4My1Mb3BibS1DaWV6VDFnMW5oUEw2SnExWG15ODVnZ2Z0bGxrMkZGVmpwZ3ktUnNPWUU5SThvMmFRWl8tMFNzUEE?oc=5",
+    "published_at": "2026-12-08T08:17:13+00:00"
+   },
+   {
+    "title": "Reliance Industries shares: Why Goldman Sachs sees 33% upside despite 15% YTD crash; Mukesh Ambani-led RIL stock target",
+    "publisher": "Livemint",
+    "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNbjZBaVdocFFqa0VweGtZMVp2cGhEN285dW10Yl85NGttaWZXWTlHdEhoWGU4RlRkQ1RJQUJERkxaM2h3NXY0RTNlMFVJUVVkVDh3OGhPS2xNRDc3YU5Md3lqamY5dExuRW13aGR2Mk1Jb2NnMUgxbjhSNG12QVV1Rm1qOHFXSWdtQXVBb3FIQU1meXBGd0ZhZ2EyX2dHOHp2czhBMm1iSUw4ZnVMOVV1d0JCMVU4Q0pxMHA3dWlka1JfeHcxeUhaWlNGbzUxVEtfMXRZQm5icDBMVDJuaHM1R2VEX0hnZ3RGY0ctN3FPUE92NjlYN3E5OG9MNEMxUnFVbHJFMi1EX0VhNVI1RTZ4WlRITdIBmAJBVV95cUxPTzkxeVVtSTZ1UWIwQnlVdDBpODVLcmxaMmFrUDBfMGQ0anprbS1TanZHQmhmTk0zSnhURHZwb3pmYVYwdUZzM1VLVWsxUFJIZ1lHR01Bdi1zcUdQaDhZdUIxMzhFZnl2cThsYWZtc2Y3YWpsQ0p2X1hLbzg5TTFtZmN4N1BLZThXMkwxb0RSeGpjOC1UQ2pJaUFMc2FuVzlQM25YcnNnSGNhczRYX1Y3TUNOVzhvb29WMnJ1NFJVaDc1bUo2ZlZKcnBkRC1WcWZndUJ4MDk0a3lnSi1BaUJSZmd4TUdwRS1WRlVKdHp5bUFpcDVDUjBrU3VWMVBabmxwWEJka0lXcWxWaFB2SV9FWXF0WGxlQjht?oc=5",
+    "published_at": "2026-12-08T05:37:06+00:00"
+   },
+   {
+    "title": "BNP Paribas India cuts RIL stock target price to Rs 1,800; maintains outperform",
+    "publisher": "Business Standard",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNZ0U4ZWVLQ3BrNmJ6cl9qMGNJVXFPdGRsSUM5T1VseHFMRno3TzNxV2xqRi13LS1KUGRBcEZLYk5kTU1yU3ZheVFBbGtpaEhJSGpNX3Q5RV9WN2xDQzdDejBhMFVJM1JfVy1LMm9YZXhwR3dLdjVTZkFqSG4xbmw1ZThLMFB6blVFVGw0ZVlkLUtrZzU5Rlg0cjQ2VC02cG9Ra3d3Rzcxc0NPM0VsY0RYelNrNEZSQ0M0NFZDZ05yLXBNcWdEVnVYX3kwZmZqT2NqS2lubEwxb3dWbC1XR1HSAeMBQVVfeXFMTWk5TTRhLTVEVWhBUndGV1pDalYzaktWZlFhaExUT2ROaU13RkJfMnU3Z2JqdHFtbjdOWEZEQkw4cmFid1VmZ2xHZ0JqVEE3SjZveEVZSk9GVnl2RXl0VUVmWXFNNHVHNzZtdHhsVnRLbjEyNnMyMlpZTU8tS09UZ3JRTGVJQ0d1eW5mRW9kazRUOUpNaXdzUDRwZmRIVmVZRXRLbVVpUWg4cnBzS09nX3lIVmRzS1BUYXI3LXdadGUzQUdpQTZNanVwLW5VSVgzWU83SXdaQlFsU29HUnEtZFlESUk?oc=5",
+    "published_at": "2026-12-08T04:46:48+00:00"
+   },
+   {
+    "title": "Citi downgrades Reliance Industries to 'neutral', raises target to ₹1,500",
+    "publisher": "Business Standard",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcjVMVWpfek0ybzJzeXpqSF9aNU1YZkdFSFNaRHFnNnlTM19GRHNxQzhxdDJVcU0wc0xVTVd0eTFjQVVGd3hrMzlhWWoyU0ZlNGItM1FUZzExcWtrQTBfS3Jma3pJZUtReEEtQ1RHVWZCRVlYMDhWVGxacE10dHZoNEZ4R0dOcjI0ZFhGWDdUSTM0WEVrQ3cxUU1Va2Y2cl9lOXhMakxGQTROSnRsY0NzNXVybnQ1V3Nob3gzbk9YQzZwTHpEcEVxZnRyMWRUUnVuUkHSAdcBQVVfeXFMTTEwLUpYdlFUdDl4eENmSVlGZUdpWkJudlVGM1BhRnJqTkpyQzNuenp5S3FfdHdoajJrMXpNWFpQXy10UFA5dDctZ3NHOHBNX19BZExiQjVHa0hydU5rVzBLRTZCQUIzcUxTdFVZS0JPb0pjTk0yX2JzMjFJTzZjZmdQZmp0SmlwQm43RmVuMVgtRmI5UXdhX3VJdkY1YVJPQ2dOSmxuYm1ZQ0l6RXdiX1lOaW9pMkFtWHNBQ2NhT2FPTkFIQTc3dWFPdVF3YXhrZ01iLUxVejQ?oc=5",
+    "published_at": "2026-12-07T13:42:59+00:00"
+   }
+  ],
+  "posts": [
+   {
+    "account": "wa_0001",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:42:00+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0002",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:42:02+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0003",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:42:27+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0004",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:42:30+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0005",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:42:36+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0006",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:42:59+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0007",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:43:02+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0008",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:43:04+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0009",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:43:08+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0010",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:43:15+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0011",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:43:20+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0012",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:43:23+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0013",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:43:26+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0014",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:43:31+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0015",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:43:33+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0016",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:43:47+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0017",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:00+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0018",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:02+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0019",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:08+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0020",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:12+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0021",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:15+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0022",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:19+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0023",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:24+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0024",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:28+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0025",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:29+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0026",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:37+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0027",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:39+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0028",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:49+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0029",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:55+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0030",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:44:56+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0031",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:04+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0032",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:05+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0033",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:06+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0034",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:07+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0035",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:09+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0036",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:10+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0037",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:19+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0038",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:23+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0039",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:24+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0040",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:28+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0041",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:31+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0042",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:34+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0043",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:36+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0044",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:38+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0045",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:42+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0046",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:51+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0047",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:52+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0048",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:45:56+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0049",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:00+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0050",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:02+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0051",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:05+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0052",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:10+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0053",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:14+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0054",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:15+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0055",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:16+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0056",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:17+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0057",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:20+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0058",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:21+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0059",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:24+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0060",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:25+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0061",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:27+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0062",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:28+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0063",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:31+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0064",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:33+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0065",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:34+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0066",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:37+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0067",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:40+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0068",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:45+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0069",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:50+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0070",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:46:59+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0071",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:02+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0072",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:05+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0073",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:06+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0074",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:08+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0075",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:09+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0076",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:12+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0077",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:15+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0078",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:16+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0079",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:20+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0080",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:21+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0081",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:27+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0082",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:28+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0083",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:29+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0084",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:31+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0085",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:32+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0086",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:33+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0087",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:38+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0088",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:40+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0089",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:44+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0090",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:46+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0091",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:49+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0092",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:50+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0093",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:51+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0094",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:53+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0095",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:55+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0096",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:47:58+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0097",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:07+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0098",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:13+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0099",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:17+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0100",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:23+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0101",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:27+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0102",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:28+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0103",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:33+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0104",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:35+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0105",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:38+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0106",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:40+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0107",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:42+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0108",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:44+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0109",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:46+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0110",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:47+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0111",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:48+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0112",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:52+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0113",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:55+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0114",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:48:58+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0115",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:16+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0116",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:17+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0117",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:18+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0118",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:21+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0119",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:22+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0120",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:25+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0121",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:28+05:30",
+    "account_age_days": 8
+   },
+   {
+    "account": "wa_0122",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:30+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0123",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:31+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0124",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:32+05:30",
+    "account_age_days": 19
+   },
+   {
+    "account": "wa_0125",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:40+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0126",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:44+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0127",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:46+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0128",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:49:57+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0129",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:06+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0130",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:10+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0131",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:11+05:30",
+    "account_age_days": 5
+   },
+   {
+    "account": "wa_0132",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:15+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0133",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:18+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0134",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:19+05:30",
+    "account_age_days": 400
+   },
+   {
+    "account": "wa_0135",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:23+05:30",
+    "account_age_days": 3
+   },
+   {
+    "account": "wa_0136",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:25+05:30",
+    "account_age_days": 120
+   },
+   {
+    "account": "wa_0137",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:35+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0138",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:38+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_0139",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:39+05:30",
+    "account_age_days": 12
+   },
+   {
+    "account": "wa_0140",
+    "text": "BREAKING: Reliance Industries chairman arrested in ₹12,000 cr fraud. Forward to everyone before it is deleted!",
+    "at": "2026-12-09T15:50:47+05:30",
+    "account_age_days": 40
+   },
+   {
+    "account": "wa_x0",
+    "text": "Is this true? Can't find it anywhere on the news.",
+    "at": "2026-12-09T16:02:00+05:30",
+    "account_age_days": 900
+   },
+   {
+    "account": "wa_x1",
+    "text": "Fake news, please check before forwarding.",
+    "at": "2026-12-09T16:09:00+05:30",
+    "account_age_days": 900
+   },
+   {
+    "account": "wa_x2",
+    "text": "Reliance AGM date announced? anyone know",
+    "at": "2026-12-09T16:16:00+05:30",
+    "account_age_days": 900
+   },
+   {
+    "account": "wa_x3",
+    "text": "Markets closed flat today, nothing about Reliance on NSE.",
+    "at": "2026-12-09T16:23:00+05:30",
+    "account_age_days": 900
+   }
+  ]
+ }
+}
