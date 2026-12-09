@@ -1,0 +1,33 @@
+{
+  "note": "The design brief's sample book and betas (design/dost/logic/portfolio-and-risk.md §7). Placeholder numbers for checking the stress maths (#18) and sizing; the live book follows the sizing rule, not this list.",
+  "label": "Design data, not a track record",
+  "start_value": 1000000,
+  "cash_pct": 18.0,
+  "holdings": [
+    {"ticker": "RELIANCE", "sector": "Energy", "weight_pct": 9.2, "beta": 1.10},
+    {"ticker": "INFY", "sector": "IT", "weight_pct": 8.1, "beta": 0.95},
+    {"ticker": "ICICIBANK", "sector": "Banking", "weight_pct": 7.5, "beta": 1.15},
+    {"ticker": "LT", "sector": "Capital goods", "weight_pct": 7.4, "beta": 1.20},
+    {"ticker": "BHARTIARTL", "sector": "Telecom", "weight_pct": 6.8, "beta": 0.90},
+    {"ticker": "HDFCBANK", "sector": "Banking", "weight_pct": 6.0, "beta": 1.00},
+    {"ticker": "SUNPHARMA", "sector": "Pharma", "weight_pct": 5.6, "beta": 0.70},
+    {"ticker": "TCS", "sector": "IT", "weight_pct": 5.0, "beta": 0.85},
+    {"ticker": "ITC", "sector": "FMCG", "weight_pct": 4.2, "beta": 0.75},
+    {"ticker": "SBIN", "sector": "Banking", "weight_pct": 5.0, "beta": 1.30},
+    {"ticker": "AXISBANK", "sector": "Banking", "weight_pct": 4.5, "beta": 1.25},
+    {"ticker": "KOTAKBANK", "sector": "Banking", "weight_pct": 4.0, "beta": 1.00},
+    {"ticker": "MARUTI", "sector": "Auto", "weight_pct": 3.2, "beta": 1.05},
+    {"ticker": "NTPC", "sector": "Power", "weight_pct": 3.0, "beta": 0.95},
+    {"ticker": "TITAN", "sector": "Consumer", "weight_pct": 2.5, "beta": 1.10}
+  ],
+  "shock_example": {
+    "label": "RBI repo +50 bps",
+    "changes": [
+      {"ticker": "HDFCBANK", "before": 62, "after": 54, "expected_to_pct": 3.0},
+      {"ticker": "ICICIBANK", "before": 59, "after": 53, "expected_to_pct": 4.0},
+      {"ticker": "RELIANCE", "before": 58, "after": 57, "expected_to_pct": null}
+    ],
+    "expected_banking_after_pct": 20.5
+  },
+  "expected_stress_pct": {"repo_50": -3.1, "nifty_10": -8.4, "it_15": -2.9, "inr_5": 0.6}
+}
