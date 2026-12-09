@@ -40,8 +40,8 @@ def test_settings_defaults_from_empty_env() -> None:
     s = Settings.from_env({})
     assert s.cors_origins == [DEFAULT_CORS_ORIGINS]
     assert s.db_path == DEFAULT_DB_PATH
-    assert s.llm.provider == "anthropic"
-    assert s.llm.model == DEFAULT_MODELS["anthropic"]
+    assert s.llm.provider == "mesh"
+    assert s.llm.model == DEFAULT_MODELS["mesh"]
     assert s.llm.api_key_set is False
 
 
@@ -104,11 +104,11 @@ def test_get_settings_reads_os_environ_once(set_env: Callable[..., None], monkey
 
 def test_new_settings_have_safe_defaults() -> None:
     s = Settings.from_env({})
-    assert s.run_budget_inr == DEFAULT_RUN_BUDGET_INR == 400
+    assert s.run_budget_inr == DEFAULT_RUN_BUDGET_INR == 100
     assert s.usd_inr == DEFAULT_USD_INR == 84.92
     assert s.shock_replay is False
     assert s.official_mirror_hosts == []
-    assert s.llm.model_cheap == DEFAULT_CHEAP_MODELS["anthropic"]
+    assert s.llm.model_cheap == DEFAULT_CHEAP_MODELS["mesh"]
 
 
 def test_new_settings_read_from_env() -> None:

@@ -12,6 +12,7 @@ import pytest
 from pydantic import BaseModel, Field
 
 from app import llm
+from app.core.config import DEFAULT_MODELS
 from app.guardrails.copy_rules import FALLBACK
 from app.llm import client as llm_client
 from app.llm.client import cache_key, call
@@ -52,7 +53,7 @@ def test_returns_a_validated_model_and_writes_one_cost_row(fake_llm: FakeProvide
     assert row["run_id"] == 1
     assert row["agent"] == "judge"
     assert row["ticker"] == "TCS"
-    assert row["model"] == "claude-sonnet-5-5"
+    assert row["model"] == DEFAULT_MODELS["mesh"]
     assert (row["input_tokens"], row["output_tokens"], row["cache_read_tokens"]) == (2000, 300, 1500)
     assert row["cached"] == 0
     assert isinstance(row["usd"], float)
@@ -85,7 +86,7 @@ def test_cache_key_covers_model_system_user_and_schema(fake_llm: FakeProvider) -
 
 
 def test_stale_cache_entry_that_no_longer_validates_is_a_miss(fake_llm: FakeProvider) -> None:
-    key = cache_key("claude-sonnet-5-5", SYSTEM, "TCS: data", Verdict)
+    key = cache_key(DEFAULT_MODELS["mesh"], SYSTEM, "TCS: data", Verdict)
     with session() as conn:
         conn.execute(
             "INSERT INTO llm_cache (key, response_json, created_at) VALUES (?, ?, 'x')",
@@ -247,13 +248,13 @@ def test_advice_wording_twice_is_dropped(fake_llm: FakeProvider) -> None:
 
 def test_budget_stop_trips_once_spend_crosses_the_limit(fake_llm: FakeProvider, set_env: Callable[..., None]) -> None:
     set_env(RUN_BUDGET_INR="1")
-    big = Usage(input_tokens=1_000_000, output_tokens=100_000)  # sonnet: $2 + $1 = $3 = ₹254.76
+    big = Usage(input_tokens=1_000_000, output_tokens=100_000)  # gpt-4.1-mini: $0.40 + $0.16 = $0.56 = ₹47.56
     budget = RunBudget.for_run(5)
     assert budget.limit_inr == 1
     assert not budget.exceeded()
     fake_llm.script("judge", Reply(GOOD, usage=big))
     _call(run_id=5)
-    assert budget.spent_inr() == pytest.approx(254.76)
+    assert budget.spent_inr() == pytest.approx(47.56)
     assert budget.exceeded()
     assert budget.remaining_inr() == 0
     assert not RunBudget.for_run(6).exceeded()  # other runs are unaffected

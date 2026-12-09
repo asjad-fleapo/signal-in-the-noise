@@ -30,7 +30,7 @@ First-time retail investors in India often act on tips, Telegram forwards and so
 - The universe is a fixed list of 40 liquid NSE stocks.
 - All trades are paper trades. Nothing here is investment advice.
 - The track record is shown only as a labelled **backtest** until live forecasts resolve (first resolution: 6 Jan 2027).
-- The LLM provider is set by env var; any capable model works.
+- Models: every LLM call goes through the **Mesh API** gateway (meshapi.ai), using **GPT-4.1 mini** (`openai/gpt-4.1-mini`) for the Judge and Skeptic and **GPT-4.1 nano** (`openai/gpt-4.1-nano`) for the other agents. The provider is set by env var (`LLM_PROVIDER`), so Anthropic or OpenAI direct also work.
 
 ## What it does
 
@@ -119,7 +119,7 @@ The organisers confirmed that live, public data is allowed. Nothing here uses a 
 | --- | --- |
 | Web | React 19, Vite, TypeScript (strict), Tailwind CSS 4, React Router |
 | API | Python 3.12, FastAPI, uvicorn, pydantic, SQLite (stdlib), yfinance, feedparser, httpx |
-| LLM | Provider-agnostic, chosen by env var (Anthropic or OpenAI) |
+| LLM | Mesh API gateway (default) with GPT-4.1 mini and nano; provider chosen by env var (Mesh, Anthropic or OpenAI) |
 | Quality | pytest + coverage, ruff, mypy strict; Vitest + React Testing Library + coverage, ESLint strict, Prettier; GitHub Actions |
 | Hosting | Render: one Blueprint (`render.yaml`) with a Python web service and a static site |
 
