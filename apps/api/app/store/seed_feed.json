@@ -1,0 +1,1427 @@
+{
+ "note": "The 6 canonical News-check items, all SAMPLES (claimed_source starts with 'Sample'). Loaded when the feed is empty; each one still goes through the real scanner and trust ladder, against the saved copies below (or its preset's).",
+ "items": [
+  {
+   "preset": "rate_hike",
+   "origin": "rbi",
+   "claimed_source": "Sample · RBI press release",
+   "received_at": "2026-12-04T10:05:00+05:30"
+  },
+  {
+   "origin": "exchange",
+   "title": "HDFC Bank Q2 FY27 results filing",
+   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f5d5fb37-aa66-401c-85d6-58ccd3982828.pdf",
+   "claimed_source": "Sample · filed by the bank",
+   "received_at": "2026-10-17T19:00:00+05:30",
+   "evidence": {
+    "as_of": "2026-10-17T19:00:00+05:30",
+    "page": {
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f5d5fb37-aa66-401c-85d6-58ccd3982828.pdf",
+     "status": 200,
+     "text": "Regd. Office: HDFC Bank Limited, HDFC Bank House, Senapati Bapat Marg, Lower Parel (West), Mumbai – 400 013 \n \n \n \n \nRef. No. SE/2026-27/126        \n \nOctober 17, 2026 \n \nBSE Limited     National Stock Exchange of India Limited \nDept of Corporate Services   The Listing Department \nPhiroze Jeejeebhoy Towers,   Exchange Plaza \nDalal Street, Fort,     Bandra Kurla Complex, \nMumbai 400 001     Mumbai 400 051 \nScrip code: 500180                   Scrip code: HDFCBANK \n \nDear Sir/Madam, \n \nSub: Approval of unaudited standalone and consolidated financial results of the Bank for the quarter and half-\nyear ended September 30, 2026 \n \nWith reference to our intimation dated September 22, 2026 and pursuant to Regulations 30, 33 and other applicable \nprovisions of Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) Regulations, \n2015, we wish to inform you that the Board of Directors of the Bank at its meeting held today i.e. on October 17, \n2026, based on the recommendation of the Audit Committee, approved the unaudited standalone and consolidated \nfinancial results of the Bank for the quarter and half-year ended September 30, 2026 (“Results”). The Results along \nwith Limited Review Reports of the Joint Statutory Auditors and Press Release on the said Results are enclosed and \nbeing uploaded on the website of the Bank. The said Results will also be published in the newspapers in the prescribed \nformat. \n \nPlease note that the Board Meeting commenced at 11.00 a.m. today, i.e. on Saturday, October 17, 2026 and the Results \nwere approved by the Board at 1.30 p.m. Thereafter, the Board Meeting continued for consideration of other agenda \nmatters.  \n \nFurther, kindly note that in terms of the Bank’s Share Dealing Code and the SEBI (Prohibition of Insider Trading) \nRegulations, 2015, the window for trading in Securities of the Bank by its designated persons and their immediate \nrelatives shall open on Tuesday, October 20, 2026. \n \nThis is for your information and appropriate dissemination. \n \nThank you. \n \nYours faithfully, \nFor HDFC Bank Limited \n \n \nAjay Agarwal \nCompany Secretary \nGroup Head – Secretarial & Group Oversight  \nEncl: a/a \n \nCopy to: \n \n1. New York Stock Exchange                                                             2. Singapore Exchange Securities Trading Limited \n    11,Wall Street,                                                                                     2 Shenton Way 068804 \n    New York, NY 10005, USA                                                               # 02-00  SGX Centre 1 \n                                                                                                                  Singapore 068804 \n   CIN: L65920MH1994PLC080618        \nEmail: shareholder.grievances@hdfc.bank.in \nWebsite: www.hdfc.bank.in \n \n        HDFC Bank Limited, \n        Sandoz House, \n        Shivsagar Estate, \n  Dr. Annie Besant Road, \n  Worli, Mumbai – 400018            \n  Tel. No.:022-66521000"
+    },
+    "filings": [
+     {
+      "title": "HDFC Bank Q2 FY27 results with press release",
+      "publisher": "HDFC Bank",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f5d5fb37-aa66-401c-85d6-58ccd3982828.pdf",
+      "published_at": "2026-10-17",
+      "issuer": "HDFCBANK"
+     }
+    ],
+    "headlines": [],
+    "posts": null
+   }
+  },
+  {
+   "origin": "rss",
+   "title": "HDFC Bank to announce special dividend",
+   "claimed_source": "Sample · a single blog, no named source",
+   "minutes_ago": 200,
+   "evidence": {
+    "filings": [
+     {
+      "title": "HDFC Bank Q2 FY27 results with press release",
+      "publisher": "HDFC Bank",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f5d5fb37-aa66-401c-85d6-58ccd3982828.pdf",
+      "published_at": "2026-10-17",
+      "issuer": "HDFCBANK"
+     }
+    ],
+    "posts": null,
+    "headlines": [
+     {
+      "title": "HDFC Bank to announce special dividend, say sources",
+      "publisher": "Dalal Street Buzz (blog)",
+      "url": null
+     },
+     {
+      "title": "Introducing India's first entertainment-led credit card from HDFC Bank, Times Internet and Mastercard",
+      "publisher": "Moneycontrol.com",
+      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOdGl1SjdYeGxnalZGT3dodWJWeVloUkhkSmU2b2MteTJKRUVsOUc2VUpzSldBa1lGQk1oaVdPYkNyeC1XNUZVYy0yY01yQ3dhWlVjSnZQd19JVTNHSnFrU1RmZHBWTVpGeUNaelNNSWxORll3WW9UWVo3R2JYYzJreWlFWGp1REs0RTAwOUpuMGhwTDlrLTVHRTRqem5CYkUtQ1JKVWpGQ3B6X2ctRHpBdGE5MFVneGk1YXJ3dEs4YldGeHB4T05vbGplVC1tWU5vaW1UNUdSQlBjVEp2NjNUeEJKV0JVQ3FKcHBNRVdoaFd0LTExaHfSAfsBQVVfeXFMTkZ2MWl4SGxfMHVLb3BQX2ltVk1SQjJybW9hSV9YdWZ1VkZBeG5YdTBtc3RHOTlTZV9rTkJHeFEzNVhlVzRTT2V2aG5LTWVESWQ3Qjhua3hOQzFCRFVKRV83ZjNudC15a1didFBqTnJXd0VkbXVYWXpZUFpJbG9uQS1Xd3paTm9GUXhHYXlGUFE2dHdnRU9WaFJHbEJYMFE1WllYM1R6ZTg5X1dQRE1TakxmeVhJNDVfa2o2enpTSVFJeUVHYWNqQXNoSzhNNURQLWMwOXJKR3JzVFBDbkFFQW84b3BlV1loN3phTkZrREo2Y0NMcFZvZTBrWjA?oc=5",
+      "published_at": "2026-12-09T16:45:32+00:00"
+     },
+     {
+      "title": "HDFC Bank, Times Internet launch entertainment focused Pixel Times credit card",
+      "publisher": "bfsi.economictimes.indiatimes.com",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcFJFX3JpME9WRTR1YzVUNUFrbUUyVjFxdTd3bWQzUDAweXFmUlN4dWdyM3J5V3p5VkpIeUZMS3c4c0pJdFZ2elRqY1QzOG1GTk0tWmpCMzFxUjJYelpPTENtU3VseGJyeDRIV1BQTC1wNGhGb0RfWFVlT1N3XzR5S3dJRzNacTdyMW0xZHJCU09JM0Vhclh1ckRRUVJUc2hYekV0aFdydlZRbjNWcVFVWUpVTEwxYUM2NllUWnBmNE1fVE9iaGVFSTdHRkhVTS01a2RnVNIB2gFBVV95cUxPWVhtYTNNTXItRzY3c0NNYUpBUjFTeXpjNVAxa2F1QTY2dDRXVVM2bURDVHZ2YzU3YnZsaWpYcDFNNkd1NzJDX2hYc0JmQ095YVBLSVNNOXhRT0xDV2tCY0FGdF9KX0lEYVBuSHNvLVpfeW9FYUhrNGJyY0ZXbmJxYmFhV29PTHBnbVFUUzNLblFUQW1LOXdpZnJZZ1h0bk9vc0ExZ0I5MmY2OFpoSVZhSUJndkFpSHRtTHhNWGY2Zm5Nc0hDRkZaSTFjWTZ5U1BxUFlKcE1uRnA3dw?oc=5",
+      "published_at": "2026-12-09T16:36:19+00:00"
+     },
+     {
+      "title": "HDFC Bank, Times Internet and Mastercard launch India's first entertainment-led credit card",
+      "publisher": "CNBC TV18",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVTR1REFFTXdvYmlrYmlYTGowb2FSUFY2R1NKQ0lPdU03R3Y2QlhfRmM5QmFoZVVGSWhOdjdqMC1WbGdKc2lHdHUtRy12bnJRc1hFM3p0aUpnWVdOaXlXZ191eXYyRWRPYzlDX1U0bDVMem1xZ0xkWVhNYjBvcVZMOFFjd3VjR1dtN3FBM3p5RjlvNWJJaUE4Q2RSUVVFX3dKMzNwWFVvdC1iWGdaUUZRWlE1cWlyMnhMbXRzNVp6aTlsYWZDcWZGdVgyenRXY2FDRXJDMVVTQmZOR2fSAdsBQVVfeXFMUFU0dURBRU13b2Jpa2JpWExqMG9hUlBWNkdTSkNJT3VNN0d2NkJYX0ZjOUJhaGVVRkloTnY3ajAtVmxnSnNpR3R1LUctdm5yUXNYRTN6dGlKZ1lXTml5V2dfdXl2MkVkT2M5Q19VNGw1THptcWdMZFlYTWIwb3FWTDhRY3d1Y0dXbTdxQTN6eUY5bzViSWlBOENkUlFVRV93SjMzcFhVb3QtYlhnWlFGUVpRNXFpcjJ4TG10czVaemk5bGFmQ3FmRnVYMnp0V2NhQ0VyQzFVU0JmTkdn?oc=5",
+      "published_at": "2026-12-09T16:22:38+00:00"
+     },
+     {
+      "title": "HDFC Bank, Times Internet launch credit card with entertainment benefits",
+      "publisher": "Business Standard",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNQndmUjVFNXdYdUJQcTM2MmU0cU15amxhMlV5V1Z4RW84dVFTOV90WE5qQWdPSEVVQ2xUU1Y5V0xlaThzUDRoZ0ZuNnozSzhTazRYQU5yZlRnWlp2bGl3VjJlVktrdi1jMDRwRWwxMWs2b1ZuTW5TS0N1OW5OUWRIM0M1b3QyZ3dHblVzXzgzc04zV2lCaGQzVjdZVEFTQTNvcmNRRjZsSFVILVl1cVVPNS1iMUNxbHY5cEctYmhGWm9TcnlScTJhdW9heTlGZE5TYU1samNjNNIB3AFBVV95cUxNendjRDRoc1c4eTJ3MzdlNllidFAxSS1uNHNpYTVDUzY3WEVuTnRQSHZhNVZXR1JnRVliakVzcFZpcFp2MTh6RXdGRlNlU2RmQXRWd0FDV0h3WkdndFlBWnRmMWZFZGZoUlQ1WmwyN0QwQzZZZjFWMVBFTEpJeWN4clNBMlNHVXFuZUY1Y1ZpTXQ0bEFVdTY4V3gyNjFkd0VIZzlBdFl5Wkt4UExNeWQxM1lQNGRnVzN4SkNzMFNiR3VjY3ZUbkRMeVdzUVRYalk1cDR2Vml1NHBEY1Zk?oc=5",
+      "published_at": "2026-12-09T15:28:32+00:00"
+     },
+     {
+      "title": "Sunil Singhania-backed Abakkus Small Cap Fund increases stake in HDFC Bank and 37 more, exits Urban Compan",
+      "publisher": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQN0IzbzRZOHZreTg2SFI4cU1yWHd5NHNLT1pfS1hFb1JUeHpheVNLTlRUTE42WEFfRkdBX0cyaHlHWVRMSVo5QklxX1dLT0x6VFlhbXBLcmZneEx4SDlUbFFoc2NGUGVOQzB4RUphUUZNSHprZjRGRDFhY19OelFsQWRFSm9LTUE1a3g0VlkzZFB4VHNkNDVPV0N4Z0l3dUNYWlRMQVFEcXhmQ1JJdzdUa0Z4X0w1bFJIUzQ2R2tXUndmNGhRNmZSOVNXZGF5TnNFYUpfcjVMcTVyVFJpeVpZeldySE1rLS05RDFXZUlQdjgxeEROWkZOU2JRc0M1ZzNKR3Y5NVAzWTJqVjlzemYxUlE3SF82ZjRUaE1IM2VR0gGXAkFVX3lxTE13M0xnMzdRdDB4UWJpX1d4Z01Ld2dvMWx2SFZLQV9tMXlYN2pQS3pjcGczMTNYcWF4UWp5cG1xbFBWVXphU0oxaFpPQ3lfMUtvcHZrX1Utem5mNVNsd09kMWVXWmdFalFzb2wwdTVObWJWTFdBQ09nZHFkdFZ0Y2tva1daYk1idUdjdko3VXM3a0ZZc1FGaXk0d2JjMUhVcmR5SVpJMUFBLU9mMWxzN0tWSkhFWXZDUm9VM21CZGJWazl3QVFkLWdQblczMVVEa2J1TUhubzhmQ1ZLNDRPTjR2VjlwOVJicUpOM3UzSXVjRXlxb0tHaXRzUGJXZ3dPdzVlbjYtbExmRnFneVM4U3ZiWVo0b2lkRQ?oc=5",
+      "published_at": "2026-12-09T09:44:26+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "preset": "fake_fraud",
+   "claimed_source": "Sample · WhatsApp forward",
+   "minutes_ago": 150
+  },
+  {
+   "origin": "social",
+   "title": "TCS will 3x by March 🚀🚀",
+   "claimed_source": "Sample · social media posts",
+   "minutes_ago": 90,
+   "evidence": {
+    "filings": [
+     {
+      "title": "TCS Q2 FY27 results press release",
+      "publisher": "Tata Consultancy Services",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0983e81a-ceb5-4d48-a97e-44fae5f8586b.pdf",
+      "published_at": "2026-10-08",
+      "issuer": "TCS"
+     }
+    ],
+    "headlines": [
+     {
+      "title": "Tata Consultancy Services - Coforge among 9 stocks showing White Marubozu pattern",
+      "publisher": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOWkpra2xpcVF0MmpJX21NVzVRajVYNF9BSUhET3ptNWdJVHdOMWt6Ykt0bEFFdXZQSVUySFVwZmNfOFV3ZVVNN2lrb1pTQmpTMmhwSGlfY2YtTHRPYlZjdllIZXd0U1Vvb2xaeVA3TEpKT3A3eDJfYUlVVWhGbGFvUWQwdG4yeWM4Mk41ck02UWhCeFc0T1dLOGtsLXVxcTdMeDlPZXZwdEF3bGZRY1JiQ0J6SUlBUXJ5Q2NjRGhJVlpYcVBHYkhEUzN3Z0lDaHBXNnk1RG5TbVVTSUQ4MDQ0bTlKUF9oUQ?oc=5",
+      "published_at": "2026-12-08T04:59:51+00:00"
+     },
+     {
+      "title": "Six Stocks To Buy Today, December 8: TCS, Tata Elxsi, Bank Of Baroda, Cohance Lifesciences, And More",
+      "publisher": "NDTV Profit",
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNcVdMVzdfY0pfSHcyWnpySnlOdHcwUDJtQktpVHFPZ2R4N1pZWUdLZmVtT3lRNEI2T0t4M0VlMUUtN3UyelpLdGluRjZKbEl4UFVCR1k2dlRULTFseTNVcGtDNHlGOHVaTEdBeG52TmNYQkdOVUJoMGNCNml6MERKY0xmMHpNQ3BsbVBMX3ZqNlNHVE1mODQ4TGtwZVNRMks2R3BETEpjdElRNUFmcm1tamowRUs3dHhwRktqdGRUV1VWV1VsZVg4RDZ1UExfY19DZVZVeWdqZFplQnZFRGlobnRON3RjOUZWaVkwODdVTnFDeHfSAfsBQVVfeXFMTlN1dDFHQy11WGZSZUdSSzJxNHJlU0ozM3d0VUtkWHJUOXNLLUpQZXBkUFRGR1ZBVUE2UTBGSXhJNVlLRXFwUTNJOEI0WGlyX3pCUG9aZ2VBQm9OdENDUUp0UjBEdUQ3TXlZSFdncVZJSW9GcGZWU3VlR2gtcDVGOWhGYTQ0cnNucWV4ejY1cHFWVElMMU5ka3hwY3lUR2VoN0xBc1VINDBaLWZYV0hHVzJOa192eVdjb0ZVdDNtZnhhbTJXSEZlb0lIZU5laXpMb0ZqOGZLS2lCdFhoSEcxdm8wYmJMTmluUkRkNEphV0dqeWZkREo4X3NrV0E?oc=5",
+      "published_at": "2026-12-07T23:50:09+00:00"
+     },
+     {
+      "title": "Tata Consultancy Services (TCS) - ONGC, Coal India among top 10 dividend-yield stocks. Do you own any?",
+      "publisher": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQN1lZTzdIZm1fUkE2REU4MGdGMWY5RE9iNm9rX05FcjFSTGpPZGdtN0g1aVBWUXpFeVE2andKUklDVmx0Sm9oNURlaFZJZXM1dEktV18wVTdXZndzNjRsNl9ILXdfc1RfMkJab1ROU1ZDV3VmeTVzcEJNZ3Fham9ZTEt1UmoxWXFpQk15WUYtd1QtY0NtN1FaYm9PUzlvVk5WWWJveWJRWGM5d0c1R1J0SFVGMzVyanRTTjAxOEdBdVZyeDByVFFTODZSRlA0SVE2blBJX0NzT1RCUFI2TlB4Q1NjNU9ZMmxidjZ3d010VlNTN1hBelN4aEVFNA?oc=5",
+      "published_at": "2026-12-07T09:02:25+00:00"
+     },
+     {
+      "title": "Tata Consultancy Services - Coal India and Infosys among 5 stocks with highest dividend yield. Do you own any?",
+      "publisher": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPblgxckhmaW1iMjQxZ3M5b0QzOENEUm40X240dG9POXRONFM5VUsxeHNZNDJkMDI5UDJQYTAxSnFLX0o5Z3puOFhrQzZnTDRqc1hrclY0Z09SNjR1MFhrYTM5WGJEaFJGOUVPcDM2YVpYQ1kzVDU1cEp4d0Q4dE8xNFB6MjVaajNpU1JRb2dOQjVFaml1a3ZLOHE5OWdQUDlQUWs2V2s2OWIwZ19ib0trdkd5aS1STlBvczVjR3Z3NXBFZjFxQUNPVlA5ZGxPejVULXRtQUJtMGM4LVMydS1FVEg4aTlNeXpHMDJaQ2JjNGVfb2RjMnZZd2lOV1lWTHZCRk9reDRjXzQ?oc=5",
+      "published_at": "2026-12-05T07:38:21+00:00"
+     },
+     {
+      "title": "India's Top 50 brands grow 10% to cross Rs. 12.67 lakh crore in value; TCS retains No. 1 spot",
+      "publisher": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQS0dDLUJuUEp1Z1luYU1MM0lKcDUxZWw5TWF5OWR2TnBNYjhCbUFkeHNpUl9PVV9TR1FaTlktVTRXTTJNRU5sOG5lMl9rdnJuZldncTZXNm5DNklzMW5lNlFxVURnMjlHZy1yYm1icWpJMU1TQVFhWVhoOC1VWUlQeWxLYV9lbTJtWmNBNG5CRk52dmsyZGhSbkFja3h1MmhZVTllckRtYTI0dDFZNnpMTXAxaHpScHh6VUkteWJwU0tDR19DelVpZlNCcGlkMm1vZ0lQdGxtNDFtUFBWd3Q3Tk03ZEdYRkJEZ3JBOWFtSGkxV2tmbEtLT2g2OTlvQXdHanfSAYcCQVVfeXFMUFIxLVpwdXdCRjlXMDhRVkdQNDl4RzdGVXktMk1naGhZd2IycHlRYXBhdU9xWmN5SmJYNU1qSTdpZkZacmVDVFRfVEV0RnJkYllrdllCSzRtanE3cV9oWUtUZHgyTmlHYkR3UFVVTWlSZy12UVFmTVdNRkhKNTFmZWVWRlJzb3RDSzhRWTczS1dwUkREU285U2o3YTdLTlRmVURkQmxnb0ZhblNmWDF4T29oWVZWbVJ5U2ZlOUFOZ2xEdlN0OEZwZHR2OW94VUFYaTBrVW1hQnNSWm5UQjI3T1diOFNJSzBiMDFobmxfLWk2WTBXSEttZGRQbDR4aW9Kc1g0MzNvLUk?oc=5",
+      "published_at": "2026-12-04T16:20:54+00:00"
+     }
+    ],
+    "posts": [
+     {
+      "account": "sm_0062",
+      "text": "TCS shares will 3x by March, insider news. jaldi karo 🚀🚀",
+      "at": "2026-12-09T09:11:55+05:30",
+      "account_age_days": 18
+     },
+     {
+      "account": "sm_0048",
+      "text": "Tata Consultancy going to triple soon, trust me. don't miss it 💰",
+      "at": "2026-12-09T09:12:20+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0037",
+      "text": "TCS counter will 3x by March, chart says so. don't miss it 🚀",
+      "at": "2026-12-09T09:13:59+05:30",
+      "account_age_days": 8
+     },
+     {
+      "account": "sm_0146",
+      "text": "TCS counter is the next multibagger, insider news. last chance 📈",
+      "at": "2026-12-09T09:14:15+05:30",
+      "account_age_days": 19
+     },
+     {
+      "account": "sm_0126",
+      "text": "TCS will double this quarter, insider news. jaldi karo 💰",
+      "at": "2026-12-09T09:14:40+05:30",
+      "account_age_days": 19
+     },
+     {
+      "account": "sm_0040",
+      "text": "TCS stock set for a huge breakout, my uncle works there. thank me later 💰",
+      "at": "2026-12-09T09:17:35+05:30",
+      "account_age_days": 1024
+     },
+     {
+      "account": "sm_0002",
+      "text": "TCS shares will 3x by March, big news coming. last chance 💰",
+      "at": "2026-12-09T09:18:30+05:30",
+      "account_age_days": 25
+     },
+     {
+      "account": "sm_0030",
+      "text": "TCS counter set for a huge breakout, insider news. last chance 💰",
+      "at": "2026-12-09T09:19:25+05:30",
+      "account_age_days": 1016
+     },
+     {
+      "account": "sm_0000",
+      "text": "TCS ready to fly, chart says so. jaldi karo 🚀🚀",
+      "at": "2026-12-09T09:19:58+05:30",
+      "account_age_days": 1357
+     },
+     {
+      "account": "sm_0075",
+      "text": "Tata Consultancy is the next multibagger, trust me. don't miss it 🔥🔥",
+      "at": "2026-12-09T09:21:26+05:30",
+      "account_age_days": 6
+     },
+     {
+      "account": "sm_0009",
+      "text": "TCS counter will 3x by March, my uncle works there. last chance 💰",
+      "at": "2026-12-09T09:23:31+05:30",
+      "account_age_days": 20
+     },
+     {
+      "account": "sm_0078",
+      "text": "Bhai TCS is the next multibagger, big news coming. last chance 📈",
+      "at": "2026-12-09T09:25:24+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0112",
+      "text": "TCS shares will double this quarter, big news coming. jaldi karo 💰",
+      "at": "2026-12-09T09:26:30+05:30",
+      "account_age_days": 20
+     },
+     {
+      "account": "sm_0141",
+      "text": "TCS set for a huge breakout, operators are buying. load up now 🔥🔥",
+      "at": "2026-12-09T09:28:22+05:30",
+      "account_age_days": 4
+     },
+     {
+      "account": "sm_0020",
+      "text": "TCS stock will double this quarter, my uncle works there. last chance 🔥🔥",
+      "at": "2026-12-09T09:29:02+05:30",
+      "account_age_days": 586
+     },
+     {
+      "account": "sm_0147",
+      "text": "TCS counter will 3x by March, insider news. don't miss it 🚀",
+      "at": "2026-12-09T09:29:06+05:30",
+      "account_age_days": 14
+     },
+     {
+      "account": "sm_0098",
+      "text": "Tata Consultancy will double this quarter, chart says so. don't miss it",
+      "at": "2026-12-09T09:29:31+05:30",
+      "account_age_days": 2
+     },
+     {
+      "account": "sm_0011",
+      "text": "Tata Consultancy will 3x by March, insider news. jaldi karo 📈",
+      "at": "2026-12-09T09:31:13+05:30",
+      "account_age_days": 13
+     },
+     {
+      "account": "sm_0049",
+      "text": "Bhai TCS set for a huge breakout, big news coming. thank me later",
+      "at": "2026-12-09T09:34:44+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0121",
+      "text": "Bhai TCS is the next multibagger, trust me. last chance 🚀🚀",
+      "at": "2026-12-09T09:34:50+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0032",
+      "text": "TCS going to triple soon, operators are buying. last chance 💰",
+      "at": "2026-12-09T09:34:53+05:30",
+      "account_age_days": 16
+     },
+     {
+      "account": "sm_0171",
+      "text": "Tata Consultancy is the next multibagger, big news coming. jaldi karo 💰",
+      "at": "2026-12-09T09:35:58+05:30",
+      "account_age_days": 15
+     },
+     {
+      "account": "sm_0019",
+      "text": "TCS shares will 3x by March, big news coming. thank me later 📈",
+      "at": "2026-12-09T09:37:13+05:30",
+      "account_age_days": 20
+     },
+     {
+      "account": "sm_0065",
+      "text": "TCS is the next multibagger, trust me. last chance 🚀",
+      "at": "2026-12-09T09:38:37+05:30",
+      "account_age_days": 21
+     },
+     {
+      "account": "sm_0127",
+      "text": "Tata Consultancy will double this quarter, my uncle works there. jaldi karo 🚀",
+      "at": "2026-12-09T09:38:42+05:30",
+      "account_age_days": 6
+     },
+     {
+      "account": "sm_0061",
+      "text": "TCS shares will 3x by March, insider news. abhi kharid lo 🚀🚀",
+      "at": "2026-12-09T09:42:57+05:30",
+      "account_age_days": 16
+     },
+     {
+      "account": "sm_0026",
+      "text": "TCS stock will double this quarter, trust me. don't miss it 🚀🚀",
+      "at": "2026-12-09T09:43:38+05:30",
+      "account_age_days": 2
+     },
+     {
+      "account": "sm_0073",
+      "text": "TCS will double this quarter, my uncle works there. load up now 🚀🚀",
+      "at": "2026-12-09T09:48:40+05:30",
+      "account_age_days": 23
+     },
+     {
+      "account": "sm_0042",
+      "text": "TCS shares is the next multibagger, big news coming. thank me later 📈",
+      "at": "2026-12-09T09:52:15+05:30",
+      "account_age_days": 3
+     },
+     {
+      "account": "sm_0146",
+      "text": "TCS will double this quarter, insider news. load up now 📈",
+      "at": "2026-12-09T09:53:08+05:30",
+      "account_age_days": 14
+     },
+     {
+      "account": "sm_0172",
+      "text": "TCS stock ready to fly, trust me. last chance 🚀🚀",
+      "at": "2026-12-09T09:53:39+05:30",
+      "account_age_days": 14
+     },
+     {
+      "account": "sm_0082",
+      "text": "TCS stock ready to fly, trust me. thank me later 💰",
+      "at": "2026-12-09T09:54:05+05:30",
+      "account_age_days": 27
+     },
+     {
+      "account": "sm_0076",
+      "text": "TCS stock set for a huge breakout, operators are buying. abhi kharid lo 🚀🚀",
+      "at": "2026-12-09T09:54:05+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0071",
+      "text": "TCS will double this quarter, big news coming. load up now 🚀🚀",
+      "at": "2026-12-09T09:54:54+05:30",
+      "account_age_days": 15
+     },
+     {
+      "account": "sm_0001",
+      "text": "Tata Consultancy set for a huge breakout, operators are buying. jaldi karo",
+      "at": "2026-12-09T09:56:48+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0093",
+      "text": "Tata Consultancy is the next multibagger, insider news. jaldi karo",
+      "at": "2026-12-09T09:57:54+05:30",
+      "account_age_days": 27
+     },
+     {
+      "account": "sm_0050",
+      "text": "TCS is the next multibagger, insider news. abhi kharid lo 🔥🔥",
+      "at": "2026-12-09T09:58:30+05:30",
+      "account_age_days": 1734
+     },
+     {
+      "account": "sm_0056",
+      "text": "TCS stock will 3x by March, my uncle works there. load up now 📈",
+      "at": "2026-12-09T09:58:50+05:30",
+      "account_age_days": 23
+     },
+     {
+      "account": "sm_0028",
+      "text": "TCS ready to fly, insider news. thank me later",
+      "at": "2026-12-09T09:59:55+05:30",
+      "account_age_days": 21
+     },
+     {
+      "account": "sm_0069",
+      "text": "Tata Consultancy ready to fly, chart says so. abhi kharid lo 🔥🔥",
+      "at": "2026-12-09T10:00:10+05:30",
+      "account_age_days": 9
+     },
+     {
+      "account": "sm_0125",
+      "text": "TCS shares is the next multibagger, trust me. last chance 📈",
+      "at": "2026-12-09T10:01:21+05:30",
+      "account_age_days": 16
+     },
+     {
+      "account": "sm_0110",
+      "text": "Tata Consultancy set for a huge breakout, operators are buying. don't miss it 🔥🔥",
+      "at": "2026-12-09T10:01:31+05:30",
+      "account_age_days": 1595
+     },
+     {
+      "account": "sm_0006",
+      "text": "Tata Consultancy will double this quarter, big news coming. abhi kharid lo 📈",
+      "at": "2026-12-09T10:03:04+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0111",
+      "text": "Tata Consultancy going to triple soon, big news coming. jaldi karo 💰",
+      "at": "2026-12-09T10:04:40+05:30",
+      "account_age_days": 19
+     },
+     {
+      "account": "sm_0027",
+      "text": "TCS will double this quarter, big news coming. jaldi karo 💰",
+      "at": "2026-12-09T10:04:46+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0171",
+      "text": "Bhai TCS ready to fly, big news coming. jaldi karo 📈",
+      "at": "2026-12-09T10:05:48+05:30",
+      "account_age_days": 17
+     },
+     {
+      "account": "sm_0181",
+      "text": "TCS ready to fly, big news coming. don't miss it 🚀",
+      "at": "2026-12-09T10:06:46+05:30",
+      "account_age_days": 14
+     },
+     {
+      "account": "sm_0160",
+      "text": "TCS will 3x by March, my uncle works there. abhi kharid lo",
+      "at": "2026-12-09T10:07:24+05:30",
+      "account_age_days": 524
+     },
+     {
+      "account": "sm_0187",
+      "text": "TCS counter ready to fly, chart says so. don't miss it 🚀",
+      "at": "2026-12-09T10:08:16+05:30",
+      "account_age_days": 21
+     },
+     {
+      "account": "sm_0133",
+      "text": "TCS stock set for a huge breakout, my uncle works there. last chance 🚀",
+      "at": "2026-12-09T10:11:13+05:30",
+      "account_age_days": 13
+     },
+     {
+      "account": "sm_0153",
+      "text": "TCS going to triple soon, big news coming. load up now 🔥🔥",
+      "at": "2026-12-09T10:12:05+05:30",
+      "account_age_days": 13
+     },
+     {
+      "account": "sm_0087",
+      "text": "TCS counter going to triple soon, chart says so. abhi kharid lo",
+      "at": "2026-12-09T10:12:37+05:30",
+      "account_age_days": 15
+     },
+     {
+      "account": "sm_0017",
+      "text": "Tata Consultancy will double this quarter, big news coming. abhi kharid lo 🚀",
+      "at": "2026-12-09T10:16:46+05:30",
+      "account_age_days": 19
+     },
+     {
+      "account": "sm_0095",
+      "text": "TCS stock will double this quarter, big news coming. thank me later 🚀🚀",
+      "at": "2026-12-09T10:17:20+05:30",
+      "account_age_days": 3
+     },
+     {
+      "account": "sm_0057",
+      "text": "TCS shares is the next multibagger, insider news. thank me later 💰",
+      "at": "2026-12-09T10:17:41+05:30",
+      "account_age_days": 12
+     },
+     {
+      "account": "sm_0083",
+      "text": "TCS stock is the next multibagger, insider news. load up now 📈",
+      "at": "2026-12-09T10:17:44+05:30",
+      "account_age_days": 27
+     },
+     {
+      "account": "sm_0162",
+      "text": "Tata Consultancy going to triple soon, trust me. load up now 📈",
+      "at": "2026-12-09T10:23:18+05:30",
+      "account_age_days": 7
+     },
+     {
+      "account": "sm_0108",
+      "text": "Tata Consultancy set for a huge breakout, insider news. abhi kharid lo 💰",
+      "at": "2026-12-09T10:24:57+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0096",
+      "text": "TCS ready to fly, trust me. last chance 💰",
+      "at": "2026-12-09T10:25:47+05:30",
+      "account_age_days": 25
+     },
+     {
+      "account": "sm_0060",
+      "text": "Bhai TCS will double this quarter, trust me. abhi kharid lo",
+      "at": "2026-12-09T10:27:29+05:30",
+      "account_age_days": 1140
+     },
+     {
+      "account": "sm_0116",
+      "text": "TCS counter will double this quarter, operators are buying. jaldi karo",
+      "at": "2026-12-09T10:29:00+05:30",
+      "account_age_days": 3
+     },
+     {
+      "account": "sm_0106",
+      "text": "Tata Consultancy is the next multibagger, trust me. last chance",
+      "at": "2026-12-09T10:29:56+05:30",
+      "account_age_days": 22
+     },
+     {
+      "account": "sm_0059",
+      "text": "Tata Consultancy is the next multibagger, trust me. last chance",
+      "at": "2026-12-09T10:30:07+05:30",
+      "account_age_days": 18
+     },
+     {
+      "account": "sm_0156",
+      "text": "Tata Consultancy ready to fly, trust me. thank me later 💰",
+      "at": "2026-12-09T10:30:13+05:30",
+      "account_age_days": 8
+     },
+     {
+      "account": "sm_0128",
+      "text": "TCS stock ready to fly, chart says so. last chance 🚀",
+      "at": "2026-12-09T10:32:03+05:30",
+      "account_age_days": 3
+     },
+     {
+      "account": "sm_0033",
+      "text": "TCS going to triple soon, operators are buying. load up now 🚀",
+      "at": "2026-12-09T10:34:14+05:30",
+      "account_age_days": 6
+     },
+     {
+      "account": "sm_0149",
+      "text": "TCS is the next multibagger, big news coming. thank me later 📈",
+      "at": "2026-12-09T10:34:48+05:30",
+      "account_age_days": 12
+     },
+     {
+      "account": "sm_0183",
+      "text": "Tata Consultancy set for a huge breakout, operators are buying. jaldi karo 💰",
+      "at": "2026-12-09T10:36:33+05:30",
+      "account_age_days": 19
+     },
+     {
+      "account": "sm_0046",
+      "text": "TCS shares will 3x by March, insider news. load up now",
+      "at": "2026-12-09T10:41:20+05:30",
+      "account_age_days": 18
+     },
+     {
+      "account": "sm_0173",
+      "text": "Bhai TCS ready to fly, operators are buying. thank me later",
+      "at": "2026-12-09T10:43:26+05:30",
+      "account_age_days": 24
+     },
+     {
+      "account": "sm_0005",
+      "text": "TCS stock ready to fly, insider news. jaldi karo 💰",
+      "at": "2026-12-09T10:46:36+05:30",
+      "account_age_days": 15
+     },
+     {
+      "account": "sm_0186",
+      "text": "TCS stock set for a huge breakout, big news coming. thank me later 🚀🚀",
+      "at": "2026-12-09T10:47:30+05:30",
+      "account_age_days": 12
+     },
+     {
+      "account": "sm_0031",
+      "text": "Bhai TCS set for a huge breakout, insider news. thank me later",
+      "at": "2026-12-09T10:49:33+05:30",
+      "account_age_days": 23
+     },
+     {
+      "account": "sm_0136",
+      "text": "TCS stock set for a huge breakout, chart says so. load up now 📈",
+      "at": "2026-12-09T10:50:56+05:30",
+      "account_age_days": 24
+     },
+     {
+      "account": "sm_0008",
+      "text": "TCS shares will double this quarter, insider news. last chance 🚀",
+      "at": "2026-12-09T10:52:42+05:30",
+      "account_age_days": 3
+     },
+     {
+      "account": "sm_0027",
+      "text": "TCS ready to fly, my uncle works there. load up now",
+      "at": "2026-12-09T10:55:12+05:30",
+      "account_age_days": 4
+     },
+     {
+      "account": "sm_0018",
+      "text": "Tata Consultancy will 3x by March, chart says so. don't miss it",
+      "at": "2026-12-09T10:55:30+05:30",
+      "account_age_days": 24
+     },
+     {
+      "account": "sm_0014",
+      "text": "TCS stock going to triple soon, big news coming. thank me later",
+      "at": "2026-12-09T10:57:01+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0064",
+      "text": "TCS stock will 3x by March, insider news. abhi kharid lo 💰",
+      "at": "2026-12-09T10:57:32+05:30",
+      "account_age_days": 2
+     },
+     {
+      "account": "sm_0026",
+      "text": "TCS counter ready to fly, insider news. thank me later 🔥🔥",
+      "at": "2026-12-09T10:58:21+05:30",
+      "account_age_days": 15
+     },
+     {
+      "account": "sm_0021",
+      "text": "TCS counter will double this quarter, big news coming. load up now 🚀🚀",
+      "at": "2026-12-09T10:59:16+05:30",
+      "account_age_days": 27
+     },
+     {
+      "account": "sm_0067",
+      "text": "TCS shares set for a huge breakout, insider news. jaldi karo 📈",
+      "at": "2026-12-09T11:00:11+05:30",
+      "account_age_days": 11
+     },
+     {
+      "account": "sm_0086",
+      "text": "TCS shares ready to fly, my uncle works there. don't miss it 📈",
+      "at": "2026-12-09T11:00:31+05:30",
+      "account_age_days": 24
+     },
+     {
+      "account": "sm_0157",
+      "text": "Tata Consultancy is the next multibagger, chart says so. jaldi karo 🔥🔥",
+      "at": "2026-12-09T11:03:09+05:30",
+      "account_age_days": 24
+     },
+     {
+      "account": "sm_0077",
+      "text": "TCS stock is the next multibagger, operators are buying. last chance 🚀",
+      "at": "2026-12-09T11:06:26+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0168",
+      "text": "TCS stock ready to fly, operators are buying. last chance 💰",
+      "at": "2026-12-09T11:08:08+05:30",
+      "account_age_days": 3
+     },
+     {
+      "account": "sm_0157",
+      "text": "TCS stock is the next multibagger, my uncle works there. abhi kharid lo 🚀🚀",
+      "at": "2026-12-09T11:08:17+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0048",
+      "text": "TCS going to triple soon, trust me. load up now 🔥🔥",
+      "at": "2026-12-09T11:08:51+05:30",
+      "account_age_days": 9
+     },
+     {
+      "account": "sm_0120",
+      "text": "Bhai TCS set for a huge breakout, my uncle works there. don't miss it 📈",
+      "at": "2026-12-09T11:09:08+05:30",
+      "account_age_days": 857
+     },
+     {
+      "account": "sm_0003",
+      "text": "TCS counter will double this quarter, operators are buying. load up now 📈",
+      "at": "2026-12-09T11:09:56+05:30",
+      "account_age_days": 20
+     },
+     {
+      "account": "sm_0109",
+      "text": "TCS shares will double this quarter, big news coming. don't miss it 🚀🚀",
+      "at": "2026-12-09T11:11:15+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0066",
+      "text": "TCS stock is the next multibagger, big news coming. thank me later 💰",
+      "at": "2026-12-09T11:13:05+05:30",
+      "account_age_days": 7
+     },
+     {
+      "account": "sm_0019",
+      "text": "Bhai TCS going to triple soon, my uncle works there. jaldi karo 💰",
+      "at": "2026-12-09T11:16:35+05:30",
+      "account_age_days": 3
+     },
+     {
+      "account": "sm_0105",
+      "text": "Bhai TCS is the next multibagger, operators are buying. jaldi karo 💰",
+      "at": "2026-12-09T11:16:49+05:30",
+      "account_age_days": 25
+     },
+     {
+      "account": "sm_0184",
+      "text": "TCS stock will 3x by March, trust me. thank me later 📈",
+      "at": "2026-12-09T11:16:52+05:30",
+      "account_age_days": 7
+     },
+     {
+      "account": "sm_0072",
+      "text": "Tata Consultancy going to triple soon, my uncle works there. load up now 💰",
+      "at": "2026-12-09T11:17:30+05:30",
+      "account_age_days": 12
+     },
+     {
+      "account": "sm_0117",
+      "text": "TCS counter set for a huge breakout, chart says so. thank me later 🔥🔥",
+      "at": "2026-12-09T11:17:37+05:30",
+      "account_age_days": 21
+     },
+     {
+      "account": "sm_0004",
+      "text": "Tata Consultancy will 3x by March, my uncle works there. abhi kharid lo",
+      "at": "2026-12-09T11:18:33+05:30",
+      "account_age_days": 21
+     },
+     {
+      "account": "sm_0139",
+      "text": "TCS counter set for a huge breakout, insider news. load up now 💰",
+      "at": "2026-12-09T11:18:57+05:30",
+      "account_age_days": 4
+     },
+     {
+      "account": "sm_0140",
+      "text": "Tata Consultancy ready to fly, my uncle works there. abhi kharid lo",
+      "at": "2026-12-09T11:19:46+05:30",
+      "account_age_days": 798
+     },
+     {
+      "account": "sm_0100",
+      "text": "TCS shares will double this quarter, my uncle works there. abhi kharid lo 💰",
+      "at": "2026-12-09T11:19:52+05:30",
+      "account_age_days": 1145
+     },
+     {
+      "account": "sm_0023",
+      "text": "Bhai TCS will 3x by March, operators are buying. last chance",
+      "at": "2026-12-09T11:20:00+05:30",
+      "account_age_days": 27
+     },
+     {
+      "account": "sm_0039",
+      "text": "Tata Consultancy will double this quarter, chart says so. thank me later 🚀🚀",
+      "at": "2026-12-09T11:20:28+05:30",
+      "account_age_days": 11
+     },
+     {
+      "account": "sm_0025",
+      "text": "TCS will 3x by March, trust me. thank me later 🚀🚀",
+      "at": "2026-12-09T11:20:49+05:30",
+      "account_age_days": 16
+     },
+     {
+      "account": "sm_0058",
+      "text": "Tata Consultancy will double this quarter, operators are buying. don't miss it 🚀🚀",
+      "at": "2026-12-09T11:22:19+05:30",
+      "account_age_days": 15
+     },
+     {
+      "account": "sm_0079",
+      "text": "TCS stock ready to fly, chart says so. thank me later 🔥🔥",
+      "at": "2026-12-09T11:22:41+05:30",
+      "account_age_days": 25
+     },
+     {
+      "account": "sm_0118",
+      "text": "Bhai TCS will 3x by March, operators are buying. last chance 📈",
+      "at": "2026-12-09T11:24:03+05:30",
+      "account_age_days": 11
+     },
+     {
+      "account": "sm_0065",
+      "text": "TCS stock set for a huge breakout, chart says so. jaldi karo",
+      "at": "2026-12-09T11:24:39+05:30",
+      "account_age_days": 24
+     },
+     {
+      "account": "sm_0068",
+      "text": "Bhai TCS will double this quarter, insider news. jaldi karo 🚀🚀",
+      "at": "2026-12-09T11:26:44+05:30",
+      "account_age_days": 19
+     },
+     {
+      "account": "sm_0094",
+      "text": "TCS stock going to triple soon, insider news. abhi kharid lo 📈",
+      "at": "2026-12-09T11:28:42+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0076",
+      "text": "Bhai TCS ready to fly, chart says so. don't miss it 🚀🚀",
+      "at": "2026-12-09T11:30:41+05:30",
+      "account_age_days": 24
+     },
+     {
+      "account": "sm_0188",
+      "text": "Tata Consultancy will double this quarter, my uncle works there. thank me later 🚀🚀",
+      "at": "2026-12-09T11:31:03+05:30",
+      "account_age_days": 16
+     },
+     {
+      "account": "sm_0101",
+      "text": "TCS shares will 3x by March, operators are buying. last chance 📈",
+      "at": "2026-12-09T11:31:43+05:30",
+      "account_age_days": 4
+     },
+     {
+      "account": "sm_0042",
+      "text": "Bhai TCS will double this quarter, chart says so. thank me later 🔥🔥",
+      "at": "2026-12-09T11:34:47+05:30",
+      "account_age_days": 10
+     },
+     {
+      "account": "sm_0158",
+      "text": "TCS set for a huge breakout, my uncle works there. don't miss it 📈",
+      "at": "2026-12-09T11:36:15+05:30",
+      "account_age_days": 12
+     },
+     {
+      "account": "sm_0177",
+      "text": "TCS stock is the next multibagger, operators are buying. abhi kharid lo 🚀",
+      "at": "2026-12-09T11:37:21+05:30",
+      "account_age_days": 15
+     },
+     {
+      "account": "sm_0051",
+      "text": "TCS shares ready to fly, insider news. jaldi karo",
+      "at": "2026-12-09T11:37:33+05:30",
+      "account_age_days": 8
+     },
+     {
+      "account": "sm_0164",
+      "text": "TCS stock set for a huge breakout, operators are buying. load up now 🚀🚀",
+      "at": "2026-12-09T11:38:05+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0148",
+      "text": "TCS counter ready to fly, operators are buying. last chance",
+      "at": "2026-12-09T11:39:06+05:30",
+      "account_age_days": 3
+     },
+     {
+      "account": "sm_0084",
+      "text": "TCS shares will double this quarter, trust me. abhi kharid lo 🚀🚀",
+      "at": "2026-12-09T11:40:07+05:30",
+      "account_age_days": 10
+     },
+     {
+      "account": "sm_0163",
+      "text": "TCS set for a huge breakout, my uncle works there. thank me later 🚀🚀",
+      "at": "2026-12-09T11:42:31+05:30",
+      "account_age_days": 23
+     },
+     {
+      "account": "sm_0044",
+      "text": "TCS shares set for a huge breakout, big news coming. last chance",
+      "at": "2026-12-09T11:43:40+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0137",
+      "text": "TCS ready to fly, my uncle works there. don't miss it 🚀",
+      "at": "2026-12-09T11:46:27+05:30",
+      "account_age_days": 8
+     },
+     {
+      "account": "sm_0138",
+      "text": "TCS will double this quarter, big news coming. load up now 📈",
+      "at": "2026-12-09T11:46:52+05:30",
+      "account_age_days": 18
+     },
+     {
+      "account": "sm_0080",
+      "text": "TCS stock set for a huge breakout, operators are buying. load up now 💰",
+      "at": "2026-12-09T11:48:37+05:30",
+      "account_age_days": 591
+     },
+     {
+      "account": "sm_0013",
+      "text": "TCS stock is the next multibagger, trust me. don't miss it 💰",
+      "at": "2026-12-09T11:48:45+05:30",
+      "account_age_days": 24
+     },
+     {
+      "account": "sm_0119",
+      "text": "TCS counter set for a huge breakout, trust me. last chance 🔥🔥",
+      "at": "2026-12-09T11:49:00+05:30",
+      "account_age_days": 20
+     },
+     {
+      "account": "sm_0025",
+      "text": "TCS shares going to triple soon, insider news. jaldi karo 🚀",
+      "at": "2026-12-09T11:49:37+05:30",
+      "account_age_days": 21
+     },
+     {
+      "account": "sm_0021",
+      "text": "Tata Consultancy is the next multibagger, insider news. load up now 🔥🔥",
+      "at": "2026-12-09T11:49:56+05:30",
+      "account_age_days": 23
+     },
+     {
+      "account": "sm_0185",
+      "text": "TCS set for a huge breakout, my uncle works there. load up now 📈",
+      "at": "2026-12-09T11:51:45+05:30",
+      "account_age_days": 7
+     },
+     {
+      "account": "sm_0132",
+      "text": "Tata Consultancy set for a huge breakout, my uncle works there. jaldi karo 🚀",
+      "at": "2026-12-09T11:53:21+05:30",
+      "account_age_days": 24
+     },
+     {
+      "account": "sm_0104",
+      "text": "TCS stock will double this quarter, big news coming. last chance",
+      "at": "2026-12-09T11:54:20+05:30",
+      "account_age_days": 20
+     },
+     {
+      "account": "sm_0166",
+      "text": "TCS stock ready to fly, operators are buying. load up now 🔥🔥",
+      "at": "2026-12-09T11:54:35+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0179",
+      "text": "TCS shares will 3x by March, trust me. jaldi karo 💰",
+      "at": "2026-12-09T11:56:09+05:30",
+      "account_age_days": 10
+     },
+     {
+      "account": "sm_0145",
+      "text": "TCS set for a huge breakout, operators are buying. last chance 🚀",
+      "at": "2026-12-09T11:56:12+05:30",
+      "account_age_days": 21
+     },
+     {
+      "account": "sm_0034",
+      "text": "TCS will double this quarter, trust me. last chance",
+      "at": "2026-12-09T11:58:50+05:30",
+      "account_age_days": 27
+     },
+     {
+      "account": "sm_0099",
+      "text": "TCS stock ready to fly, trust me. abhi kharid lo 🚀",
+      "at": "2026-12-09T11:58:59+05:30",
+      "account_age_days": 2
+     },
+     {
+      "account": "sm_0155",
+      "text": "Bhai TCS ready to fly, big news coming. thank me later 📈",
+      "at": "2026-12-09T12:00:36+05:30",
+      "account_age_days": 16
+     },
+     {
+      "account": "sm_0107",
+      "text": "Tata Consultancy ready to fly, big news coming. load up now 🔥🔥",
+      "at": "2026-12-09T12:01:08+05:30",
+      "account_age_days": 14
+     },
+     {
+      "account": "sm_0074",
+      "text": "TCS stock set for a huge breakout, operators are buying. load up now 📈",
+      "at": "2026-12-09T12:02:22+05:30",
+      "account_age_days": 23
+     },
+     {
+      "account": "sm_0130",
+      "text": "TCS stock set for a huge breakout, insider news. jaldi karo 🚀",
+      "at": "2026-12-09T12:02:43+05:30",
+      "account_age_days": 1946
+     },
+     {
+      "account": "sm_0036",
+      "text": "TCS stock will double this quarter, my uncle works there. thank me later 🚀🚀",
+      "at": "2026-12-09T12:03:05+05:30",
+      "account_age_days": 3
+     },
+     {
+      "account": "sm_0007",
+      "text": "TCS stock ready to fly, my uncle works there. load up now 💰",
+      "at": "2026-12-09T12:04:46+05:30",
+      "account_age_days": 22
+     },
+     {
+      "account": "sm_0123",
+      "text": "TCS shares will 3x by March, big news coming. jaldi karo 🔥🔥",
+      "at": "2026-12-09T12:04:54+05:30",
+      "account_age_days": 7
+     },
+     {
+      "account": "sm_0189",
+      "text": "TCS shares going to triple soon, chart says so. thank me later 📈",
+      "at": "2026-12-09T12:05:16+05:30",
+      "account_age_days": 4
+     },
+     {
+      "account": "sm_0162",
+      "text": "Bhai TCS ready to fly, big news coming. thank me later 🚀🚀",
+      "at": "2026-12-09T12:05:20+05:30",
+      "account_age_days": 4
+     },
+     {
+      "account": "sm_0114",
+      "text": "TCS going to triple soon, chart says so. last chance 🚀🚀",
+      "at": "2026-12-09T12:06:37+05:30",
+      "account_age_days": 4
+     },
+     {
+      "account": "sm_0044",
+      "text": "Bhai TCS going to triple soon, insider news. load up now 🚀🚀",
+      "at": "2026-12-09T12:07:21+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0129",
+      "text": "TCS stock going to triple soon, my uncle works there. abhi kharid lo",
+      "at": "2026-12-09T12:07:55+05:30",
+      "account_age_days": 2
+     },
+     {
+      "account": "sm_0180",
+      "text": "Tata Consultancy is the next multibagger, big news coming. jaldi karo 🔥🔥",
+      "at": "2026-12-09T12:09:08+05:30",
+      "account_age_days": 1938
+     },
+     {
+      "account": "sm_0186",
+      "text": "TCS going to triple soon, chart says so. thank me later",
+      "at": "2026-12-09T12:09:10+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0101",
+      "text": "TCS going to triple soon, trust me. last chance",
+      "at": "2026-12-09T12:09:17+05:30",
+      "account_age_days": 10
+     },
+     {
+      "account": "sm_0055",
+      "text": "TCS counter will double this quarter, big news coming. don't miss it 🚀🚀",
+      "at": "2026-12-09T12:09:21+05:30",
+      "account_age_days": 14
+     },
+     {
+      "account": "sm_0089",
+      "text": "TCS stock ready to fly, my uncle works there. don't miss it 🚀",
+      "at": "2026-12-09T12:09:29+05:30",
+      "account_age_days": 25
+     },
+     {
+      "account": "sm_0076",
+      "text": "TCS stock set for a huge breakout, big news coming. jaldi karo",
+      "at": "2026-12-09T12:09:32+05:30",
+      "account_age_days": 16
+     },
+     {
+      "account": "sm_0183",
+      "text": "TCS is the next multibagger, trust me. don't miss it",
+      "at": "2026-12-09T12:12:13+05:30",
+      "account_age_days": 10
+     },
+     {
+      "account": "sm_0161",
+      "text": "TCS will 3x by March, operators are buying. last chance 🚀🚀",
+      "at": "2026-12-09T12:13:31+05:30",
+      "account_age_days": 7
+     },
+     {
+      "account": "sm_0182",
+      "text": "Tata Consultancy set for a huge breakout, insider news. jaldi karo 📈",
+      "at": "2026-12-09T12:14:21+05:30",
+      "account_age_days": 16
+     },
+     {
+      "account": "sm_0115",
+      "text": "Bhai TCS will double this quarter, my uncle works there. abhi kharid lo 🚀",
+      "at": "2026-12-09T12:15:51+05:30",
+      "account_age_days": 9
+     },
+     {
+      "account": "sm_0154",
+      "text": "TCS counter will 3x by March, big news coming. last chance 🚀",
+      "at": "2026-12-09T12:16:02+05:30",
+      "account_age_days": 14
+     },
+     {
+      "account": "sm_0122",
+      "text": "Tata Consultancy set for a huge breakout, my uncle works there. don't miss it 🚀",
+      "at": "2026-12-09T12:16:07+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0091",
+      "text": "TCS shares will 3x by March, chart says so. abhi kharid lo",
+      "at": "2026-12-09T12:16:39+05:30",
+      "account_age_days": 19
+     },
+     {
+      "account": "sm_0159",
+      "text": "Bhai TCS ready to fly, operators are buying. don't miss it 🚀",
+      "at": "2026-12-09T12:16:59+05:30",
+      "account_age_days": 15
+     },
+     {
+      "account": "sm_0174",
+      "text": "Tata Consultancy going to triple soon, trust me. load up now 🚀🚀",
+      "at": "2026-12-09T12:19:50+05:30",
+      "account_age_days": 15
+     },
+     {
+      "account": "sm_0124",
+      "text": "Tata Consultancy will double this quarter, my uncle works there. jaldi karo",
+      "at": "2026-12-09T12:19:51+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0085",
+      "text": "TCS stock will 3x by March, chart says so. thank me later 🚀",
+      "at": "2026-12-09T12:19:55+05:30",
+      "account_age_days": 4
+     },
+     {
+      "account": "sm_0131",
+      "text": "Bhai TCS will 3x by March, trust me. jaldi karo 💰",
+      "at": "2026-12-09T12:20:30+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0047",
+      "text": "TCS counter will 3x by March, insider news. jaldi karo 🚀🚀",
+      "at": "2026-12-09T12:20:34+05:30",
+      "account_age_days": 25
+     },
+     {
+      "account": "sm_0043",
+      "text": "TCS stock will double this quarter, insider news. don't miss it 📈",
+      "at": "2026-12-09T12:21:40+05:30",
+      "account_age_days": 10
+     },
+     {
+      "account": "sm_0029",
+      "text": "TCS stock will 3x by March, big news coming. don't miss it 🚀🚀",
+      "at": "2026-12-09T12:21:53+05:30",
+      "account_age_days": 14
+     },
+     {
+      "account": "sm_0152",
+      "text": "TCS counter is the next multibagger, trust me. thank me later",
+      "at": "2026-12-09T12:24:39+05:30",
+      "account_age_days": 13
+     },
+     {
+      "account": "sm_0092",
+      "text": "TCS will double this quarter, big news coming. don't miss it",
+      "at": "2026-12-09T12:25:04+05:30",
+      "account_age_days": 20
+     },
+     {
+      "account": "sm_0015",
+      "text": "TCS stock will 3x by March, my uncle works there. load up now 📈",
+      "at": "2026-12-09T12:27:04+05:30",
+      "account_age_days": 22
+     },
+     {
+      "account": "sm_0173",
+      "text": "TCS counter ready to fly, trust me. don't miss it 🚀",
+      "at": "2026-12-09T12:28:02+05:30",
+      "account_age_days": 9
+     },
+     {
+      "account": "sm_0081",
+      "text": "TCS counter is the next multibagger, operators are buying. don't miss it 🚀🚀",
+      "at": "2026-12-09T12:29:14+05:30",
+      "account_age_days": 20
+     },
+     {
+      "account": "sm_0102",
+      "text": "TCS shares ready to fly, trust me. abhi kharid lo",
+      "at": "2026-12-09T12:31:01+05:30",
+      "account_age_days": 18
+     },
+     {
+      "account": "sm_0045",
+      "text": "TCS counter set for a huge breakout, my uncle works there. thank me later 🔥🔥",
+      "at": "2026-12-09T12:31:41+05:30",
+      "account_age_days": 12
+     },
+     {
+      "account": "sm_0151",
+      "text": "TCS shares is the next multibagger, trust me. thank me later 🔥🔥",
+      "at": "2026-12-09T12:32:02+05:30",
+      "account_age_days": 2
+     },
+     {
+      "account": "sm_0135",
+      "text": "TCS going to triple soon, my uncle works there. last chance 💰",
+      "at": "2026-12-09T12:32:40+05:30",
+      "account_age_days": 4
+     },
+     {
+      "account": "sm_0150",
+      "text": "TCS shares going to triple soon, operators are buying. abhi kharid lo 🚀🚀",
+      "at": "2026-12-09T12:32:41+05:30",
+      "account_age_days": 939
+     },
+     {
+      "account": "sm_0054",
+      "text": "TCS stock going to triple soon, trust me. jaldi karo",
+      "at": "2026-12-09T12:34:37+05:30",
+      "account_age_days": 6
+     },
+     {
+      "account": "sm_0169",
+      "text": "TCS stock going to triple soon, insider news. last chance 💰",
+      "at": "2026-12-09T12:35:38+05:30",
+      "account_age_days": 13
+     },
+     {
+      "account": "sm_0035",
+      "text": "Tata Consultancy will 3x by March, big news coming. last chance",
+      "at": "2026-12-09T12:35:48+05:30",
+      "account_age_days": 18
+     },
+     {
+      "account": "sm_0111",
+      "text": "Bhai TCS ready to fly, my uncle works there. load up now 🚀🚀",
+      "at": "2026-12-09T12:38:00+05:30",
+      "account_age_days": 20
+     },
+     {
+      "account": "sm_0175",
+      "text": "TCS stock ready to fly, big news coming. thank me later 🚀🚀",
+      "at": "2026-12-09T12:39:09+05:30",
+      "account_age_days": 25
+     },
+     {
+      "account": "sm_0070",
+      "text": "TCS shares is the next multibagger, big news coming. don't miss it 🚀",
+      "at": "2026-12-09T12:42:48+05:30",
+      "account_age_days": 1904
+     },
+     {
+      "account": "sm_0143",
+      "text": "TCS counter ready to fly, my uncle works there. don't miss it 🚀🚀",
+      "at": "2026-12-09T12:46:56+05:30",
+      "account_age_days": 9
+     },
+     {
+      "account": "sm_0090",
+      "text": "TCS ready to fly, chart says so. jaldi karo",
+      "at": "2026-12-09T12:47:22+05:30",
+      "account_age_days": 581
+     },
+     {
+      "account": "sm_0134",
+      "text": "TCS counter will double this quarter, trust me. jaldi karo 🚀🚀",
+      "at": "2026-12-09T12:48:34+05:30",
+      "account_age_days": 6
+     },
+     {
+      "account": "sm_0012",
+      "text": "TCS shares set for a huge breakout, my uncle works there. don't miss it 📈",
+      "at": "2026-12-09T12:50:52+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0097",
+      "text": "Bhai TCS is the next multibagger, operators are buying. jaldi karo 🔥🔥",
+      "at": "2026-12-09T12:53:17+05:30",
+      "account_age_days": 6
+     },
+     {
+      "account": "sm_0024",
+      "text": "TCS shares will 3x by March, my uncle works there. don't miss it 🔥🔥",
+      "at": "2026-12-09T12:54:05+05:30",
+      "account_age_days": 8
+     },
+     {
+      "account": "sm_0041",
+      "text": "TCS counter going to triple soon, insider news. thank me later",
+      "at": "2026-12-09T12:55:24+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0053",
+      "text": "TCS shares will double this quarter, big news coming. abhi kharid lo",
+      "at": "2026-12-09T12:56:33+05:30",
+      "account_age_days": 23
+     },
+     {
+      "account": "sm_0022",
+      "text": "TCS will 3x by March, chart says so. abhi kharid lo 🔥🔥",
+      "at": "2026-12-09T12:57:42+05:30",
+      "account_age_days": 7
+     },
+     {
+      "account": "sm_0165",
+      "text": "TCS shares will double this quarter, big news coming. thank me later 🚀🚀",
+      "at": "2026-12-09T12:58:00+05:30",
+      "account_age_days": 26
+     },
+     {
+      "account": "sm_0010",
+      "text": "TCS shares will 3x by March, chart says so. jaldi karo 🔥🔥",
+      "at": "2026-12-09T12:58:16+05:30",
+      "account_age_days": 580
+     },
+     {
+      "account": "sm_0167",
+      "text": "Tata Consultancy ready to fly, my uncle works there. don't miss it 📈",
+      "at": "2026-12-09T12:58:44+05:30",
+      "account_age_days": 6
+     },
+     {
+      "account": "sm_0052",
+      "text": "Bhai TCS ready to fly, my uncle works there. thank me later 💰",
+      "at": "2026-12-09T12:58:55+05:30",
+      "account_age_days": 14
+     },
+     {
+      "account": "sm_0178",
+      "text": "TCS will double this quarter, my uncle works there. don't miss it",
+      "at": "2026-12-09T12:59:07+05:30",
+      "account_age_days": 25
+     },
+     {
+      "account": "sm_0176",
+      "text": "TCS going to triple soon, insider news. last chance 🚀🚀",
+      "at": "2026-12-09T13:00:09+05:30",
+      "account_age_days": 9
+     },
+     {
+      "account": "sm_0142",
+      "text": "Tata Consultancy will double this quarter, insider news. load up now 🚀🚀",
+      "at": "2026-12-09T13:01:48+05:30",
+      "account_age_days": 23
+     },
+     {
+      "account": "sm_0016",
+      "text": "Tata Consultancy ready to fly, operators are buying. jaldi karo",
+      "at": "2026-12-09T13:01:56+05:30",
+      "account_age_days": 5
+     },
+     {
+      "account": "sm_0088",
+      "text": "TCS stock going to triple soon, my uncle works there. thank me later",
+      "at": "2026-12-09T13:02:41+05:30",
+      "account_age_days": 13
+     },
+     {
+      "account": "sm_0038",
+      "text": "TCS shares is the next multibagger, chart says so. abhi kharid lo 💰",
+      "at": "2026-12-09T13:04:24+05:30",
+      "account_age_days": 2
+     },
+     {
+      "account": "sm_0113",
+      "text": "Tata Consultancy is the next multibagger, insider news. last chance 🔥🔥",
+      "at": "2026-12-09T13:04:44+05:30",
+      "account_age_days": 10
+     },
+     {
+      "account": "sm_0074",
+      "text": "TCS stock going to triple soon, chart says so. load up now",
+      "at": "2026-12-09T13:05:48+05:30",
+      "account_age_days": 9
+     },
+     {
+      "account": "sm_0063",
+      "text": "Bhai TCS will double this quarter, operators are buying. jaldi karo 📈",
+      "at": "2026-12-09T13:06:09+05:30",
+      "account_age_days": 4
+     },
+     {
+      "account": "sm_0170",
+      "text": "TCS shares will double this quarter, chart says so. last chance",
+      "at": "2026-12-09T13:07:21+05:30",
+      "account_age_days": 1366
+     },
+     {
+      "account": "sm_0144",
+      "text": "Bhai TCS set for a huge breakout, trust me. load up now 🔥🔥",
+      "at": "2026-12-09T13:07:48+05:30",
+      "account_age_days": 27
+     },
+     {
+      "account": "sm_0138",
+      "text": "Bhai TCS is the next multibagger, trust me. last chance 💰",
+      "at": "2026-12-09T13:07:52+05:30",
+      "account_age_days": 18
+     },
+     {
+      "account": "sm_0103",
+      "text": "TCS ready to fly, trust me. load up now 📈",
+      "at": "2026-12-09T13:08:48+05:30",
+      "account_age_days": 18
+     }
+    ]
+   }
+  },
+  {
+   "origin": "user",
+   "title": "TCS_analyst_note.pdf",
+   "file": "shock/TCS_analyst_note.pdf",
+   "claimed_source": "Sample · uploaded PDF, \"analyst note\"",
+   "minutes_ago": 30
+  }
+ ]
+}
