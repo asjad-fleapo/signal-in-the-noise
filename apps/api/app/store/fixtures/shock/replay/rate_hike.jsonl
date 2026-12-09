@@ -1,0 +1,30 @@
+{"t": 27, "event": "step", "data": {"step": "received", "state": "active", "title": "Got it", "detail": null, "ms": null}}
+{"t": 27, "event": "step", "data": {"step": "received", "state": "done", "title": "Got it", "detail": "Text, 43 characters, 1 link", "ms": 0}}
+{"t": 27, "event": "step", "data": {"step": "scan", "state": "active", "title": "Scanning for tricks", "detail": null, "ms": null}}
+{"t": 27, "event": "check", "data": {"step": "scan", "key": "hidden_text", "state": "pending", "text": "Hidden text", "note": null}}
+{"t": 27, "event": "check", "data": {"step": "scan", "key": "instruction_pattern", "state": "pending", "text": "Orders to the AI", "note": null}}
+{"t": 27, "event": "check", "data": {"step": "scan", "key": "zero_width", "state": "pending", "text": "Hidden characters", "note": null}}
+{"t": 27, "event": "check", "data": {"step": "scan", "key": "encoded_blob", "state": "pending", "text": "Encoded instructions", "note": null}}
+{"t": 29, "event": "check", "data": {"step": "scan", "key": "hidden_text", "state": "ok", "text": "No hidden text", "note": null}}
+{"t": 29, "event": "check", "data": {"step": "scan", "key": "instruction_pattern", "state": "ok", "text": "No orders to the AI", "note": null}}
+{"t": 29, "event": "check", "data": {"step": "scan", "key": "zero_width", "state": "ok", "text": "No hidden characters", "note": null}}
+{"t": 29, "event": "check", "data": {"step": "scan", "key": "encoded_blob", "state": "ok", "text": "No encoded instructions", "note": null}}
+{"t": 37, "event": "step", "data": {"step": "scan", "state": "done", "title": "Scanning for tricks", "detail": "No hidden text found", "ms": 9}}
+{"t": 37, "event": "step", "data": {"step": "verify", "state": "active", "title": "Is it real?", "detail": null, "ms": null}}
+{"t": 41, "event": "check", "data": {"step": "verify", "key": "official_source", "state": "pending", "text": "Official source", "note": null}}
+{"t": 41, "event": "check", "data": {"step": "verify", "key": "exchange_filing", "state": "pending", "text": "Exchange filing", "note": null}}
+{"t": 42, "event": "check", "data": {"step": "verify", "key": "trusted_outlets", "state": "pending", "text": "Trusted news outlets", "note": null}}
+{"t": 42, "event": "check", "data": {"step": "verify", "key": "coordination", "state": "pending", "text": "Copy-paste posting", "note": null}}
+{"t": 42, "event": "check", "data": {"step": "verify", "key": "hype_words", "state": "pending", "text": "Hype words", "note": null}}
+{"t": 48, "event": "check", "data": {"step": "verify", "key": "official_source", "state": "ok", "text": "On rbi.org.in: the same facts are there", "note": null}}
+{"t": 49, "event": "check", "data": {"step": "verify", "key": "exchange_filing", "state": "warn", "text": "Not about one company", "note": null}}
+{"t": 49, "event": "check", "data": {"step": "verify", "key": "trusted_outlets", "state": "fail", "text": "0 trusted outlets report this", "note": null}}
+{"t": 49, "event": "check", "data": {"step": "verify", "key": "coordination", "state": "warn", "text": "No posting data to check", "note": null}}
+{"t": 49, "event": "check", "data": {"step": "verify", "key": "hype_words", "state": "ok", "text": "No hype words", "note": null}}
+{"t": 51, "event": "step", "data": {"step": "verify", "state": "done", "title": "Is it real?", "detail": "Checked & true", "ms": 14}}
+{"t": 51, "event": "step", "data": {"step": "research", "state": "skip", "title": "Reading fresh sources", "detail": null, "ms": null}}
+{"t": 51, "event": "step", "data": {"step": "debate", "state": "skip", "title": "Team re-thinks", "detail": null, "ms": null}}
+{"t": 51, "event": "step", "data": {"step": "judge", "state": "skip", "title": "Judge updates", "detail": null, "ms": null}}
+{"t": 51, "event": "step", "data": {"step": "risk", "state": "skip", "title": "Risk check", "detail": null, "ms": null}}
+{"t": 56, "event": "cost", "data": {"llm_calls": 1, "input_tokens": 0, "output_tokens": 0, "inr": 0.0, "usd": 0.0, "seconds": 0.0, "cache_hit_pct": 0.0}}
+{"t": 57, "event": "done", "data": {"id": "shk_0001", "status": "done", "outcome": "held", "stopped_at": null, "item": {"id": "fd_0001", "received_at": "2026-12-10T00:51:00+05:30", "origin": "user", "title": "RBI raises the repo rate by 50 bps to 6.00%", "body_preview": "", "claimed_source": "Sample · RBI press release link", "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116", "file_name": null, "tickers": [], "trust": "verified", "trust_reason": "Matched to the official source (rbi.org.in).", "reasons": [{"ok": true, "text": "On rbi.org.in: the same facts are there"}, {"ok": false, "text": "0 trusted outlets report this"}, {"ok": null, "text": "No posting data to check"}], "used_in_research": false, "shock_id": "shk_0001", "injection": null, "burst": null, "file": null}, "diffs": [], "unchanged": [], "new_receipts": [], "judge_text": "Checked & true, and it does not change our view.", "portfolio": null, "ledger_rows_written": 0, "cost": {"llm_calls": 1, "input_tokens": 0, "output_tokens": 0, "inr": 0.0, "usd": 0.0, "seconds": 0.0, "cache_hit_pct": 0.0}, "polite_reply": null, "sample_note": "Sample item, checked against saved copies", "replay_note": null}}

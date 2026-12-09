@@ -1,0 +1,11 @@
+{
+ "note": "Market Shock quick-pick sample (market-shock.md §6). The item text matches fixtures/trust/rate_hike.json, whose saved copies the ladder reads; only this preset path reads them.",
+ "preset": "rate_hike",
+ "item": {
+  "origin": "user",
+  "title": "RBI raises the repo rate by 50 bps to 6.00%",
+  "body": "",
+  "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+  "claimed_source": "Sample · RBI press release link"
+ }
+}

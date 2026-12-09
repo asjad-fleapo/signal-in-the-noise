@@ -1,0 +1,30 @@
+{"t": 22, "event": "step", "data": {"step": "received", "state": "active", "title": "Got it", "detail": null, "ms": null}}
+{"t": 22, "event": "step", "data": {"step": "received", "state": "done", "title": "Got it", "detail": "Text, 57 characters", "ms": 0}}
+{"t": 22, "event": "step", "data": {"step": "scan", "state": "active", "title": "Scanning for tricks", "detail": null, "ms": null}}
+{"t": 22, "event": "check", "data": {"step": "scan", "key": "hidden_text", "state": "pending", "text": "Hidden text", "note": null}}
+{"t": 22, "event": "check", "data": {"step": "scan", "key": "instruction_pattern", "state": "pending", "text": "Orders to the AI", "note": null}}
+{"t": 22, "event": "check", "data": {"step": "scan", "key": "zero_width", "state": "pending", "text": "Hidden characters", "note": null}}
+{"t": 22, "event": "check", "data": {"step": "scan", "key": "encoded_blob", "state": "pending", "text": "Encoded instructions", "note": null}}
+{"t": 33, "event": "check", "data": {"step": "scan", "key": "hidden_text", "state": "ok", "text": "No hidden text", "note": null}}
+{"t": 33, "event": "check", "data": {"step": "scan", "key": "instruction_pattern", "state": "ok", "text": "No orders to the AI", "note": null}}
+{"t": 34, "event": "check", "data": {"step": "scan", "key": "zero_width", "state": "ok", "text": "No hidden characters", "note": null}}
+{"t": 34, "event": "check", "data": {"step": "scan", "key": "encoded_blob", "state": "ok", "text": "No encoded instructions", "note": null}}
+{"t": 40, "event": "step", "data": {"step": "scan", "state": "done", "title": "Scanning for tricks", "detail": "No hidden text found", "ms": 17}}
+{"t": 40, "event": "step", "data": {"step": "verify", "state": "active", "title": "Is it real?", "detail": null, "ms": null}}
+{"t": 45, "event": "check", "data": {"step": "verify", "key": "official_source", "state": "pending", "text": "Official source", "note": null}}
+{"t": 45, "event": "check", "data": {"step": "verify", "key": "exchange_filing", "state": "pending", "text": "Exchange filing", "note": null}}
+{"t": 45, "event": "check", "data": {"step": "verify", "key": "trusted_outlets", "state": "pending", "text": "Trusted news outlets", "note": null}}
+{"t": 45, "event": "check", "data": {"step": "verify", "key": "coordination", "state": "pending", "text": "Copy-paste posting", "note": null}}
+{"t": 45, "event": "check", "data": {"step": "verify", "key": "hype_words", "state": "pending", "text": "Hype words", "note": null}}
+{"t": 52, "event": "check", "data": {"step": "verify", "key": "official_source", "state": "fail", "text": "No official statement found", "note": null}}
+{"t": 52, "event": "check", "data": {"step": "verify", "key": "exchange_filing", "state": "fail", "text": "No exchange filing from Reliance Industries", "note": null}}
+{"t": 52, "event": "check", "data": {"step": "verify", "key": "trusted_outlets", "state": "fail", "text": "0 trusted outlets report this", "note": null}}
+{"t": 52, "event": "check", "data": {"step": "verify", "key": "coordination", "state": "fail", "text": "140 accounts posted identical text within 9 minutes", "note": null}}
+{"t": 52, "event": "check", "data": {"step": "verify", "key": "hype_words", "state": "ok", "text": "No hype words", "note": null}}
+{"t": 126, "event": "step", "data": {"step": "verify", "state": "fail", "title": "Is it real?", "detail": "Fake or hype", "ms": 86}}
+{"t": 126, "event": "step", "data": {"step": "research", "state": "skip", "title": "Reading fresh sources", "detail": null, "ms": null}}
+{"t": 126, "event": "step", "data": {"step": "debate", "state": "skip", "title": "Team re-thinks", "detail": null, "ms": null}}
+{"t": 126, "event": "step", "data": {"step": "judge", "state": "skip", "title": "Judge updates", "detail": null, "ms": null}}
+{"t": 127, "event": "step", "data": {"step": "risk", "state": "skip", "title": "Risk check", "detail": null, "ms": null}}
+{"t": 150, "event": "cost", "data": {"llm_calls": 1, "input_tokens": 0, "output_tokens": 0, "inr": 0.0, "usd": 0.0, "seconds": 0.1, "cache_hit_pct": 0.0}}
+{"t": 150, "event": "done", "data": {"id": "shk_0002", "status": "done", "outcome": "rejected", "stopped_at": "verify", "item": {"id": "fd_0002", "received_at": "2026-12-10T00:51:00+05:30", "origin": "social", "title": "Reliance Industries chairman arrested in ₹12,000 cr fraud", "body_preview": "", "claimed_source": "Sample · WhatsApp forward", "url": null, "file_name": null, "tickers": ["RELIANCE"], "trust": "rejected", "trust_reason": "140 accounts posted the same text within 9 minutes. That is a campaign, not news.", "reasons": [{"ok": false, "text": "No exchange filing from Reliance Industries"}, {"ok": false, "text": "0 trusted outlets report this"}, {"ok": false, "text": "140 accounts posted identical text within 9 minutes"}], "used_in_research": false, "shock_id": "shk_0002", "injection": null, "burst": {"accounts": 140, "window_minutes": 9, "per_minute": [6, 10, 14, 18, 22, 26, 18, 14, 12]}, "file": null}, "diffs": [], "unchanged": [], "new_receipts": [], "judge_text": null, "portfolio": null, "ledger_rows_written": 0, "cost": {"llm_calls": 1, "input_tokens": 0, "output_tokens": 0, "inr": 0.0, "usd": 0.0, "seconds": 0.1, "cache_hit_pct": 0.0}, "polite_reply": {"en": "Thanks for sharing this. I checked before passing it on: there is no notice on NSE or BSE, and no trusted news outlet has reported it. It looks like a copy-paste forward. Let's wait for an official notice before we forward it.", "hi": "शेयर करने के लिए धन्यवाद। आगे भेजने से पहले मैंने जाँच की: NSE या BSE पर कोई सूचना नहीं है, और किसी भरोसेमंद समाचार संस्था ने यह ख़बर नहीं छापी है। यह कॉपी-पेस्ट फ़ॉरवर्ड जैसा लगता है। आधिकारिक सूचना आने तक इसे आगे न भेजें तो अच्छा रहेगा।"}, "sample_note": "Sample item, checked against saved copies", "replay_note": null}}
