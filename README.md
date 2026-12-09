@@ -122,16 +122,20 @@ The organisers confirmed that live, public data is allowed. Nothing here uses a 
 ```
 apps/
   api/                 FastAPI service
-    main.py            /health, /prices/{ticker}
+    main.py            app wiring, /health, /prices/{ticker}
     llm.py             env-driven LLM provider config
+    routers/           /api routes (market strip so far)
+    store/             SQLite schema, append-only forecast ledger
     agents/            Researcher, Bull, Bear, Skeptic, Judge, Explainer
-    data/              prices.py, news.py, filings.py
+    data/              prices.py, market.py (index strip), universe.py (NSE calendar)
+    tests/             pytest suite
     citations/         snapshot store, claim-to-passage links
     portfolio/         paper portfolio, risk limits, stress test
     guardrails/        rumour / hype / injection detection, disclosures
-  web/                 React app: Desk, Company, Feed, Portfolio, Market Shock
+  web/                 React app (Dost design): shell, i18n, formatting; tests sit next to the code (*.test.ts[x])
+.github/workflows/     CI: lint and tests for both apps on every push
 render.yaml            Render Blueprint
-package.json           root dev scripts (runs both apps)
+package.json           root scripts: dev, lint, test, check; ESLint + Prettier live here
 ```
 
 ### Local setup
@@ -147,7 +151,7 @@ python3.12 -m venv apps/api/.venv
 ```
 
 ```bash
-apps/api/.venv/bin/pip install -r apps/api/requirements.txt
+apps/api/.venv/bin/pip install -r apps/api/requirements-dev.txt
 ```
 
 ```bash
@@ -184,6 +188,45 @@ npm run dev
    - `CORS_ORIGINS` (api): the static site's URL.
    - `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `LLM_MODEL` (api): as needed.
 4. If you didn't know the URLs when you created the Blueprint, set them under each service's **Environment** tab and redeploy.
+
+## Testing and quality
+
+Tests are part of every phase: each new piece of logic lands with its tests. CI (`.github/workflows/ci.yml`) runs everything below on every push.
+
+Run everything (lint, type checks, both test suites) from the repo root:
+
+```bash
+npm run check
+```
+
+Or one part at a time:
+
+```bash
+npm test
+```
+
+```bash
+npm run lint
+```
+
+```bash
+cd apps/api && .venv/bin/python -m pytest
+```
+
+```bash
+cd apps/web && npm test
+```
+
+`npm run format` applies Prettier and `ruff format`.
+
+| App | Tools | What is tested |
+| --- | --- | --- |
+| API (`apps/api/tests`, pytest) | ruff (lint + format), mypy `--strict` | SQLite schema creation; the forecast ledger's triggers block UPDATE and DELETE, revisions need a reason, probabilities stay in range; kv store; pydantic contract validation; `/health`, `/prices`, the `X-Disclaimer` header, CORS origin parsing, the `{detail, code}` error shape; `/api/market` fresh fetch, cache hit, TTL expiry, stale fallback to the last good snapshot, and 502 when nothing is saved; index-strip parsing with symbol fallback; NSE calendar (market hours, holidays, last close); the mood rule; LLM config from env |
+| Web (`apps/web/src/**/*.test.ts[x]`, Vitest + React Testing Library) | ESLint (typescript-eslint strict, type-checked, jsx-a11y, react-hooks), Prettier, `tsc` strict | Indian number and ₹ formatting, percentages, chances, IST dates in EN and HI; `apiGet` error mapping (network, JSON error body, non-JSON error); the EN ⇄ HI switch and its persistence; the app shell: sidebar nav links, footer disclaimer, market strip from mocked data, stale and error states |
+
+Tests make no network calls: yfinance is blocked in `apps/api/tests/conftest.py` and `fetch` is stubbed in the web tests. Each API test gets a temporary SQLite file through `DB_PATH`.
+
+ESLint runs from the repo root because typescript-eslint needs the TypeScript JS API (TypeScript 6), while `apps/web` builds with the native TypeScript 7 compiler.
 
 ## Status and roadmap
 

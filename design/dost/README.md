@@ -84,7 +84,7 @@ Scoring drives the order: calibration 20%, citation faithfulness 20%, manipulati
 
 If time runs short, cut in this order (each cut keeps the scoring criteria intact): mobile frames 21–23 (already "later pass") → custom scenario on 16 → source viewer 06 (the drawer on 05 already shows the passage; link "Open original" instead) → onboarding 01 as a simple one-line banner → agent timeline chart on 19 (keep the numbers) → Hindi for screens other than Explain and the shell. Never cut: the ledger, the verifier, the scanner-before-LLM order, the three shock outcomes, the guardrail copy, or the BACKTEST labels.
 
-Verification is by running the app: each spec ends with a "Done when" checklist. There are no automated tests in this project, by request.
+Verification is by running the app and by automated tests: each spec ends with a "Done when" checklist, and tests are required (pytest for the API, Vitest for the web). Each phase adds tests for its own logic.
 
 ## Decisions made while building this set
 
