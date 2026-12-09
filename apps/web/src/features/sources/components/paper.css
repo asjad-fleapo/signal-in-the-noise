@@ -1,0 +1,95 @@
+/* Paper pages for the source viewer (frame 06's extra <style> block). Imported by SourceViewer, not index.css.
+   Text #2A2537 on #fff is 14.6:1; the running head #6E6880 on #fff is 5.4:1 (the frame's #9A94AC was 2.7:1). */
+.paper {
+  background: #fff;
+  border: 1px solid #e9e2d4;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 0 rgba(31, 26, 46, 0.04),
+    0 14px 30px -22px rgba(31, 26, 46, 0.45);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13.5px;
+  line-height: 21px;
+  color: #2a2537;
+  padding: 22px 40px 12px 76px;
+  position: relative;
+}
+.paper + .paper {
+  margin-top: 12px;
+}
+.paper .runhead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.paper h3 {
+  font-weight: 700;
+  font-size: 14.5px;
+  margin: 14px 0 6px;
+  color: var(--color-ink);
+  position: relative;
+}
+.paper h3:first-of-type {
+  margin-top: 0;
+}
+.paper p {
+  margin: 0 0 10px;
+  position: relative;
+  white-space: pre-wrap;
+}
+.paper .tag {
+  position: absolute;
+  left: -62px;
+  top: 0;
+  font-family: var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: var(--color-dost);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.paper .tag::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  top: 10px;
+  width: 9px;
+  height: 2px;
+  background: var(--color-dost);
+}
+.paper .tag.dim {
+  background: #fff;
+  color: var(--color-dost-deep);
+  box-shadow: inset 0 0 0 1.5px #bdb7f0;
+}
+.paper .tag.dim::after {
+  background: #bdb7f0;
+}
+.paper mark.focus {
+  box-shadow: 0 0 0 2px var(--color-dost);
+}
+.paper mark:focus {
+  outline: none;
+}
+.paper mark:focus-visible {
+  outline: 2px solid var(--color-dost);
+  outline-offset: 3px;
+}
+.desk {
+  background: #f3efe6;
+}
