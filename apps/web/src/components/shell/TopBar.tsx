@@ -1,8 +1,11 @@
+import { Link } from "react-router";
+import { useListenControl } from "@/features/explain/listenContext";
 import { useLang } from "@/i18n";
 import { istShort, num, pct } from "@/lib/format";
 import { Icon } from "@/components/ui/Sprite";
 import { useAppStateContext } from "@/hooks/useAppState";
 import { useShellData } from "./ShellData";
+import { useNavTicker } from "./useNavTicker";
 
 /** Indices whose day change is shown; VIX and USD/INR show the level only. */
 const SHOW_CHANGE = new Set(["NIFTY50", "SENSEX", "BANKNIFTY"]);
@@ -83,12 +86,44 @@ export default function TopBar() {
             हिं
           </button>
         </div>
-        {/* Listen: wired to useSpeech on the Explain page in phase 6. */}
-        <button className="btn-sec h-9 px-3.5 !rounded-xl text-[13px] flex items-center gap-1.5" type="button">
-          <Icon id="i-speaker" className="w-4 h-4 text-dost" />
-          {t("top.listen")}
-        </button>
+        <ListenButton />
       </div>
     </header>
+  );
+}
+
+const LISTEN_CLASS = "btn-sec h-9 px-3.5 !rounded-xl text-[13px] flex items-center gap-1.5";
+
+/**
+ * Top-bar Listen (spec 00 §3, spec 18 §10). On a page with a player (Explain) it drives the same `useSpeech`
+ * instance as the card's button, so both stay in sync; it is hidden when the browser has no voice.
+ * Elsewhere it opens the Explain card of the stock in view and starts reading it (`?listen=1`).
+ */
+function ListenButton() {
+  const { t } = useLang();
+  const control = useListenControl();
+  const ticker = useNavTicker();
+
+  if (!control) {
+    return (
+      <Link to={`/explain/${ticker}?listen=1`} className={LISTEN_CLASS}>
+        <Icon id="i-speaker" className="w-4 h-4 text-dost" />
+        {t("top.listen")}
+      </Link>
+    );
+  }
+  if (control.status === "unavailable") return null;
+  const playing = control.status === "playing";
+  return (
+    <button
+      className={LISTEN_CLASS}
+      type="button"
+      onClick={control.toggle}
+      disabled={control.status === "loading"}
+      aria-pressed={playing}
+    >
+      <Icon id={playing ? "i-pause" : "i-speaker"} className="w-4 h-4 text-dost" />
+      {t("top.listen")}
+    </button>
   );
 }
