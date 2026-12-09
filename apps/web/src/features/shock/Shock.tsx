@@ -1,8 +1,18 @@
 import { useParams } from "react-router";
-import ScreenPlaceholder from "@/app/ScreenPlaceholder";
+import { useLang } from "@/i18n";
+import { SHOCK_ID_RE } from "./components/constants";
+import IdleView from "./components/IdleView";
+import LiveView from "./components/LiveView";
+import MissingCheck from "./components/MissingCheck";
 
-/** Market Shock: ready (/shock), then the live check and its result (/shock/:shockId) (specs 10-14). Stub. */
+/**
+ * Market Shock (specs 10–14). `/shock` is the ready state; `/shock/:shockId` is the live check and then its
+ * result. A malformed id is refused here, before any request is made.
+ */
 export default function Shock() {
   const { shockId } = useParams();
-  return <ScreenPlaceholder title="page.shock" frame={shockId ? "11-shock-checking" : "10-shock-idle"} phase={3} />;
+  const { t } = useLang();
+  if (shockId === undefined) return <IdleView />;
+  if (!SHOCK_ID_RE.test(shockId)) return <MissingCheck eyebrow={t("page.shock")} />;
+  return <LiveView key={shockId} shockId={shockId} />;
 }

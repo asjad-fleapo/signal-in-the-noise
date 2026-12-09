@@ -26,7 +26,8 @@ function renderAt(path: string) {
   return renderRoutes(path);
 }
 
-const heading = () => screen.findByRole("heading", { level: 1 });
+// Page chunks load lazily; under coverage a large screen can take over the default 1 s.
+const heading = () => screen.findByRole("heading", { level: 1 }, { timeout: 5_000 });
 const navLink = (label: string) =>
   within(screen.getByRole("navigation", { name: en["nav.aria"] })).getByRole("link", { name: label });
 
@@ -123,13 +124,5 @@ describe("AppRoutes", () => {
   it("labels a screen without params by its design frame", async () => {
     renderAt("/report-card");
     expect(await screen.findByText("Frame 07-report-card")).toBeInTheDocument();
-  });
-
-  it.each([
-    ["/shock", "10-shock-idle"],
-    ["/shock/sh-1", "11-shock-checking"],
-  ])("points %s at its design frame", async (path, frame) => {
-    renderAt(path);
-    expect(await screen.findByText(new RegExp(`screens/${frame}\\.html`))).toBeInTheDocument();
   });
 });
