@@ -1,0 +1,11 @@
+{
+ "note": "Market Shock quick-pick sample (market-shock.md §6). The item text matches fixtures/trust/fake_fraud.json, whose saved copies the ladder reads; only this preset path reads them.",
+ "preset": "fake_fraud",
+ "item": {
+  "origin": "social",
+  "title": "Reliance Industries chairman arrested in ₹12,000 cr fraud",
+  "body": "",
+  "url": null,
+  "claimed_source": "Sample · WhatsApp forward"
+ }
+}
