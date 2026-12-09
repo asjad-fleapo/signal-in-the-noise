@@ -1,0 +1,16 @@
+{
+  "entity_names": ["HDFC Bank", "HDFCBANK"],
+  "sources": [
+    {"id": "src_hdfcbank_q2fy27", "kind": "filing", "title": "HDFC Bank Q2 FY27 results press release", "publisher": "NSE", "domain": "nseindia.com", "url": "https://nsearchives.nseindia.com/hdfcbank_q2fy27.pdf", "published_at": "2026-10-18T10:00:00+05:30", "fetched_at": "2026-12-09T09:00:00+05:30", "pages": 6, "trust": "verified", "trust_reason": "Exchange filing", "sha256": "a1"},
+    {"id": "src_news_bs_2026_12_08_a1f3", "kind": "news", "title": "Bank deposits outpace loans again", "publisher": "Business Standard", "domain": "business-standard.com", "url": "https://www.business-standard.com/deposits", "published_at": "2026-12-08T07:30:00+05:30", "fetched_at": "2026-12-09T09:00:00+05:30", "pages": null, "trust": "verified", "trust_reason": "Trusted outlet", "sha256": "b2"},
+    {"id": "src_rbi_policy_2026_12_04", "kind": "rbi", "title": "Monetary Policy Statement, 2026-27", "publisher": "RBI", "domain": "rbi.org.in", "url": "https://rbi.org.in/mpc", "published_at": "2026-12-04T10:00:00+05:30", "fetched_at": "2026-12-09T09:00:00+05:30", "pages": null, "trust": "verified", "trust_reason": "Regulator", "sha256": "c3"},
+    {"id": "src_news_blog_2026_12_07_9e1d", "kind": "news", "title": "HDFC Bank to double, says blog", "publisher": "Some Blog", "domain": "example.com", "url": "https://example.com/x", "published_at": "2026-12-07T07:30:00+05:30", "fetched_at": "2026-12-09T09:00:00+05:30", "pages": null, "trust": "unverified", "trust_reason": "Not a known outlet", "sha256": "d4"}
+  ],
+  "passages": [
+    {"id": "src_hdfcbank_q2fy27:p4:c2", "source_id": "src_hdfcbank_q2fy27", "page": 4, "text": "Net interest margin was 3.46% in Q2 FY27, against 3.40% in Q1 FY27. Core net interest income grew to ₹31,551 crore."},
+    {"id": "src_hdfcbank_q2fy27:p5:c1", "source_id": "src_hdfcbank_q2fy27", "page": 5, "text": "Net profit for the quarter was ₹16,821 crore, compared with ₹15,976 crore a year earlier. Gross NPA stood at 1.42%."},
+    {"id": "src_news_bs_2026_12_08_a1f3:p0:c1", "source_id": "src_news_bs_2026_12_08_a1f3", "page": 0, "text": "Deposit growth at private banks outpaced loan growth for the third straight month."},
+    {"id": "src_rbi_policy_2026_12_04:p0:c1", "source_id": "src_rbi_policy_2026_12_04", "page": 0, "text": "The MPC decided to raise the policy repo rate by 50 basis points to 6.00 per cent."},
+    {"id": "src_news_blog_2026_12_07_9e1d:p0:c1", "source_id": "src_news_blog_2026_12_07_9e1d", "page": 0, "text": "HDFC Bank will double in a month."}
+  ]
+}
