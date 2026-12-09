@@ -1,20 +1,20 @@
 import { NavLink } from "react-router";
 import { useLang, type StringKey } from "@/i18n";
 import { duration, inr, istShort, pct } from "@/lib/format";
-import { lastTicker } from "@/lib/lastTicker";
 import { Icon } from "@/components/ui/Sprite";
 import { useShellData } from "./ShellData";
+import { useNavTicker } from "./useNavTicker";
 
 export type NavKey = "home" | "research" | "report" | "news" | "shock" | "portfolio" | "explain" | "behind";
 
-const NAV: { key: NavKey; to: () => string; icon: string; label: StringKey; star?: boolean }[] = [
+const NAV: { key: NavKey; to: (ticker: string) => string; icon: string; label: StringKey; star?: boolean }[] = [
   { key: "home", to: () => "/", icon: "t-home", label: "nav.home" },
-  { key: "research", to: () => `/research/${lastTicker()}`, icon: "t-research", label: "nav.research" },
+  { key: "research", to: (ticker) => `/research/${ticker}`, icon: "t-research", label: "nav.research" },
   { key: "report", to: () => "/report-card", icon: "t-report", label: "nav.report" },
   { key: "news", to: () => "/news", icon: "t-feed", label: "nav.news" },
   { key: "shock", to: () => "/shock", icon: "t-shock", label: "nav.shock", star: true },
   { key: "portfolio", to: () => "/portfolio", icon: "t-port", label: "nav.portfolio" },
-  { key: "explain", to: () => `/explain/${lastTicker()}`, icon: "t-learn", label: "nav.explain" },
+  { key: "explain", to: (ticker) => `/explain/${ticker}`, icon: "t-learn", label: "nav.explain" },
   { key: "behind", to: () => "/behind", icon: "t-behind", label: "nav.behind" },
 ];
 
@@ -22,6 +22,7 @@ const NAV: { key: NavKey; to: () => string; icon: string; label: StringKey; star
 export default function Sidebar() {
   const { t, lang } = useLang();
   const { lastRun, portfolio, caughtToday, loaded } = useShellData();
+  const ticker = useNavTicker();
 
   return (
     <aside className="side">
@@ -39,7 +40,7 @@ export default function Sidebar() {
 
       <nav className="flex flex-col gap-0.5" aria-label={t("nav.aria")}>
         {NAV.map((n) => (
-          <NavLink key={n.key} to={n.to()} data-nav={n.key} className={"nav" + (n.star ? " star" : "")}>
+          <NavLink key={n.key} to={n.to(ticker)} data-nav={n.key} className={"nav" + (n.star ? " star" : "")}>
             <Icon id={n.icon} />
             <span>{t(n.label)}</span>
             {n.key === "news" && caughtToday ? (

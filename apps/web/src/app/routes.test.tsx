@@ -1,14 +1,14 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { LangProvider } from "@/i18n";
 import en from "@/i18n/en";
 import { lastTicker } from "@/lib/lastTicker";
 import { mockFetch } from "@/test/fixtures";
 import AppRoutes from "./routes";
 
-function renderAt(path: string) {
-  mockFetch({}); // shell data calls 404: the routes must still render
+function renderRoutes(path: string) {
   return render(
     <LangProvider>
       <MemoryRouter initialEntries={[path]}>
@@ -18,7 +18,14 @@ function renderAt(path: string) {
   );
 }
 
+function renderAt(path: string) {
+  mockFetch({}); // shell data calls 404: the routes must still render
+  return renderRoutes(path);
+}
+
 const heading = () => screen.getByRole("heading", { level: 1 });
+const navLink = (label: string) =>
+  within(screen.getByRole("navigation", { name: en["nav.aria"] })).getByRole("link", { name: label });
 
 describe("AppRoutes", () => {
   it.each([
@@ -56,13 +63,24 @@ describe("AppRoutes", () => {
     expect(screen.getByText("HDFCBANK")).toBeInTheDocument();
   });
 
-  it("remembers the opened ticker so the nav links follow it", async () => {
-    renderAt("/explain/tcs");
+  it("points the nav links at the opened ticker on the first render", () => {
+    // Shell data requests never settle, so nothing else re-renders the sidebar after the screen mounts.
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>(() => undefined)),
+    );
+    renderRoutes("/explain/tcs");
+    expect(navLink(en["nav.explain"])).toHaveAttribute("href", "/explain/TCS");
+    expect(navLink(en["nav.research"])).toHaveAttribute("href", "/research/TCS");
     expect(lastTicker()).toBe("TCS");
-    const nav = screen.getByRole("navigation", { name: en["nav.aria"] });
-    await waitFor(() => {
-      expect(within(nav).getByRole("link", { name: en["nav.explain"] })).toHaveAttribute("href", "/explain/TCS");
-    });
+  });
+
+  it("keeps the nav links on that ticker after leaving it", async () => {
+    renderAt("/research/infy");
+    await userEvent.click(navLink(en["nav.news"]));
+    expect(heading()).toHaveTextContent(en["page.news"]);
+    expect(navLink(en["nav.explain"])).toHaveAttribute("href", "/explain/INFY");
+    expect(navLink(en["nav.research"])).toHaveAttribute("href", "/research/INFY");
   });
 
   it("labels a screen without params by its design frame", () => {

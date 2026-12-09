@@ -1,7 +1,5 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { useLang, type StringKey } from "@/i18n";
-import { setLastTicker } from "@/lib/lastTicker";
 
 interface Props {
   title: StringKey;
@@ -13,10 +11,6 @@ interface Props {
 export default function ScreenPlaceholder({ title, frame, phase }: Props) {
   const { t } = useLang();
   const params = useParams();
-
-  useEffect(() => {
-    if (params.ticker) setLastTicker(params.ticker);
-  }, [params.ticker]);
 
   const detail = Object.values(params).filter(Boolean).join(" · ");
 
