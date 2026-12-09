@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LangProvider } from "@/i18n";
 import en from "@/i18n/en";
 import onboarding from "@/i18n/strings/onboarding";
+import report from "@/i18n/strings/report";
 import stateStrings from "@/i18n/strings/state";
 import { saveConsent } from "@/lib/consent";
 import { lastTicker } from "@/lib/lastTicker";
@@ -49,7 +50,7 @@ describe("AppRoutes", () => {
     ["/welcome?reset=1", onboarding.en.title],
     ["/research/TCS", en["page.research"]],
     ["/sources/S1", en["page.source"]],
-    ["/report-card", en["page.report"]],
+    ["/report-card", report.en.title],
     ["/news", en["page.news"]],
     ["/shock", en["page.shock"]],
     ["/shock/sh-1", en["page.shock"]],
@@ -122,7 +123,7 @@ describe("AppRoutes", () => {
   });
 
   it("labels a screen without params by its design frame", async () => {
-    renderAt("/report-card");
-    expect(await screen.findByText("Frame 07-report-card")).toBeInTheDocument();
+    renderAt("/behind");
+    expect(await screen.findByText("Frame 19-behind-scenes")).toBeInTheDocument();
   });
 });
