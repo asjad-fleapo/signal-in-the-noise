@@ -1,6 +1,7 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import shock from "@/i18n/strings/shock";
+import shockResult from "@/i18n/strings/shockResult";
 import type { Run } from "@/types";
 import { cost, feedItem, finalResult, RATE_HIKE } from "./__fixtures__/shockEvents";
 import { SHOCK_RUN, renderUi } from "./__fixtures__/harness";
@@ -76,10 +77,10 @@ describe("ShockHeader and ResultView", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Reconnecting…");
   });
 
-  it("the result stub states the outcome, the cost and the way back", () => {
+  it("the result view states the verdict, the cost and the way back", () => {
     renderUi(<ResultView result={finalResult(RATE_HIKE)} />);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(en.resultChanged);
-    expect(screen.getByText("23 calls · ₹9.40 · 38 s")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: en.checkAnother })).toHaveAttribute("href", "/shock");
+    expect(screen.getByText("Real news. We re-thought 2 stocks.")).toBeInTheDocument();
+    expect(screen.getByText("₹9.40")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: shockResult.en.tryAnother })).toHaveAttribute("href", "/shock");
   });
 });
