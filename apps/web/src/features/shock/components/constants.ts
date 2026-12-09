@@ -82,8 +82,11 @@ export const MIN_TEXT_CHARS = 8;
 export const MAX_TEXT_CHARS = 4_000;
 export const PDF_MIME = "application/pdf";
 
-/** A valid shock id from the URL. Anything else is refused before any request (issue #13, Security). */
-export const SHOCK_ID_RE = /^shk_\d+$/;
+/**
+ * A valid shock id from the URL, matching the API's own `ShockId` pattern: numbered runs (`shk_0003`)
+ * and replays (`shk_replay_1a2b3c4d`). Anything else is refused before any request (issue #13, Security).
+ */
+export const SHOCK_ID_RE = /^shk_[a-z0-9_]{1,40}$/;
 
 /** Pacing for the room (spec 11 Logic 4): steps and checks are shown at least this far apart. */
 export const STEP_GAP_MS = 600;
