@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import ROUTERS
+from app.api import discover_routers
 from app.core.config import Settings, get_settings
 from app.core.errors import ApiError, api_error_handler
 from app.store.db import init_db
@@ -45,7 +45,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["*"],
         expose_headers=["X-Disclaimer"],
     )
-    for router in ROUTERS:
+    for router in discover_routers():
         app.include_router(router)
     return app
 

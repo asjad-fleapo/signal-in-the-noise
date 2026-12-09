@@ -38,7 +38,8 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-q --strict-markers --cov --cov-report=term-missing:skip-covered"
+# Coverage runs from `npm run test:api` and CI (`pytest --cov`), so a quick `pytest tests/api` isn't gated.
+addopts = "-q --strict-markers --cov-report=term-missing:skip-covered"
 # Starlette warns about its httpx-based TestClient; nothing for us to change.
 filterwarnings = ["error", "ignore::DeprecationWarning:fastapi.testclient", "ignore:Using `httpx`"]
 

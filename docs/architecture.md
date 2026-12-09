@@ -60,7 +60,7 @@ flowchart TB
 | Package | Owns | Does not |
 | --- | --- | --- |
 | `app/main.py` | Building the app: middleware, CORS, error handler, router list, DB init on startup | Contain routes |
-| `app/api/` | One router per contract area; request parsing; status codes | Cache, retry or talk to yfinance |
+| `app/api/` | One router per contract area; request parsing; status codes. Every module exposing `router` is included automatically (`discover_routers()`). | Cache, retry or talk to yfinance |
 | `app/services/` | Use cases: the market strip's 60 s / 15 min cache and stale fallback today; run, shock and portfolio flows later | Know about HTTP requests |
 | `app/data/` | Outside data as plain typed dicts; the NSE trading calendar | Cache or catch-and-hide errors |
 | `app/store/` | Schema, connections, the append-only forecast ledger, a kv table | Business rules beyond integrity constraints |
@@ -107,8 +107,10 @@ React 19, Vite, TypeScript (strict), Tailwind CSS 4 with the Dost design tokens,
 src/
   main.tsx            bootstrap: providers and the router
   app/                route table (routes.tsx) and the screen placeholder
-  features/<area>/    one folder per product area: its screens, hooks and components
+  features/<area>/    one folder per product area: <Page>.tsx, components/, its own hooks
+                      (home, research, sources, report, news, shock, portfolio, explain, behind, onboarding)
     market/           useMarket: polls /api/market every 60 s, keeps the last good strip
+  hooks/              hooks shared by several features (useApi, useSSE, … as phases add them)
   components/shell/   AppShell, Sidebar, TopBar, GuardrailFooter, ShellData (shared shell state)
   components/ui/      shared UI pieces (Sprite icons now; the Dost kit later)
   i18n/               en.ts, hi.ts, LangProvider + useLang(), trust and support labels
@@ -120,7 +122,7 @@ src/
 - **Data fetching.** `lib/api.ts` is the only place that calls `fetch`. Every failure becomes an `ApiError` with the contract `code` (`"network"` when the server can't be reached), so screens map codes to the states in spec 20.
 - **Shell state.** `ShellDataProvider` loads the market strip, the last run, the portfolio and the feed count once for the sidebar and top bar. Routes that don't exist yet return 404, which the shell shows as an honest empty state, never a made-up number.
 - **Language.** `useLang()` returns `{lang, setLang, t}`. The choice persists in `localStorage` and sets `<html lang>` and `body[data-lang]`.
-- **Ownership for parallel work.** Each build phase owns its `features/<area>/` folder and adds one line to `app/routes.tsx`, so sessions working at the same time rarely touch the same files.
+- **Ownership for parallel work.** Each screen owns its `features/<area>/` folder and its `i18n` strings; the API discovers routers by module, so a new endpoint needs no shared edit. Sessions working at the same time rarely touch the same files.
 
 ## Cross-cutting rules
 

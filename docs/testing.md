@@ -23,7 +23,7 @@ CI also boots the API with the exact start command from `render.yaml` and waits 
 
 | Folder | Tests | Style |
 | --- | --- | --- |
-| `tests/api/` | Routes: status codes, body shape, error shape, headers | `TestClient`, service mocked at the router's import |
+| `tests/api/` | Routes: status codes, body shape, error shape, headers; router discovery | `TestClient`, service mocked at the router's import |
 | `tests/services/` | Market strip: fresh fetch, cache hit, open and closed TTLs, stale fallback from memory and from SQLite, failures retried and never overwriting the last good snapshot, 502 when nothing is saved | Call the service directly; data source and clock mocked |
 | `tests/data/` | yfinance parsing (NaN rows, single bar, empty history, symbol fallback); NSE calendar (market hours, holidays, last close across weekends and holidays) | Fake `yf.Ticker` |
 | `tests/store/` | Schema, append-only triggers, revision needs a reason, probability ranges, foreign keys, WAL, rollback, kv | Real SQLite in a temp file |

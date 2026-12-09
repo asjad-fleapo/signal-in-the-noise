@@ -33,7 +33,7 @@ jobs:
       - run: ruff format --check .
       - run: mypy .
       # Coverage threshold (branch, fail_under) lives in pyproject.toml.
-      - run: pytest --cov-report=xml
+      - run: pytest --cov --cov-report=xml
       # Start the server exactly as render.yaml does and wait for the health check.
       - name: Boot with the Render start command
         run: |

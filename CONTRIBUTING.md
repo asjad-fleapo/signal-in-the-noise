@@ -37,7 +37,7 @@ All commands run from the repository root.
 
 | You are adding | Put it in | Test it in |
 | --- | --- | --- |
-| An endpoint | `api/<area>.py` with a `router`, listed in `api/__init__.py` `ROUTERS` | `tests/api/test_<area>.py` (HTTP status and body shape) |
+| An endpoint | `api/<area>.py` exposing `router`; it is discovered automatically, no registration | `tests/api/test_<area>.py` (HTTP status and body shape) |
 | The logic behind it (caching, orchestration, fallbacks) | `services/<area>.py` | `tests/services/test_<area>.py` (call the function, no HTTP) |
 | A response or request type | `domain/models.py`, mirrored in `apps/web/src/types.ts` | `tests/domain/test_models.py` |
 | An outside data source | `data/<source>.py`, returning typed dicts and raising on failure | `tests/data/`, with the network mocked |
@@ -51,7 +51,8 @@ Routers stay thin. Errors the client can act on are raised as `ApiError(status, 
 
 | You are adding | Put it in |
 | --- | --- |
-| A screen, with its hooks and components | `features/<area>/`, then swap its placeholder in `app/routes.tsx` |
+| A screen, with its own hooks and components | `features/<area>/` (`<Page>.tsx`, `components/`, hooks), then point its route in `app/routes.tsx` at it |
+| A hook used by several features (`useApi`, `useSSE`) | `hooks/` |
 | A component used by several screens | `components/ui/` |
 | A shell change (sidebar, top bar, footer) | `components/shell/` |
 | A formatter or helper with no React | `lib/` |

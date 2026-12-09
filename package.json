@@ -11,7 +11,7 @@
     "dev:web": "npm --prefix apps/web run dev",
     "build": "npm --prefix apps/web run build",
     "test": "npm run test:api && npm run test:web",
-    "test:api": "cd apps/api && ../../scripts/py -m pytest",
+    "test:api": "cd apps/api && ../../scripts/py -m pytest --cov",
     "test:web": "npm --prefix apps/web run test:coverage",
     "lint": "npm run lint:api && npm run lint:web",
     "lint:api": "cd apps/api && ../../scripts/py -m ruff check . && ../../scripts/py -m ruff format --check . && ../../scripts/py -m mypy .",

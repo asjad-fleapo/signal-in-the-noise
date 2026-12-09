@@ -145,7 +145,8 @@ apps/
   web/                    React app (Dost design)
     src/
       app/                route table, screen placeholder
-      features/           one folder per product area (market now; research, shock, … next)
+      features/           one folder per product area (market now; home, research, shock, … next)
+      hooks/              hooks shared across features (added as phases need them)
       components/         shell (sidebar, top bar, footer) and shared UI
       i18n/  lib/  test/  English/Hindi strings, api client and formatters, test fixtures
 design/dost/              product, screen and logic specs; API contract (read-only)
@@ -182,7 +183,7 @@ runs everything CI runs: ruff, mypy strict, ESLint, Prettier and `tsc`; pytest a
 
 | App | Tests | Coverage (gate) |
 | --- | --- | --- |
-| API | 128 pytest tests in `apps/api/tests/`, one folder per layer: routes, services (cache, TTLs, stale fallback), data parsing, the NSE calendar, the append-only ledger, contract validation, settings, app wiring | 100% lines and branches (95%) |
+| API | 132 pytest tests in `apps/api/tests/`, one folder per layer: routes, services (cache, TTLs, stale fallback), data parsing, the NSE calendar, the append-only ledger, contract validation, settings, app wiring | 100% lines and branches (95%) |
 | Web | 78 Vitest + React Testing Library tests next to the code: formatting, the API client, i18n, market polling, the app shell, every route | 99% statements, 96% branches (95% / 90%) |
 
 Tests never touch the network. What each suite covers and how to add tests: [docs/testing.md](docs/testing.md). How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). Reporting a security issue: [SECURITY.md](SECURITY.md).
