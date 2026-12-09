@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import re
 from collections.abc import Callable
 from pathlib import Path
@@ -148,6 +149,15 @@ def test_second_bad_output_raises_stage_failed_and_still_logs_the_spend(fake_llm
     assert row["cached"] == 0
     with session() as conn:
         assert conn.execute("SELECT COUNT(*) FROM llm_cache").fetchone()[0] == 0
+
+
+def test_stage_failed_logs_the_validation_reason(fake_llm: FakeProvider, caplog: pytest.LogCaptureFixture) -> None:
+    fake_llm.script("judge", "not json", "still not json")
+    with caplog.at_level(logging.WARNING, logger="app.llm.client"), pytest.raises(StageFailed):
+        _call()
+    (record,) = [r for r in caplog.records if r.name == "app.llm.client"]
+    assert "judge:" in record.getMessage()
+    assert "failed validation twice" in record.getMessage()
 
 
 @pytest.mark.parametrize("stop", ["refusal", "max_tokens"])
