@@ -15,7 +15,11 @@ function readLang(): Lang {
 }
 
 type T = (key: StringKey, vars?: Record<string, string | number>) => string;
-interface LangCtx { lang: Lang; setLang: (l: Lang) => void; t: T }
+interface LangCtx {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  t: T;
+}
 
 const Ctx = createContext<LangCtx | null>(null);
 
@@ -38,7 +42,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   const t = useCallback<T>(
     (key, vars) => {
-      let s = DICTS[lang][key] ?? en[key] ?? key;
+      let s = DICTS[lang][key];
       if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
       return s;
     },

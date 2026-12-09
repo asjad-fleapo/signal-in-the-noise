@@ -18,6 +18,7 @@ const NAV: { key: NavKey; to: () => string; icon: string; label: StringKey; star
   { key: "behind", to: () => "/behind", icon: "t-behind", label: "nav.behind" },
 ];
 
+/** Brand, main nav, and the "Last run" / "Practice money" cards (honest empty states until those APIs exist). */
 export default function Sidebar() {
   const { t, lang } = useLang();
   const { lastRun, portfolio, caughtToday, loaded } = useShellData();
@@ -67,8 +68,8 @@ export default function Sidebar() {
                 </span>
               </p>
               <p className="text-[11.5px] text-muted font-medium num">
-                {t("side.stocks", { done: lastRun.stocks_done, total: lastRun.stocks_total })} · {inr(lastRun.cost.inr)} ·{" "}
-                {duration(lastRun.cost.seconds, lang)}
+                {t("side.stocks", { done: lastRun.stocks_done, total: lastRun.stocks_total })} · {inr(lastRun.cost.inr)}{" "}
+                · {duration(lastRun.cost.seconds, lang)}
               </p>
             </>
           ) : (

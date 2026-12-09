@@ -1,6 +1,11 @@
 import type { Lang } from "../types";
 
+/** Display formatting for money, numbers, chances and IST dates. Latin digits in both languages. */
+
 const MINUS = "−"; // real minus sign
+const IST_OFFSET_MIN = 330; // UTC+05:30
+const MS_PER_MIN = 60_000;
+const SECONDS_PER_MIN = 60;
 const nfIN = new Intl.NumberFormat("en-IN");
 
 /** ₹10,01,240 (Indian grouping, Latin digits in both languages). */
@@ -10,7 +15,9 @@ export function inr(n: number): string {
 
 /** Plain number with Indian grouping and fixed decimals: 26,142.35 */
 export function num(n: number, dp = 2): string {
-  const s = new Intl.NumberFormat("en-IN", { minimumFractionDigits: dp, maximumFractionDigits: dp }).format(Math.abs(n));
+  const s = new Intl.NumberFormat("en-IN", { minimumFractionDigits: dp, maximumFractionDigits: dp }).format(
+    Math.abs(n),
+  );
   return (n < 0 ? MINUS : "") + s;
 }
 
@@ -41,12 +48,25 @@ const MONTHS: Record<Lang, string[]> = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   hi: ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सितं", "अक्टू", "नवं", "दिसं"],
 };
-const MONTHS_LONG_HI = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+const MONTHS_LONG_HI = [
+  "जनवरी",
+  "फ़रवरी",
+  "मार्च",
+  "अप्रैल",
+  "मई",
+  "जून",
+  "जुलाई",
+  "अगस्त",
+  "सितंबर",
+  "अक्टूबर",
+  "नवंबर",
+  "दिसंबर",
+];
 
 /** Parts of an ISO time as seen in IST, whatever the browser's zone. */
 function istParts(iso: string) {
   const d = new Date(iso);
-  const ist = new Date(d.getTime() + (330 + d.getTimezoneOffset()) * 60_000);
+  const ist = new Date(d.getTime() + (IST_OFFSET_MIN + d.getTimezoneOffset()) * MS_PER_MIN);
   return { y: ist.getFullYear(), m: ist.getMonth(), d: ist.getDate(), hh: ist.getHours(), mm: ist.getMinutes() };
 }
 
@@ -65,7 +85,7 @@ export function dateLong(iso: string, lang: Lang = "en"): string {
 
 /** "6 min 40 s" / "6 मि 40 से" */
 export function duration(seconds: number, lang: Lang = "en"): string {
-  const m = Math.floor(seconds / 60);
-  const s = Math.round(seconds % 60);
+  const m = Math.floor(seconds / SECONDS_PER_MIN);
+  const s = Math.round(seconds % SECONDS_PER_MIN);
   return lang === "hi" ? `${m} मि ${s} से` : `${m} min ${s} s`;
 }

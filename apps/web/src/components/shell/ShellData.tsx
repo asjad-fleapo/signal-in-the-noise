@@ -5,9 +5,9 @@ import type { FeedResponse, MarketStrip, Portfolio, Run } from "../../types";
 
 interface ShellData {
   market: { data: MarketStrip | null; error: string | null; loading: boolean };
-  lastRun: Run | null;          // null until GET /api/runs/latest exists and a run is done (phase 1)
-  portfolio: Portfolio | null;  // null until GET /api/portfolio exists (phase 5)
-  caughtToday: number | null;   // from GET /api/feed?limit=1 (phase 3)
+  lastRun: Run | null; // null until GET /api/runs/latest exists and a run is done (phase 1)
+  portfolio: Portfolio | null; // null until GET /api/portfolio exists (phase 5)
+  caughtToday: number | null; // from GET /api/feed?limit=1 (phase 3)
   loaded: boolean;
   refreshShell: () => void;
 }
@@ -25,7 +25,7 @@ export function ShellDataProvider({ children }: { children: ReactNode }) {
   const [loaded, setLoaded] = useState(false);
 
   const refreshShell = useCallback(() => {
-    Promise.all([
+    void Promise.all([
       orNull(apiGet<Run>("/api/runs/latest")),
       orNull(apiGet<Portfolio>("/api/portfolio")),
       orNull(apiGet<FeedResponse>("/api/feed?limit=1")),
@@ -39,7 +39,9 @@ export function ShellDataProvider({ children }: { children: ReactNode }) {
 
   useEffect(refreshShell, [refreshShell]);
 
-  return <Ctx.Provider value={{ market, lastRun, portfolio, caughtToday, loaded, refreshShell }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ market, lastRun, portfolio, caughtToday, loaded, refreshShell }}>{children}</Ctx.Provider>
+  );
 }
 
 export function useShellData(): ShellData {

@@ -3,8 +3,13 @@ import { istShort, num, pct } from "../../lib/format";
 import { Icon } from "../ui/Sprite";
 import { useShellData } from "./ShellData";
 
+/** Indices whose day change is shown; VIX and USD/INR show the level only. */
 const SHOW_CHANGE = new Set(["NIFTY50", "SENSEX", "BANKNIFTY"]);
+/** Labels shown with "…" when the strip could not load. */
+const STRIP_LABELS = ["NIFTY 50", "SENSEX", "BANK NIFTY", "INDIA VIX", "USD/INR"];
+const CHANGE_DECIMALS = 2;
 
+/** Market strip, data age, language switch and the Listen button. */
 export default function TopBar() {
   const { t, lang, setLang } = useLang();
   const { market } = useShellData();
@@ -20,14 +25,14 @@ export default function TopBar() {
                 {num(i.value)}
                 {SHOW_CHANGE.has(i.key) && i.change_pct !== null ? (
                   <span className={i.change_pct >= 0 ? "up" : "down"}>
-                    {i.change_pct >= 0 ? "▲" : "▼"} {pct(Math.abs(i.change_pct), 2, false)}
+                    {i.change_pct >= 0 ? "▲" : "▼"} {pct(Math.abs(i.change_pct), CHANGE_DECIMALS, false)}
                   </span>
                 ) : null}
               </span>
             ))
           : market.loading
-            ? [0, 1, 2, 3, 4].map((k) => <span key={k} className="sk h-4 w-24" />)
-            : ["NIFTY 50", "SENSEX", "BANK NIFTY", "INDIA VIX", "USD/INR"].map((l) => (
+            ? STRIP_LABELS.map((l) => <span key={l} className="sk h-4 w-24" />)
+            : STRIP_LABELS.map((l) => (
                 <span key={l} className="tick">
                   <small>{l}</small>…
                 </span>
@@ -40,7 +45,9 @@ export default function TopBar() {
           <>
             {istShort(m.as_of, lang)} · {m.market_open ? t("top.open", { n: m.delayed_minutes }) : t("top.closed")}
             {m.stale ? (
-              <span className="ml-1 rounded-md bg-skep-soft text-skep-deep px-1.5 py-px text-[10.5px] font-extrabold">{t("top.old")}</span>
+              <span className="ml-1 rounded-md bg-skep-soft text-skep-deep px-1.5 py-px text-[10.5px] font-extrabold">
+                {t("top.old")}
+              </span>
             ) : null}
           </>
         ) : market.error ? (

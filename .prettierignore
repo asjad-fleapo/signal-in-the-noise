@@ -1,0 +1,9 @@
+node_modules
+dist
+apps/api
+design
+*.md
+package-lock.json
+apps/web/src/components/ui/Sprite.tsx
+# index.css carries design/dost/tokens.css verbatim; keep it diffable against the source.
+apps/web/src/index.css

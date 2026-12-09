@@ -5,8 +5,8 @@ import { setLastTicker } from "../lib/lastTicker";
 
 interface Props {
   title: StringKey;
-  frame: string;  // design/dost/screens/<frame>.html
-  phase: number;  // build-order row in design/dost/README.md
+  frame: string; // design/dost/screens/<frame>.html
+  phase: number; // build-order row in design/dost/README.md
 }
 
 /** Stand-in for a Dost screen until its phase is built. Lives inside AppShell, so the shell is real. */

@@ -31,7 +31,8 @@ const en = {
   "top.listen": "Listen",
   "top.stop": "Stop",
   "guard.footerLead": "We teach, we don’t tip.",
-  "guard.footer": "Education, not investment advice. Not a SEBI-registered adviser. All trades are paper trades. Forecasts are probabilities, not promises — past performance does not guarantee future returns.",
+  "guard.footer":
+    "Education, not investment advice. Not a SEBI-registered adviser. All trades are paper trades. Forecasts are probabilities, not promises — past performance does not guarantee future returns.",
   "guard.short": "We teach, we don't tip. A chance is not a promise. Education, not investment advice.",
   "page.welcome": "Before we start",
   "page.home": "Today’s 40 chances",
