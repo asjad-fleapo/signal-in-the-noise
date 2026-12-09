@@ -12,13 +12,15 @@ import pytest
 from app.agents import orchestrator as orch
 from app.agents import pack as packs
 from app.agents.orchestrator import Recorder, StockResult, run_full, run_status, run_stock
+from app.agents.research import run_research
+from app.agents.schemas import AgentResult
 from app.domain.models import FeedItem
 from app.feed import repo as feed_repo
 from app.llm import LLMTimeout, LLMUnavailable
 from app.llm.providers import ProviderRequest, set_provider
 from app.store.db import session
 from tests.fakes import Reply
-from tests.fixtures.runs.desk import DeskFake, go_offline
+from tests.fixtures.runs.desk import DeskFake, go_offline, section
 
 RUN = 1
 Events = list[tuple[str, Any]]
@@ -160,15 +162,11 @@ def test_judge_sees_no_cut_claim_and_no_excluded_feed_content(desk: DeskFake) ->
 
 
 def desk_section(user: str) -> list[dict[str, Any]]:
-    from tests.fixtures.runs.desk import section
-
     return list(section(user, "claims") or [])
 
 
 def test_a_quarantined_passage_is_dropped_and_the_agent_rerun(desk: DeskFake, monkeypatch: pytest.MonkeyPatch) -> None:
-    from app.agents.schemas import AgentResult
-
-    from app.agents.research import run_research as real
+    real = run_research
     seen: list[int] = []
 
     async def flagging(docs: list[Any], ctx: Any) -> AgentResult[Any]:
