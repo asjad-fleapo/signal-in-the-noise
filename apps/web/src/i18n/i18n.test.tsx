@@ -68,6 +68,15 @@ describe("LangProvider", () => {
     expect(result.current.lang).toBe("en");
   });
 
+  it("serves screen namespaces as area.key in both languages", () => {
+    const { result } = renderHook(() => useLang(), { wrapper });
+    expect(result.current.t("state.loadingTitle", { done: 12, total: 40 })).toBe("The team is reading… 12 of 40");
+    act(() => {
+      result.current.setLang("hi");
+    });
+    expect(result.current.t("state.loadingTitle", { done: 12, total: 40 })).toBe("टीम पढ़ रही है… 40 में से 12");
+  });
+
   it("fills {placeholders}", () => {
     const { result } = renderHook(() => useLang(), { wrapper });
     expect(result.current.t("side.stocks", { done: 12, total: 40 })).toBe("12 of 40 stocks");

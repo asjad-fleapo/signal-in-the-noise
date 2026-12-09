@@ -288,6 +288,7 @@ export interface StressResult {
   worst: { ticker: string; pct: number }[];
   plan: { ticker: string; from_pct: number; to_pct: number }[] | null;
   plan_text: string | null;
+  after_plan_pct?: number | null; // portfolio move under this shock after the de-risk plan
 }
 
 export interface Calibration {
@@ -316,6 +317,7 @@ export interface Explain {
   speech_text: string; // paragraphs + opposite line + guardrail, digits spelled for TTS
   speech_lang: "en-IN" | "hi-IN";
   reviewed: boolean; // Hindi passed the back-translation check
+  paragraph_receipts?: string[][]; // receipt labels per paragraph, same order as `paragraphs`
 }
 
 // ---- From the endpoint details and "Additions" section of api-contract.md ----

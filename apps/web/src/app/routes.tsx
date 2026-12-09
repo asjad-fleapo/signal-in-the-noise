@@ -1,53 +1,70 @@
+import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
 import { Navigate, Route, Routes } from "react-router";
 import AppShell from "@/components/shell/AppShell";
+import Skeleton from "@/components/ui/Skeleton";
 import { DEFAULT_TICKER } from "@/lib/lastTicker";
-import ScreenPlaceholder from "./ScreenPlaceholder";
+
+// One module per route, each its own lazy chunk, so every screen issue edits only its own page file.
+const Onboarding = lazy(() => import("@/features/onboarding/Onboarding"));
+const Home = lazy(() => import("@/features/home/Home"));
+const Research = lazy(() => import("@/features/research/Research"));
+const SourceViewer = lazy(() => import("@/features/sources/SourceViewer"));
+const ReportCard = lazy(() => import("@/features/report/ReportCard"));
+const NewsCheck = lazy(() => import("@/features/news/NewsCheck"));
+const Shock = lazy(() => import("@/features/shock/Shock"));
+const Portfolio = lazy(() => import("@/features/portfolio/Portfolio"));
+const WhatIf = lazy(() => import("@/features/portfolio/WhatIf"));
+const Explain = lazy(() => import("@/features/explain/Explain"));
+const BehindScenes = lazy(() => import("@/features/behind/BehindScenes"));
+const NotFound = lazy(() => import("./NotFound"));
+// Dev-only sheets: `import.meta.env.DEV` is false in `vite build`, so these chunks are left out of production.
+const Kit = import.meta.env.DEV ? lazy(() => import("@/features/kit/Kit")) : null;
+const States = import.meta.env.DEV ? lazy(() => import("./States")) : null;
+
+/** Shown in `<main>` while a page chunk loads; the shell and footer stay. */
+function PageFallback() {
+  return (
+    <div className="flex flex-col gap-3 max-w-[560px]">
+      <Skeleton w={220} h={28} />
+      <Skeleton w="100%" h={120} decorative />
+    </div>
+  );
+}
+
+function page(Page: LazyExoticComponent<ComponentType>) {
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <Page />
+    </Suspense>
+  );
+}
 
 /**
  * Every route in the app. Routes follow the "Frames" table in design/dost/README.md.
- * Query-param states live on the same route: ?tab=team|verdict and &receipt=S1 on /research, ?add=1 on /news.
- * When a phase builds a screen, swap its ScreenPlaceholder for the screen from `src/features/<area>/`.
+ * Query-param states live on the same route: ?tab=team|verdict and &receipt=S1 on /research, ?add=1 on /news,
+ * and ?state=empty|loading|error|stale|closed|offline on any route in dev (spec 20).
  */
 export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<AppShell />}>
-        <Route path="welcome" element={<ScreenPlaceholder title="page.welcome" frame="01-onboarding" phase={7} />} />
-        <Route index element={<ScreenPlaceholder title="page.home" frame="02-home" phase={2} />} />
+        <Route path="welcome" element={page(Onboarding)} />
+        <Route index element={page(Home)} />
         <Route path="research" element={<Navigate to={`/research/${DEFAULT_TICKER}`} replace />} />
-        <Route
-          path="research/:ticker"
-          element={<ScreenPlaceholder title="page.research" frame="03-research-team" phase={2} />}
-        />
-        <Route
-          path="sources/:sourceId"
-          element={<ScreenPlaceholder title="page.source" frame="06-source-viewer" phase={2} />}
-        />
-        <Route
-          path="report-card"
-          element={<ScreenPlaceholder title="page.report" frame="07-report-card" phase={4} />}
-        />
-        <Route path="news" element={<ScreenPlaceholder title="page.news" frame="08-news-check" phase={3} />} />
-        <Route path="shock" element={<ScreenPlaceholder title="page.shock" frame="10-shock-idle" phase={3} />} />
-        <Route
-          path="shock/:shockId"
-          element={<ScreenPlaceholder title="page.shock" frame="11-shock-checking" phase={3} />}
-        />
-        <Route path="portfolio" element={<ScreenPlaceholder title="page.portfolio" frame="15-portfolio" phase={5} />} />
-        <Route
-          path="portfolio/what-if"
-          element={<ScreenPlaceholder title="page.whatIf" frame="16-what-if" phase={5} />}
-        />
+        <Route path="research/:ticker" element={page(Research)} />
+        <Route path="sources/:sourceId" element={page(SourceViewer)} />
+        <Route path="report-card" element={page(ReportCard)} />
+        <Route path="news" element={page(NewsCheck)} />
+        <Route path="shock" element={page(Shock)} />
+        <Route path="shock/:shockId" element={page(Shock)} />
+        <Route path="portfolio" element={page(Portfolio)} />
+        <Route path="portfolio/what-if" element={page(WhatIf)} />
         <Route path="explain" element={<Navigate to={`/explain/${DEFAULT_TICKER}`} replace />} />
-        <Route
-          path="explain/:ticker"
-          element={<ScreenPlaceholder title="page.explain" frame="17-explain-en" phase={6} />}
-        />
-        <Route path="behind" element={<ScreenPlaceholder title="page.behind" frame="19-behind-scenes" phase={7} />} />
-        {import.meta.env.DEV && (
-          <Route path="kit" element={<ScreenPlaceholder title="page.kit" frame="00-components" phase={0} />} />
-        )}
-        <Route path="*" element={<ScreenPlaceholder title="page.notFound" frame="20-states" phase={7} />} />
+        <Route path="explain/:ticker" element={page(Explain)} />
+        <Route path="behind" element={page(BehindScenes)} />
+        {Kit ? <Route path="kit" element={page(Kit)} /> : null}
+        {States ? <Route path="states" element={page(States)} /> : null}
+        <Route path="*" element={page(NotFound)} />
       </Route>
     </Routes>
   );
