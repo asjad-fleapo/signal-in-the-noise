@@ -62,7 +62,9 @@ afterEach(() => {
   scrollIntoView.mockClear();
 });
 
-describe("SourceViewer", () => {
+// The first test also loads the lazy page chunk; under coverage on a busy machine that alone can pass
+// Vitest's 5 s default, so each test gets room to match the 10 s `loaded()` wait.
+describe("SourceViewer", { timeout: 20_000 }, () => {
   it("lands on the cited passage: ringed, solid tag, focused and scrolled into view", async () => {
     renderAt(URL_S1);
     await loaded();
