@@ -487,6 +487,7 @@ class StressResult(BaseModel):
     worst: list[dict[str, Any]]
     plan: list[WeightChange] | None = None
     plan_text: str | None = None
+    after_plan_pct: float | None = None
 
 
 class CalibrationBucket(BaseModel):
@@ -533,3 +534,4 @@ class Explain(BaseModel):
     speech_text: str
     speech_lang: Literal["en-IN", "hi-IN"]
     reviewed: bool
+    paragraph_receipts: list[list[str]] | None = None

@@ -8,13 +8,18 @@ from pathlib import Path
 import pytest
 
 from app.core.config import (
+    DEFAULT_CHEAP_MODELS,
     DEFAULT_CORS_ORIGINS,
     DEFAULT_DB_PATH,
     DEFAULT_MODELS,
+    DEFAULT_RUN_BUDGET_INR,
+    DEFAULT_USD_INR,
     Settings,
     get_settings,
     llm_config_from_env,
     parse_cors_origins,
+    parse_csv,
+    parse_positive_float,
 )
 
 
@@ -95,3 +100,49 @@ def test_get_settings_reads_os_environ_once(set_env: Callable[..., None], monkey
     assert get_settings().llm.model == "first"  # cached until cleared
     get_settings.cache_clear()
     assert get_settings().llm.model == "second"
+
+
+def test_new_settings_have_safe_defaults() -> None:
+    s = Settings.from_env({})
+    assert s.run_budget_inr == DEFAULT_RUN_BUDGET_INR == 400
+    assert s.usd_inr == DEFAULT_USD_INR == 84.92
+    assert s.shock_replay is False
+    assert s.official_mirror_hosts == []
+    assert s.llm.model_cheap == DEFAULT_CHEAP_MODELS["anthropic"]
+
+
+def test_new_settings_read_from_env() -> None:
+    s = Settings.from_env(
+        {
+            "RUN_BUDGET_INR": "250",
+            "USD_INR": "85.5",
+            "SHOCK_REPLAY": "True",
+            "OFFICIAL_MIRROR_HOSTS": "a.example, b.example,",
+            "LLM_MODEL_CHEAP": "cheap-model",
+        }
+    )
+    assert (s.run_budget_inr, s.usd_inr, s.shock_replay) == (250, 85.5, True)
+    assert s.official_mirror_hosts == ["a.example", "b.example"]
+    assert s.llm.model_cheap == "cheap-model"
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"), [(None, 7.0), ("", 7.0), ("abc", 7.0), ("-3", 7.0), ("0", 7.0), ("2.5", 2.5)]
+)
+def test_parse_positive_float_falls_back_on_bad_values(raw: str | None, expected: float) -> None:
+    assert parse_positive_float(raw, 7.0) == expected
+
+
+@pytest.mark.parametrize(("raw", "expected"), [(None, []), ("", []), (" x ,, y", ["x", "y"])])
+def test_parse_csv(raw: str | None, expected: list[str]) -> None:
+    assert parse_csv(raw) == expected
+
+
+@pytest.mark.parametrize("value", ["0", "false", "no", "", "maybe"])
+def test_shock_replay_is_off_unless_truthy(value: str) -> None:
+    assert Settings.from_env({"SHOCK_REPLAY": value}).shock_replay is False
+
+
+def test_cheap_model_defaults_per_provider() -> None:
+    assert llm_config_from_env({"LLM_PROVIDER": "openai"}).model_cheap == DEFAULT_CHEAP_MODELS["openai"]
+    assert llm_config_from_env({"LLM_PROVIDER": "mystery"}).model_cheap == ""

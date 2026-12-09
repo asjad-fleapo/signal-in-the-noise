@@ -9,7 +9,7 @@ import types
 import pytest
 from fastapi import APIRouter
 
-from app.api import discover_routers, health, market, prices
+from app.api import discover_routers, health, market, prices, sse
 
 
 def test_discovers_every_router_in_module_order() -> None:
@@ -36,3 +36,35 @@ def test_modules_without_a_router_are_skipped(monkeypatch: pytest.MonkeyPatch) -
 
     monkeypatch.setattr(pkgutil, "iter_modules", with_helper)
     assert discover_routers() == [health.router, market.router, prices.router]
+
+
+def test_sse_helper_module_has_no_router() -> None:
+    """app/api/sse.py is a helper: it must stay out of the router list."""
+    assert not hasattr(sse, "router")
+    assert all(r is not getattr(sse, "router", None) for r in discover_routers())
+
+
+def test_new_router_module_is_live_without_editing_main(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Dropping `app/api/foo.py` with a `router` is enough: create_app() serves it with no other edit."""
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    router = APIRouter()
+
+    @router.get("/api/foo")
+    def ping() -> dict[str, str]:
+        return {"foo": "ok"}
+
+    foo = types.ModuleType("app.api.foo")
+    foo.__dict__["router"] = router
+    monkeypatch.setitem(sys.modules, "app.api.foo", foo)
+    real = pkgutil.iter_modules
+
+    def with_foo(path: list[str]) -> list[pkgutil.ModuleInfo]:
+        found = list(real(path))
+        return [*found, pkgutil.ModuleInfo(found[0].module_finder, "foo", False)]
+
+    monkeypatch.setattr(pkgutil, "iter_modules", with_foo)
+    with TestClient(create_app()) as c:
+        assert c.get("/api/foo").json() == {"foo": "ok"}
