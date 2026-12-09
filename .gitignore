@@ -33,3 +33,4 @@ htmlcov/
 
 # Local runtime data (SQLite lives in apps/api/var by default)
 apps/api/var/
+coverage.xml
