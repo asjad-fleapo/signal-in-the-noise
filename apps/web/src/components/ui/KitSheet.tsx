@@ -91,7 +91,7 @@ function Specimen({ name, className = "", children }: { name: string; className?
 
 /** Every shared UI piece on one page (spec 00 frame), for eyeballing and keyboard checks at /kit. */
 export default function KitSheet() {
-  const { lang } = useLang();
+  const { lang, t } = useLang();
   const [receiptOpen, setReceiptOpen] = useState<string | null>(null);
   const [bottomOpen, setBottomOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
@@ -99,7 +99,7 @@ export default function KitSheet() {
 
   return (
     <div className="h-full overflow-y-auto pr-2 pb-6">
-      <h1 className="text-[28px] font-extrabold tracking-tight">{kit("kitTitle", lang)}</h1>
+      <h1 className="text-[28px] font-extrabold tracking-tight">{t("page.kit")}</h1>
       <p className="text-muted text-[14px] mt-1">{kit("kitIntro", lang)}</p>
 
       <div className="mt-5 grid grid-cols-3 gap-5 content-start">
