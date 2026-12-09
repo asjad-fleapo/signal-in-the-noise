@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import shock from "@/i18n/strings/shock";
+import shockResult from "@/i18n/strings/shockResult";
 import { jsonResponse, mockFetch } from "@/test/fixtures";
 import type { ShockResult } from "@/types";
 import { SSE_RETRY_MS } from "@/hooks/useSSE";
@@ -117,7 +118,7 @@ describe("Market Shock, checking (frame 11)", () => {
     act(() => {
       es.play(RATE_HIKE);
     });
-    expect(await screen.findByText(en.resultChanged, {}, { timeout: 2_000 })).toBeInTheDocument();
+    expect(await screen.findByText("Real news. We re-thought 2 stocks.", {}, { timeout: 2_000 })).toBeInTheDocument();
     expect(es.closed).toBe(true);
     expect(pill()).toHaveTextContent(en.pillDone);
   });
@@ -141,7 +142,7 @@ describe("Market Shock, checking (frame 11)", () => {
     expect(screen.getByText(en.unchanged)).toBeInTheDocument();
     expect(screen.getByText("₹0.60")).toBeInTheDocument();
     expect(screen.getByText("3 calls")).toBeInTheDocument();
-    expect(await screen.findByText(en.resultRejected, {}, { timeout: 2_000 })).toBeInTheDocument();
+    expect(await screen.findByText("Fake. We stopped it at step 3.", {}, { timeout: 2_000 })).toBeInTheDocument();
   });
 
   it("trick PDF: step 2 stops with 0 calls · ₹0", async () => {
@@ -154,13 +155,13 @@ describe("Market Shock, checking (frame 11)", () => {
     expect(stepRows()[1]).toHaveClass("fail");
     expect(screen.getByText("₹0.00")).toBeInTheDocument();
     expect(screen.getByText("0 calls")).toBeInTheDocument();
-    expect(await screen.findByText(en.resultQuarantined, {}, { timeout: 2_000 })).toBeInTheDocument();
+    expect(await screen.findByText("A trick. We stopped it at step 2.", {}, { timeout: 2_000 })).toBeInTheDocument();
   });
 
   it("a finished check opens straight on its result without a stream", async () => {
     routes({ ...finalResult(RATE_HIKE), outcome: "held" });
     renderShock(`/shock/${ID}`);
-    expect(await screen.findByText(en.resultHeld)).toBeInTheDocument();
+    expect(await screen.findByText(shockResult.en.heroHeld)).toBeInTheDocument();
     expect(FakeEventSource.all).toHaveLength(0);
   });
 
