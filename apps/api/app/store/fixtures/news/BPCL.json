@@ -1,0 +1,74 @@
+[
+ {
+  "fetched_at": "2026-12-09T18:02:32+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "Eyeing overseas invtestment? These international mutual funds topped the 1-year performance charts\n\nSix international mutual funds delivered one-year returns of 26% to nearly 38%, driven by exposure to US technology stocks, Taiwanese equities and global metal and energy companies.​"
+  ],
+  "published_at": "2026-12-09T12:46:10+00:00",
+  "publisher": "The Economic Times",
+  "tickers": [],
+  "title": "Eyeing overseas invtestment? These international mutual funds topped the 1-year performance charts",
+  "url": "https://economictimes.indiatimes.com/markets/stocks/news/eyeing-overseas-invtestment-these-international-mutual-funds-topped-the-1-year-performance-charts/slideshow/136594180.cms"
+ },
+ {
+  "fetched_at": "2026-12-09T18:02:32+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "Reliance Industries shares: Why Morgan Stanley, Goldman Sachs, Jefferies are bullish on Mukesh Ambani-led RIL stock?\n\nReliance Industries shares fell on Wednesday, but Morgan Stanley, Goldman Sachs and Jefferies maintained Buy or Overweight ratings. They see energy and telecom as growth drivers, while competition and a slower retail recovery remain risks."
+  ],
+  "published_at": "2026-12-09T10:49:52+00:00",
+  "publisher": "Mint",
+  "tickers": [
+   "RELIANCE"
+  ],
+  "title": "Reliance Industries shares: Why Morgan Stanley, Goldman Sachs, Jefferies are bullish on Mukesh Ambani-led RIL stock?",
+  "url": "https://www.livemint.com/market/stock-market-news/reliance-industries-shares-why-morgan-stanley-goldman-sachs-jefferies-are-bullish-on-mukesh-ambani-led-ril-stock-11796809087011.html"
+ },
+ {
+  "fetched_at": "2026-12-09T18:02:32+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "India bonds bolted in place as Fed decision looms\n\nIndian government bond yields remained steady while traders anticipated the Federal Reserve's policy decision. The Reserve Bank of India recently raised rates, which affects market expectations. Elevated oil prices and upcoming bond auctions create cautious sentiment among investors. Central banks globally are tightening policies due to the US-Iran war's impact on inflation and fiscal pressures. The upcoming November CPI data will provide important insights into the domestic economic climate."
+  ],
+  "published_at": "2026-12-09T05:44:17+00:00",
+  "publisher": "The Economic Times",
+  "tickers": [],
+  "title": "India bonds bolted in place as Fed decision looms",
+  "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms"
+ },
+ {
+  "fetched_at": "2026-12-09T18:02:32+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "Rupee rises 3 paise to 92.61 against US dollar in early trade\n\nThe Indian rupee appreciated by 3 paise, reaching 92.61 against the US dollar during the morning trading session. This movement can be attributed to a decline in crude oil prices and US Treasury yields, with a weaker dollar further benefiting the rupee. The dollar index saw a minor dip to 104.70, even as foreign institutional investor (FII) inflows increased, amid some caution as the FOMC meeting approaches."
+  ],
+  "published_at": "2026-12-09T05:06:31+00:00",
+  "publisher": "The Economic Times",
+  "tickers": [],
+  "title": "Rupee rises 3 paise to 92.61 against US dollar in early trade",
+  "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-3-paise-to-92-61-against-us-dollar-in-early-trade/articleshow/136580725.cms"
+ },
+ {
+  "fetched_at": "2026-12-09T18:02:32+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "Crude oil prices edge higher on reports of continued attacks on vessels, energy infrastructure\n\nBrent crude trades at $90.85 and WTI at $82.37, while MCX crude oil futures gain up to 0.54% amid escalating tensions in West Asia."
+  ],
+  "published_at": "2026-12-09T04:40:45+00:00",
+  "publisher": "BusinessLine",
+  "tickers": [],
+  "title": "Crude oil prices edge higher on reports of continued attacks on vessels, energy infrastructure",
+  "url": "https://www.thehindubusinessline.com/markets/commodities/crude-oil-prices-edge-higher-on-reports-of-continued-attacks-on-vessels-energy-infra/article71794145.ece"
+ }
+]

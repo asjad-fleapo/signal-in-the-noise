@@ -1,0 +1,74 @@
+[
+ {
+  "fetched_at": "2026-12-09T18:02:14+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "APL Apollo shares trades below Tata Steel’s ₹2,301 open offer price\n\nTata Steel will open the mandatory offer on January 15, 2027, for up to 7.28 crore shares, or 26 per cent of APL Apollo’s expanded voting share capital"
+  ],
+  "published_at": "2026-12-09T07:52:27+00:00",
+  "publisher": "BusinessLine",
+  "tickers": [
+   "TATASTEEL"
+  ],
+  "title": "APL Apollo shares trades below Tata Steel’s ₹2,301 open offer price",
+  "url": "https://www.thehindubusinessline.com/markets/stock-markets/apl-apollo-tubes-trades-below-tata-steels-2301-open-offer-price/article71794483.ece"
+ },
+ {
+  "fetched_at": "2026-12-09T18:02:14+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "Copper price prediction: How US Fed rate hike will impact copper prices in India and US? Experts' views\n\nCopper price prediction: On the London Metal Exchange (LME), copper rose 0.5% to $12,223.50 per tonne as of 10:22 am in Shanghai. Most other industrial metals also traded higher, with the exception of aluminium."
+  ],
+  "published_at": "2026-12-09T14:55:36+00:00",
+  "publisher": "Mint",
+  "tickers": [],
+  "title": "Copper price prediction: How US Fed rate hike will impact copper prices in India and US? Experts' views",
+  "url": "https://www.livemint.com/market/commodities/copper-price-prediction-how-us-fed-rate-hike-will-impact-copper-prices-in-india-and-us-experts-views-11796826608368.html"
+ },
+ {
+  "fetched_at": "2026-12-09T18:02:14+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "Higher output set to put pressure on aluminium prices in 2027\n\nProduction is set to recover in West Asia, while Indonesia is ramping up smelting capacity, say analysts"
+  ],
+  "published_at": "2026-12-09T14:42:26+00:00",
+  "publisher": "BusinessLine",
+  "tickers": [],
+  "title": "Higher output set to put pressure on aluminium prices in 2027",
+  "url": "https://www.thehindubusinessline.com/markets/commodities/higher-output-set-to-put-pressure-on-aluminium-prices-in-2027/article71795933.ece"
+ },
+ {
+  "fetched_at": "2026-12-09T18:02:14+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "Govt to sell SAIL stake worth up to $462 million via OFS: Report\n\nThe Indian government is planning to sell a stake worth up to 42.79 billion rupees ($462.44 million) in state-run Steel Authority of India, via an offer for sale, with the floor price set at 148 rupees per share, CNBC-TV18 reported on Wednesday."
+  ],
+  "published_at": "2026-12-09T14:42:13+00:00",
+  "publisher": "The Economic Times",
+  "tickers": [],
+  "title": "Govt to sell SAIL stake worth up to $462 million via OFS: Report",
+  "url": "https://economictimes.indiatimes.com/markets/stocks/news/govt-to-sell-sail-stake-worth-up-to-462-million-via-ofs-report/articleshow/136596980.cms"
+ },
+ {
+  "fetched_at": "2026-12-09T18:02:14+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "Gold, silver ETFs slip up to 1% ahead of US Fed policy decision today; what should investors watch?\n\nPrecious-metal ETFs have been volatile ahead of the Fed’s final policy decision of the year. Silver and gold funds recently rallied, then edged lower on December 9.&nbsp;"
+  ],
+  "published_at": "2026-12-09T13:39:44+00:00",
+  "publisher": "Mint",
+  "tickers": [],
+  "title": "Gold, silver ETFs slip up to 1% ahead of US Fed policy decision today; what should investors watch?",
+  "url": "https://www.livemint.com/market/stock-market-news/gold-silver-etfs-slip-up-to-1-ahead-of-us-fed-policy-decision-today-what-should-investors-watch-11796820529291.html"
+ }
+]
