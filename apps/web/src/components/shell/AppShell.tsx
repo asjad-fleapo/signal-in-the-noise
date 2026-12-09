@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Outlet, useLocation } from "react-router";
+import { Navigate, Outlet, useLocation } from "react-router";
 import Sprite from "@/components/ui/Sprite";
 import StateCard from "@/components/ui/StateCard";
+import LockedShell from "@/features/onboarding/components/LockedShell";
+import { useConsent } from "@/hooks/useConsent";
 import { AppStateContext, useAppState, useAppStateContext } from "@/hooks/useAppState";
 import { useLang } from "@/i18n";
+import { WELCOME_PATH, safeNext, welcomeUrl } from "@/lib/consent";
 import GuardrailFooter from "./GuardrailFooter";
 import { ShellDataProvider, useShellData } from "./ShellData";
 import Sidebar, { type NavKey } from "./Sidebar";
@@ -75,17 +78,47 @@ function OfflineBanner() {
 }
 
 /**
- * Grid: 232px sidebar, 56px top bar, 36px footer; main fills the rest (tokens.css .app).
- * The offline banner sits above `<main>` in the same grid cell, so the grid never changes.
+ * Consent gate (spec 01 Logic 1-3), decided before any page renders its data, so Home never flashes:
+ * no consent → `/welcome?next=<path>`; consent on `/welcome` (without `reset=1`) → `next`, else `/`; on `/welcome` the
+ * card sits over `LockedShell`, which is inert and fetches nothing.
  */
 export default function AppShell() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const { consented, reset } = useConsent();
+  const onWelcome = pathname === WELCOME_PATH;
+  const params = new URLSearchParams(search);
+  const resetting = onWelcome && params.get("reset") === "1";
 
   useEffect(() => {
     document.body.dataset.active = activeFor(pathname); // tokens.css highlights the nav item from this
   }, [pathname]);
 
-  // TODO(phase 7, spec 01): redirect to /welcome when consent is missing.
+  useEffect(() => {
+    if (resetting) reset(); // demo reset: clears only the consent record
+  }, [resetting, reset]);
+
+  if (!consented && !onWelcome) return <Navigate to={welcomeUrl(pathname + search)} replace />;
+  // Also the landing right after the button: consent re-renders the shell before the router moves on.
+  if (consented && onWelcome && !resetting) return <Navigate to={safeNext(params.get("next"))} replace />;
+  if (onWelcome) {
+    return (
+      <>
+        <Sprite />
+        <LockedShell />
+        <div id="overlay">
+          <Outlet />
+        </div>
+      </>
+    );
+  }
+  return <UnlockedShell />;
+}
+
+/**
+ * Grid: 232px sidebar, 56px top bar, 36px footer; main fills the rest (tokens.css .app).
+ * The offline banner sits above `<main>` in the same grid cell, so the grid never changes.
+ */
+function UnlockedShell() {
   return (
     <ShellDataProvider>
       <AppStateLayer>
