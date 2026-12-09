@@ -1,0 +1,71 @@
+import type { Lang } from "../types";
+
+const MINUS = "−"; // real minus sign
+const nfIN = new Intl.NumberFormat("en-IN");
+
+/** ₹10,01,240 (Indian grouping, Latin digits in both languages). */
+export function inr(n: number): string {
+  return (n < 0 ? MINUS : "") + "₹" + nfIN.format(Math.round(Math.abs(n)));
+}
+
+/** Plain number with Indian grouping and fixed decimals: 26,142.35 */
+export function num(n: number, dp = 2): string {
+  const s = new Intl.NumberFormat("en-IN", { minimumFractionDigits: dp, maximumFractionDigits: dp }).format(Math.abs(n));
+  return (n < 0 ? MINUS : "") + s;
+}
+
+/** +0.42% / −0.21% with the real minus sign. */
+export function pct(n: number, dp = 1, signed = true): string {
+  const s = Math.abs(n).toFixed(dp) + "%";
+  if (n < 0) return MINUS + s;
+  return (signed && n > 0 ? "+" : "") + s;
+}
+
+/** "62 out of 100" / "100 में से 62" */
+export function chance(p: number, lang: Lang = "en"): string {
+  const v = clampChance(p);
+  return lang === "hi" ? `100 में से ${v}` : `${v} out of 100`;
+}
+
+/** "62 in 100 it does better, 38 in 100 it doesn't" — the opposite chance is always stated. */
+export function opposite(p: number): number {
+  return 100 - clampChance(p);
+}
+
+export function clampChance(p: number): number {
+  if (p < 0 || p > 100 || !Number.isFinite(p)) console.warn(`chance out of range: ${p}`);
+  return Math.min(100, Math.max(0, Math.round(p || 0)));
+}
+
+const MONTHS: Record<Lang, string[]> = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  hi: ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सितं", "अक्टू", "नवं", "दिसं"],
+};
+const MONTHS_LONG_HI = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+
+/** Parts of an ISO time as seen in IST, whatever the browser's zone. */
+function istParts(iso: string) {
+  const d = new Date(iso);
+  const ist = new Date(d.getTime() + (330 + d.getTimezoneOffset()) * 60_000);
+  return { y: ist.getFullYear(), m: ist.getMonth(), d: ist.getDate(), hh: ist.getHours(), mm: ist.getMinutes() };
+}
+
+/** "9 Dec, 15:30 IST" / "9 दिसं, 15:30 IST" */
+export function istShort(iso: string, lang: Lang = "en"): string {
+  const p = istParts(iso);
+  return `${p.d} ${MONTHS[lang][p.m]}, ${String(p.hh).padStart(2, "0")}:${String(p.mm).padStart(2, "0")} IST`;
+}
+
+/** "9 Dec 2026" / "9 दिसंबर 2026" */
+export function dateLong(iso: string, lang: Lang = "en"): string {
+  const p = istParts(iso);
+  const month = lang === "hi" ? MONTHS_LONG_HI[p.m] : MONTHS.en[p.m];
+  return `${p.d} ${month} ${p.y}`;
+}
+
+/** "6 min 40 s" / "6 मि 40 से" */
+export function duration(seconds: number, lang: Lang = "en"): string {
+  const m = Math.floor(seconds / 60);
+  const s = Math.round(seconds % 60);
+  return lang === "hi" ? `${m} मि ${s} से` : `${m} min ${s} s`;
+}

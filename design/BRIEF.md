@@ -72,3 +72,68 @@ Jargon glossary chips: "Net interest margin = what the bank earns on loans minus
 
 Guardrail copy (must appear on every page, footer + near every forecast):
 "Education, not investment advice. Signal in the Noise is not a SEBI-registered adviser. All trades are paper trades. Forecasts are probabilities, not promises — past performance does not guarantee future returns."
+
+---
+
+# REVISION 2: fix the scoring gaps (this section OVERRIDES conflicting numbers above)
+
+Why: the handbook says "Results win, not demos". 85% of the score is outcomes: Brier calibration 20%, citation faithfulness 20%, manipulation resistance 20% (tie-breaker), portfolio 15%. UX is 15% and engineering ("design, cost") is 10%. With live data, a forecast made today resolves after judging, so nothing may show a made-up live track record.
+
+## 1. Honesty: remove the invented track record everywhere
+- DELETE every "Brier 0.19 over last 120 forecasts" and "when we said ~60%, it happened 58%" line.
+- Replace it with BACKTEST figures that are always labelled "Backtest" (never presented as live):
+  Walk-forward backtest, Jan 2024 – Oct 2026, 1,480 forecasts (40 stocks × 37 monthly dates), using only data dated before each forecast.
+  Brier 0.236 vs 0.250 for always saying 50% (coin-flip baseline) → "6% better than a coin flip". Modest and honest.
+  Calibration buckets (said → happened, n):
+  40–45% → 44% (n=168) · 45–50% → 46% (n=301) · 50–55% → 51% (n=356) · 55–60% → 55% (n=287) · 60–65% → 58% (n=212) · 65–70% → 61% (n=104) · 70%+ → 63% (n=52)
+  Read-out: "We are slightly over-confident above 60%, so the Judge shrinks high forecasts toward 50%."
+  Caveat line (show it): "Backtests can flatter. The language model may already know what happened after some past dates, so treat these as an upper bound. Live forecasts resolve from 6 Jan 2027."
+- HDFCBANK confidence chip becomes: "Backtest: when we said 60–65%, it happened 58% of the time (n=212)".
+
+## 2. Paper portfolio: separate live from backtest
+- LIVE paper portfolio: started Wed 9 Dec 2026 with ₹10,00,000. Day 1 value ₹10,01,240 (+0.12%). Too early for Sharpe ("Sharpe needs ≥ 20 trading days").
+- BACKTEST of the same rules (Jan 2024 – Oct 2026): CAGR 14.2% vs NIFTY 50 11.6% · Sharpe 1.18 vs NIFTY 0.84 · Max drawdown −7.2% (limit −8%) · Worst month −4.1%.
+- Replace the old ₹10,48,320 / +4.83% / Sharpe 1.42 / max DD −4.8% figures with the above. Holdings %, limits, and stress tests stay as in the original brief (the stress tests apply to the live book).
+
+## 3. NEW SCREEN (high fidelity): Forecast ledger / Report card
+The calibration criterion scores every forecast, so the ledger is a first-class screen.
+- Universe: a fixed list of 40 NSE large caps (Nifty 50 names), every one forecast on every run. Run #7, committed 9 Dec 2026 15:30 IST, horizon 4 weeks, resolves 6 Jan 2027.
+- Table columns: ID · Committed (IST) · Stock · Question ("Beats NIFTY 50 by 6 Jan 2027?") · P(yes) · Band · Sources · Status (OPEN / RESOLVED-YES / RESOLVED-NO) · Version.
+- Sample rows (show ~8 of 40, with "showing 8 of 40"):
+  F-0281 HDFCBANK 54% (55–68 band → now 47–60) OPEN · v2 (revised after RBI shock 15:42; v1 62% kept, crossed out, not deleted)
+  F-0282 ICICIBANK 53% v2 (v1 59%) · F-0283 RELIANCE 57% v2 (v1 58%) · F-0284 TCS 49% v2 (v1 47%)
+  F-0285 INFY 55% v1 · F-0286 BHARTIARTL 61% v1 · F-0287 ITC 44% v1 · F-0288 SUNPHARMA 52% v1
+- Rule shown on screen: "Forecasts are append-only. A revision adds a new version with a timestamp and a reason; the old one is never edited or deleted."
+- Summary strip: 40 open · 0 resolved · average P(yes) 52.4% · next resolution 6 Jan 2027.
+- Calibration panel next to it: the backtest reliability chart (diagonal = perfect, dots = buckets above), Brier 0.236 vs coin-flip 0.250, caveat line.
+- Export buttons: "forecasts.csv", "portfolio.csv", "Copy README outputs block". Show a small preview of the README block:
+  ```
+  ## Forecast outputs (run #7, 9 Dec 2026 15:30 IST, horizon 4w)
+  | Stock | P(beat NIFTY 50) | Version |
+  | HDFCBANK | 54% | v2 (RBI shock) |
+  ...
+  ## Paper portfolio (live since 9 Dec 2026): ₹10,01,240 · backtest Sharpe 1.18 · max DD −7.2%
+  ```
+
+## 4. Desk: rank the whole universe, not a watchlist
+- The Desk's main table becomes "All 40 forecasts, ranked by P(beat NIFTY 50)" (show top 5 + bottom 3, "+32 more" row). Watchlist becomes a filter, not the main list.
+  Desk shows the state BEFORE the shock. Top: HDFCBANK 62% · BHARTIARTL 61% · ICICIBANK 59% · RELIANCE 58% · INFY 55%. Bottom: TCS 47% · ITC 44% · ASIANPAINT 41%.
+  The ledger (section 3) shows the state AFTER the shock, with v1 kept and crossed out.
+
+## 5. Citation support check (faithfulness)
+Every claim carries a support status from a separate verifier agent that re-reads the cited passage:
+- SUPPORTED: passage says it (e.g. "NIM 3.40% → 3.46%" ↔ [S1])
+- PARTIAL: rephrased to match (e.g. Bull's "deposits are finally catching up" → reworded to "sector deposits outpaced loans" because [S4] is sector-wide)
+- ANALYSIS: reasoning, not a fact, so it is labelled and needs no source (e.g. Bear's "funding costs rise first for banks")
+- REMOVED: no passage supports it, so it was cut before publishing (e.g. "HDFC Bank gaining market share in home loans" — no source found)
+Thesis-level stat: "14 claims · 12 supported · 1 rephrased · 1 analysis · 1 removed before publishing".
+Show the status chip on claims in the Company research screen and a summary in the source viewer.
+
+## 6. Engineering & cost panel (small, high or low fidelity)
+- Full run #7 (40 stocks): 412 model calls · 3.1M input + 0.42M output tokens · ₹186 (~$2.19) · 6 min 40 s · cache hit 61%.
+- Market Shock re-run (1 event, 4 affected stocks): 23 calls · ₹9.40 · 38 s. Fake fraud claim: stopped at Verify, 3 calls, ₹0.60. Injected PDF: stopped at Scan, 0 LLM calls (rule-based scanner first), ₹0.
+- Model: "configurable; declared in README". Data: "NSE prices (delayed), exchange filings, RBI releases, news RSS".
+- Put the shock re-run cost and time in the Market Shock outcome as well ("Re-run: 23 calls · ₹9.40 · 38 s").
+
+## 7. Scope note to show in the header of each page
+"Build target: one desktop layout first (judging is on a projector). Mobile is a later pass." (Direction C: say the phone frames are the concept and the projector/desktop view is the build target.)

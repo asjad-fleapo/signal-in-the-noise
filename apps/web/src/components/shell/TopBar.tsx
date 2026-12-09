@@ -1,0 +1,76 @@
+import { useLang } from "../../i18n";
+import { istShort, num, pct } from "../../lib/format";
+import { Icon } from "../ui/Sprite";
+import { useShellData } from "./ShellData";
+
+const SHOW_CHANGE = new Set(["NIFTY50", "SENSEX", "BANKNIFTY"]);
+
+export default function TopBar() {
+  const { t, lang, setLang } = useLang();
+  const { market } = useShellData();
+  const m = market.data;
+
+  return (
+    <header className="top">
+      <div className="flex items-center gap-4 num" aria-label={t("top.stripAria")}>
+        {m
+          ? m.indices.map((i) => (
+              <span key={i.key} className="tick">
+                <small>{i.label}</small>
+                {num(i.value)}
+                {SHOW_CHANGE.has(i.key) && i.change_pct !== null ? (
+                  <span className={i.change_pct >= 0 ? "up" : "down"}>
+                    {i.change_pct >= 0 ? "▲" : "▼"} {pct(Math.abs(i.change_pct), 2, false)}
+                  </span>
+                ) : null}
+              </span>
+            ))
+          : market.loading
+            ? [0, 1, 2, 3, 4].map((k) => <span key={k} className="sk h-4 w-24" />)
+            : ["NIFTY 50", "SENSEX", "BANK NIFTY", "INDIA VIX", "USD/INR"].map((l) => (
+                <span key={l} className="tick">
+                  <small>{l}</small>…
+                </span>
+              ))}
+      </div>
+
+      <span className="text-[11.5px] font-semibold text-muted flex items-center gap-1.5 whitespace-nowrap">
+        <Icon id="i-clock" className="w-3.5 h-3.5" />
+        {m ? (
+          <>
+            {istShort(m.as_of, lang)} · {m.market_open ? t("top.open", { n: m.delayed_minutes }) : t("top.closed")}
+            {m.stale ? (
+              <span className="ml-1 rounded-md bg-skep-soft text-skep-deep px-1.5 py-px text-[10.5px] font-extrabold">{t("top.old")}</span>
+            ) : null}
+          </>
+        ) : market.error ? (
+          t("top.unavailable")
+        ) : null}
+      </span>
+
+      <div className="ml-auto flex items-center gap-2.5">
+        <div className="seg !rounded-xl !p-[3px]" role="group" aria-label={t("top.langAria")}>
+          <button
+            className="lang-en !py-1.5 !px-3 !text-[13px] !rounded-[9px] !bg-transparent !shadow-none"
+            aria-pressed={lang === "en"}
+            onClick={() => setLang("en")}
+          >
+            EN
+          </button>
+          <button
+            className="lang-hi deva !py-1.5 !px-3 !text-[13px] !rounded-[9px] !bg-transparent !shadow-none"
+            aria-pressed={lang === "hi"}
+            onClick={() => setLang("hi")}
+          >
+            हिं
+          </button>
+        </div>
+        {/* Listen: wired to useSpeech on the Explain page in phase 6. */}
+        <button className="btn-sec h-9 px-3.5 !rounded-xl text-[13px] flex items-center gap-1.5" type="button">
+          <Icon id="i-speaker" className="w-4 h-4 text-dost" />
+          {t("top.listen")}
+        </button>
+      </div>
+    </header>
+  );
+}

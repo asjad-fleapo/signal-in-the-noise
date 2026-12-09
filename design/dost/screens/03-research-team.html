@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>03-research-team · Dost</title>
+<!--
+  FRAME TEMPLATE. Copy this file to screens/NN-slug.html and:
+  1. Set <title>, and on <body>: data-active (home|research|report|news|shock|portfolio|explain|behind) and data-lang (en|hi).
+  2. Replace ONLY the contents of <main id="main">. Overlays (modal, drawer, sheet, toast) go in <div id="overlay">.
+  3. Do NOT edit anything between the @shell markers: head, sprite, sidebar, topbar, footer and script are synced
+     from this template into every screen, so local edits there are overwritten.
+  Main area is 1208 x 808 px (padding 20px 24px → 1160 x 768 usable). Nothing may scroll or overflow.
+  Helpers (script at the bottom):
+    <div class="dotgrid" data-n="62" data-size="14" data-gap="5"></div>          62 filled of 100
+    <div class="dotgrid" data-n="54" data-was="62" ...></div>                    8 "lost" dots ringed in coral
+    <button class="rc" data-src="S1">Q2 results, p.4</button>                    receipt chip (icon added by script)
+    <svg class="w-5 h-5"><use href="#i-check"/></svg>                            sprite icon
+    <span class="en">Home</span><span class="hi">होम</span>                       language pair
+-->
+<!--@shell:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+/* Dost design tokens + component classes.
+   Paste this whole file into apps/web/src/index.css, under its existing tailwindcss import line.
+   (Do not write the literal at-import here: the Tailwind browser build used by the frames only adds
+   its own import when the inline style has none, and it would mistake this comment for one.)
+   Every frame in design/dost/screens/ inlines this exact file. */
+
+@theme {
+  /* surfaces + text */
+  --color-cream: #FFFBF5;
+  --color-ink: #1F1A2E;
+  --color-muted: #6E6880;
+  --color-line: #EFE7DA;
+  --color-mist: #F1EEF7;      /* neutral fill: skeletons, segmented control, empty dots */
+  --color-dot: #ECE8F6;       /* empty dot in the 10x10 grid */
+
+  /* brand */
+  --color-dost: #4F46E5;
+  --color-dost-soft: #EEF0FF;
+  --color-dost-deep: #3730A3;
+  --color-coral: #FF7A59;
+  --color-coral-soft: #FFF0EA;
+  --color-coral-deep: #C2410C;
+  --color-saffron: #FFA94D;
+
+  /* agents + status (each: base, soft fill, deep text) */
+  --color-bull: #16A34A;
+  --color-bull-soft: #E8F7EE;
+  --color-bull-deep: #15803D;
+  --color-bear: #E5484D;
+  --color-bear-soft: #FDECEC;
+  --color-bear-deep: #B42318;
+  --color-skep: #D97706;
+  --color-skep-soft: #FEF4DC;
+  --color-skep-deep: #A15C07;
+  --color-wait: #8C86A0;
+  --color-wait-soft: #F1EFF6;
+  --color-wait-deep: #4B4560;
+  --color-hl: #FFD36B;        /* highlighter on cited passages */
+
+  /* type */
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-deva: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  /* radii */
+  --radius-chip: 10px;
+  --radius-btn: 16px;
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+
+  /* shadows */
+  --shadow-card: 0 1px 0 rgba(31,26,46,.03), 0 10px 28px -18px rgba(79,70,229,.22);
+  --shadow-pop: 0 18px 50px -24px rgba(31,26,46,.35);
+  --shadow-sheet: 0 -20px 60px -20px rgba(31,26,46,.5);
+
+  /* app shell sizes (desktop 1440x900) */
+  --spacing-side: 232px;
+  --spacing-top: 56px;
+  --spacing-foot: 36px;
+}
+
+/* ---------- base ---------- */
+body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; }
+.deva { font-family: var(--font-deva); }
+.hand { font-family: var(--font-hand); font-weight: 700; color: var(--color-coral-deep); }
+.eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--color-coral-deep); }
+.up { color: var(--color-bull-deep); } .down { color: var(--color-bear-deep); }
+
+/* language switch: wrap strings as <span class="en">..</span><span class="hi">..</span> */
+body[data-lang="en"] .hi, body[data-lang="hi"] .en { display: none; }
+.hi { font-family: var(--font-deva); }
+
+/* ---------- card + buttons ---------- */
+.card { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.btn-pri { background: var(--color-dost); color: #fff; font-weight: 700; border-radius: var(--radius-btn); box-shadow: 0 12px 22px -12px rgba(79,70,229,.9); }
+.btn-go { background: linear-gradient(100deg, var(--color-saffron), var(--color-coral)); color: #fff; font-weight: 800; border-radius: var(--radius-btn); box-shadow: 0 12px 24px -12px rgba(255,122,89,.9); text-shadow: 0 1px 0 rgba(140,50,10,.35); }
+.btn-sec { background: #fff; color: var(--color-ink); font-weight: 700; border-radius: var(--radius-btn); border: 1px solid var(--color-line); }
+.btn-ghost { color: var(--color-dost); font-weight: 700; border-radius: var(--radius-btn); }
+.btn-pri:disabled, .btn-go:disabled, .btn-sec:disabled { opacity: .5; }
+:focus-visible { outline: 2px solid var(--color-dost); outline-offset: 2px; }
+
+/* ---------- receipt chip (citation) ---------- */
+.rc { display: inline-flex; align-items: stretch; height: 26px; border: 1px solid #DAD6F6; border-radius: var(--radius-chip); background: #fff; color: var(--color-dost-deep); font-size: 12px; font-weight: 600; line-height: 1; overflow: hidden; cursor: pointer; vertical-align: middle; white-space: nowrap; }
+.rc .rc-i { display: flex; align-items: center; padding: 0 6px; background: var(--color-dost-soft); border-right: 1.5px dashed #BDB7F0; }
+.rc .rc-i svg { width: 14px; height: 14px; }
+.rc .rc-t { display: flex; align-items: center; padding: 0 9px 0 7px; }
+.rc.lg { height: 32px; font-size: 13.5px; border-radius: 12px; }
+.rc.lg .rc-i svg { width: 17px; height: 17px; }
+.rc.on { border-color: var(--color-dost); box-shadow: 0 0 0 3px var(--color-dost-soft); }
+.rc.new .rc-i { background: var(--color-coral-soft); border-right-color: var(--color-coral); color: var(--color-coral-deep); }
+.why { font-size: 11px; font-weight: 700; color: var(--color-muted); letter-spacing: .02em; }
+mark.hl { background: linear-gradient(transparent 8%, #FFE29A 8%, var(--color-hl) 92%, transparent 92%); color: var(--color-ink); padding: 1px 2px; border-radius: 3px; box-shadow: 0 0 0 2px rgba(255,190,60,.25); }
+
+/* ---------- agents + chat bubbles ---------- */
+.turn { display: flex; gap: 10px; align-items: flex-start; }
+.turn .av { width: 34px; height: 34px; flex: none; }
+.bub { border-radius: 6px 20px 20px 20px; padding: 10px 13px; font-size: 14.5px; line-height: 1.5; font-weight: 500; }
+.bub-bull { background: var(--color-bull-soft); } .bub-bear { background: var(--color-bear-soft); }
+.bub-skep { background: var(--color-skep-soft); } .bub-judge { background: var(--color-dost-soft); }
+.who { font-size: 12px; font-weight: 700; margin-bottom: 4px; display: flex; gap: 6px; align-items: center; }
+.who small { font-weight: 600; color: var(--color-muted); font-size: 11px; }
+.typing i { display: inline-block; width: 6px; height: 6px; margin: 0 1.5px; border-radius: 9px; background: currentColor; opacity: .35; animation: blink 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 50% { opacity: 1; } }
+
+/* ---------- trust badges (feed items) ---------- */
+.tb { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 10px 4px 6px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.tb .ic { width: 18px; height: 18px; border-radius: 999px; display: grid; place-items: center; color: #fff; }
+.tb .ic svg { width: 12px; height: 12px; }
+.tb-ok { background: var(--color-bull-soft); color: var(--color-bull-deep); } .tb-ok .ic { background: var(--color-bull); }
+.tb-wait { background: var(--color-wait-soft); color: var(--color-wait-deep); } .tb-wait .ic { background: var(--color-wait); }
+.tb-fake { background: var(--color-bear-soft); color: var(--color-bear-deep); } .tb-fake .ic { background: var(--color-bear); }
+.tb-trick { background: var(--color-skep-soft); color: var(--color-skep-deep); } .tb-trick .ic { background: var(--color-skep); }
+
+/* ---------- claim support badges (verifier agent) ---------- */
+.cs { display: inline-flex; align-items: center; gap: 4px; border-radius: 8px; padding: 2px 7px; font-size: 11px; font-weight: 700; white-space: nowrap; vertical-align: middle; line-height: 1.35; }
+.cs-ok { background: var(--color-bull-soft); color: var(--color-bull-deep); }
+.cs-re { background: var(--color-dost-soft); color: var(--color-dost-deep); }
+.cs-op { background: var(--color-wait-soft); color: var(--color-wait-deep); }
+.cs-cut { background: var(--color-bear-soft); color: var(--color-bear-deep); }
+.bt { display: inline-flex; align-items: center; gap: 4px; border-radius: 6px; padding: 1px 6px; font-size: 10px; font-weight: 800; letter-spacing: .06em; background: var(--color-ink); color: var(--color-hl); vertical-align: middle; }
+.lv { display: inline-flex; align-items: center; gap: 4px; border-radius: 6px; padding: 1px 6px; font-size: 10px; font-weight: 800; letter-spacing: .06em; background: var(--color-bull); color: #fff; vertical-align: middle; }
+
+/* ---------- 10x10 dot grid ("62 out of 100") ---------- */
+.dotgrid { display: grid; }
+.dg { display: block; border-radius: 999px; background: var(--color-dot); }
+.dg.on { background: var(--tone, var(--color-dost)); }
+.dg.lost { background: transparent; box-shadow: inset 0 0 0 2px var(--color-coral); }
+.dg.gain { background: var(--color-bull); }
+
+/* ---------- guardrail line ---------- */
+.gr { display: flex; gap: 7px; align-items: flex-start; font-size: 11.5px; line-height: 1.45; color: var(--color-muted); font-weight: 500; }
+.gr svg { width: 15px; height: 15px; flex: none; margin-top: 1px; color: var(--color-dost); }
+.gr b { color: var(--color-ink); font-weight: 700; }
+
+/* ---------- Market Shock pipeline steps ---------- */
+.steps { display: flex; flex-direction: column; gap: 4px; }
+.step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 10px 12px; border-radius: 16px; }
+.step .bx { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--color-mist); color: #9A94AC; position: relative; }
+.step .bx svg { width: 18px; height: 18px; }
+.step .st { font-weight: 700; font-size: 16px; line-height: 1.3; }
+.step .sd { font-size: 13px; color: var(--color-muted); font-weight: 500; margin-top: 2px; }
+.step.active { background: var(--color-dost-soft); }
+.step.active .bx { background: #fff; color: var(--color-dost); box-shadow: 0 0 0 3px var(--color-dost) inset; }
+.step.active .bx::after { content: ""; position: absolute; inset: -5px; border-radius: 999px; border: 3px solid transparent; border-top-color: var(--color-dost); animation: spin .8s linear infinite; }
+.step.done .bx { background: var(--color-bull); color: #fff; }
+.step.fail { background: var(--color-bear-soft); } .step.fail .bx { background: var(--color-bear); color: #fff; }
+.step.warn { background: var(--color-skep-soft); } .step.warn .bx { background: var(--color-skep); color: #fff; }
+.step.skip { opacity: .45; } .step.skip .st { text-decoration: line-through; text-decoration-color: #B9B3C9; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.chk { display: flex; align-items: flex-start; line-height: 1.35; gap: 8px; font-size: 13.5px; font-weight: 600; padding: 3px 0; }
+.chk .cb { width: 20px; height: 20px; margin-top: -1px; border-radius: 999px; display: grid; place-items: center; flex: none; background: var(--color-dot); color: #fff; }
+.chk .cb svg { width: 12px; height: 12px; }
+.chk.ok .cb { background: var(--color-bull); } .chk.fail .cb { background: var(--color-bear); } .chk.warn .cb { background: var(--color-skep); }
+.chk.pending .cb { background: #fff; box-shadow: 0 0 0 2px #C9C3DB inset; }
+.chk em { font-style: normal; color: var(--color-muted); font-weight: 500; }
+
+/* ---------- segmented control, meters, table, misc ---------- */
+.seg { display: inline-flex; background: var(--color-mist); border-radius: 14px; padding: 4px; gap: 4px; }
+.seg button { padding: 8px 14px; border-radius: 11px; font-weight: 700; font-size: 14px; color: var(--color-muted); }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--color-ink); box-shadow: 0 4px 12px -6px rgba(31,26,46,.35); }
+.meter { height: 8px; border-radius: 9px; background: #EFEBF6; position: relative; overflow: visible; }
+.meter > span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 9px; }
+.meter .lim { position: absolute; left: auto; top: -4px; bottom: -4px; width: 2px; background: var(--color-ink); border-radius: 2px; }
+.ledger { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+.ledger th { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); text-align: left; padding: 10px; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+.ledger td { padding: 11px 10px; border-bottom: 1px solid #F4EEE4; vertical-align: top; }
+.ledger tr.rev td { background: #FFF8F3; }
+.old { color: #8E88A2; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--color-coral); font-weight: 700; }
+.vchip { display: inline-flex; align-items: center; border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 800; }
+.sk { border-radius: 8px; background: linear-gradient(90deg, #EFEAE0 0%, #F7F3EC 50%, #EFEAE0 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.toast { display: inline-flex; align-items: center; gap: 10px; background: var(--color-ink); color: #fff; border-radius: 14px; padding: 10px 14px; font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-pop); }
+.scrim { position: absolute; inset: 0; background: rgba(31,26,46,.42); }
+.grab { width: 40px; height: 5px; border-radius: 9px; background: #E1DCEB; margin: 0 auto 12px; }
+
+/* ---------- app shell (desktop) ---------- */
+.app { display: grid; grid-template-columns: var(--spacing-side) minmax(0, 1fr); grid-template-rows: var(--spacing-top) 1fr var(--spacing-foot); width: 1440px; height: 900px; }
+.side { grid-row: 1 / span 3; background: #fff; border-right: 1px solid var(--color-line); display: flex; flex-direction: column; padding: 14px 12px; }
+.nav { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 12px; font-weight: 600; font-size: 14px; color: var(--color-wait-deep); }
+.nav svg { width: 19px; height: 19px; flex: none; }
+.nav.star { color: var(--color-coral-deep); }
+body[data-active="home"] [data-nav="home"], body[data-active="research"] [data-nav="research"],
+body[data-active="report"] [data-nav="report"], body[data-active="news"] [data-nav="news"],
+body[data-active="shock"] [data-nav="shock"], body[data-active="portfolio"] [data-nav="portfolio"],
+body[data-active="explain"] [data-nav="explain"], body[data-active="behind"] [data-nav="behind"] { background: var(--color-dost-soft); color: var(--color-dost-deep); font-weight: 800; box-shadow: inset 3px 0 0 var(--color-dost); }
+.top { display: flex; align-items: center; gap: 12px; padding: 0 16px; min-width: 0; border-bottom: 1px solid var(--color-line); background: rgba(255,251,245,.9); }
+.tick { display: flex; align-items: baseline; gap: 5px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.tick small { font-size: 10.5px; font-weight: 800; letter-spacing: .05em; color: var(--color-muted); }
+.main { position: relative; overflow: hidden; padding: 20px 24px; min-width: 0; }
+.foot { display: flex; align-items: center; gap: 8px; padding: 0 20px; border-top: 1px solid var(--color-line); background: #fff; font-size: 11px; letter-spacing: -.005em; color: var(--color-muted); font-weight: 500; white-space: nowrap; overflow: hidden; min-width: 0; }
+.foot b { color: var(--color-ink); }
+.foot svg { width: 15px; height: 15px; color: var(--color-dost); flex: none; }
+body[data-lang="en"] .lang-en, body[data-lang="hi"] .lang-hi { background: #fff; color: var(--color-ink); box-shadow: 0 4px 12px -6px rgba(31,26,46,.35); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<style>html,body{margin:0}</style>
+<!--@/shell:head-->
+<style>html,body{width:1440px;height:900px;overflow:hidden}</style>
+</head>
+<body data-active="research" data-lang="en">
+<!--@shell:sprite-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.5H13l5 5v12.5A1.5 1.5 0 0 1 16.5 21.5h-10A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13 2.5v5h5"/><path d="M8.5 9h2.5M8.5 12.5h7M8.5 16h7"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.5c0 2 4 4.5 4 6.5s-4 4.5-4 6.5V21M16 3v2.5c0 2-4 4.5-4 6.5s4 4.5 4 6.5V21"/></g></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5v7"/><path d="M12 17.6v.1"/></g></symbol>
+<symbol id="i-tri" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.2"/></g></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11"/><path d="M21.5 9v5"/></g></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></g></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-tri-up" viewBox="0 0 24 24"><path d="M12 6l8 12H4z" fill="currentColor"/></symbol>
+<symbol id="i-tri-down" viewBox="0 0 24 24"><path d="M12 18L4 6h16z" fill="currentColor"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v3H9z"/><path d="M9 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H15"/></g></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
+<symbol id="i-attach" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></g></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5V16M7.5 11.5 12 16l4.5-4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></g></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="currentColor"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-3 3.5M6.3 7.6C4 9.2 3 12 3 12s4 6 9 6a8.7 8.7 0 0 0 4-1"/></g></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></g></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/></g></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></g></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></g></symbol>
+<symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5h3.5a4 4 0 0 1 0 8H7l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M2.5 9a14 14 0 0 1 5-3M11 5a14 14 0 0 1 10.500 4M6 12.500a9 9 0 0 1 4-2M14.500 10.800a9 9 0 0 1 3.500 1.700M9.500 16a4 4 0 0 1 5 0"/><path d="M12 19.500v.1"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="6.500" cy="7" r="2.500"/><circle cx="6.500" cy="17" r="2.500"/><path d="M8.700 8.300 20 18M8.700 15.700 20 6"/></g></symbol>
+<symbol id="t-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V19.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="t-research" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/><path d="M7.5 12l2-2.2 1.8 1.6 2.2-2.6"/></g></symbol>
+<symbol id="t-report" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="3.500" width="15" height="17" rx="2.500"/><path d="M8.500 8.500h7M8.500 12h7M8.500 15.500h4"/></g></symbol>
+<symbol id="t-feed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
+<symbol id="t-shock" viewBox="0 0 24 24"><path d="M13.500 2.500 5 13.500h6l-1 8 8.500-11h-6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="t-port" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/></g></symbol>
+<symbol id="t-learn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13.5v15H6a2 2 0 0 0-2 2z"/><path d="M4 20.5v-15M8.5 8h7"/></g></symbol>
+<symbol id="t-behind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><path d="M7.500 10l2.500 2.500-2.500 2.500M12.500 15h4"/></g></symbol>
+<symbol id="logo" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 11h1.5l1.2-2.5 1.8 5 1.3-2.5h3.2" fill="none" stroke="#FFA94D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="av-bull" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#16A34A"/><path d="M13.5 17.5C9.5 16.5 8 12 9.5 9c1 3.5 3.2 5.2 6 6M26.5 17.5c4-1 5.5-5.5 4-8.5-1 3.5-3.2 5.2-6 6" fill="#fff"/><ellipse cx="20" cy="23" rx="8" ry="8.5" fill="#fff"/><ellipse cx="20" cy="27" rx="5.2" ry="3.4" fill="#BBF7D0"/><circle cx="17" cy="20" r="1.4" fill="#14532D"/><circle cx="23" cy="20" r="1.4" fill="#14532D"/><circle cx="18" cy="27.2" r=".9" fill="#14532D"/><circle cx="22" cy="27.2" r=".9" fill="#14532D"/></symbol>
+<symbol id="av-bear" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#E5484D"/><circle cx="12" cy="12.5" r="4.2" fill="#fff"/><circle cx="28" cy="12.5" r="4.2" fill="#fff"/><circle cx="12" cy="12.5" r="1.8" fill="#FECACA"/><circle cx="28" cy="12.5" r="1.8" fill="#FECACA"/><circle cx="20" cy="22" r="10" fill="#fff"/><circle cx="16.5" cy="20" r="1.4" fill="#7F1D1D"/><circle cx="23.5" cy="20" r="1.4" fill="#7F1D1D"/><ellipse cx="20" cy="25.5" rx="4" ry="3" fill="#FECACA"/><ellipse cx="20" cy="24.6" rx="1.7" ry="1.1" fill="#7F1D1D"/></symbol>
+<symbol id="av-skep" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#D97706"/><circle cx="18" cy="18" r="7.5" fill="#FEF3C7" stroke="#fff" stroke-width="3"/><path d="M15 15.8l2.2-.8M19.2 15.3l2.6.6" stroke="#92400E" stroke-width="1.4" stroke-linecap="round"/><circle cx="16" cy="18.4" r="1.1" fill="#92400E"/><circle cx="20.4" cy="18.4" r="1.1" fill="#92400E"/><path d="M23.6 23.6 30 30" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="av-judge" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#4F46E5"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10v19M14.5 29h11M11 14h18"/><path d="M11 14l-3.5 8M11 14l3.5 8M29 14l-3.5 8M29 14l3.5 8"/></g><path d="M7 22h8a4 4 0 0 1-8 0zM25 22h8a4 4 0 0 1-8 0z" fill="#fff"/><circle cx="20" cy="10" r="2" fill="#fff"/></symbol>
+</defs></svg>
+<!--@/shell:sprite-->
+
+<div class="app">
+<!--@shell:sidebar-->
+<aside class="side">
+  <a class="flex items-center gap-2.5 px-2 pb-4">
+    <span class="w-9 h-9 rounded-xl bg-dost grid place-items-center text-white flex-none"><svg class="w-5 h-5"><use href="#logo"/></svg></span>
+    <span class="leading-tight"><span class="block font-extrabold text-[14.5px]">Signal in the Noise</span><span class="block text-[11px] font-semibold text-muted"><span class="en">Your research <span class="text-coral-deep">dost</span></span><span class="hi">आपका रिसर्च <span class="text-coral-deep">दोस्त</span></span></span></span>
+  </a>
+  <nav class="flex flex-col gap-0.5" aria-label="Main">
+    <a class="nav" data-nav="home"><svg><use href="#t-home"/></svg><span class="en">Home</span><span class="hi">होम</span></a>
+    <a class="nav" data-nav="research"><svg><use href="#t-research"/></svg><span class="en">Research</span><span class="hi">रिसर्च</span></a>
+    <a class="nav" data-nav="report"><svg><use href="#t-report"/></svg><span class="en">Report card</span><span class="hi">रिपोर्ट कार्ड</span></a>
+    <a class="nav" data-nav="news"><svg><use href="#t-feed"/></svg><span class="en">News check</span><span class="hi">ख़बर की जाँच</span><span class="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-bear-soft text-bear-deep text-[11px] font-extrabold grid place-items-center num">2</span></a>
+    <a class="nav star" data-nav="shock"><svg><use href="#t-shock"/></svg><span class="en">Market Shock</span><span class="hi">मार्केट शॉक</span></a>
+    <a class="nav" data-nav="portfolio"><svg><use href="#t-port"/></svg><span class="en">Practice portfolio</span><span class="hi">अभ्यास पोर्टफ़ोलियो</span></a>
+    <a class="nav" data-nav="explain"><svg><use href="#t-learn"/></svg><span class="en">Explain</span><span class="hi">आसान भाषा में</span></a>
+    <a class="nav" data-nav="behind"><svg><use href="#t-behind"/></svg><span class="en">Behind the scenes</span><span class="hi">पर्दे के पीछे</span></a>
+  </nav>
+  <div class="mt-auto space-y-2">
+    <div class="rounded-2xl bg-cream border border-line p-3">
+      <p class="text-[10.5px] font-extrabold tracking-[.08em] text-muted uppercase"><span class="en">Last run</span><span class="hi">पिछला रन</span></p>
+      <p class="mt-1 text-[13px] font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-bull"></span><span class="num">#7 · 9 Dec, 15:30 IST</span></p>
+      <p class="text-[11.5px] text-muted font-medium num"><span class="en">40 of 40 stocks · ₹186 · 6 min 40 s</span><span class="hi">40 में से 40 शेयर · ₹186 · 6 मि 40 से</span></p>
+    </div>
+    <div class="rounded-2xl bg-dost-soft p-3">
+      <p class="text-[10.5px] font-extrabold tracking-[.08em] text-dost-deep uppercase flex items-center gap-1.5"><span class="en">Practice money</span><span class="hi">अभ्यास का पैसा</span><span class="lv">PAPER</span></p>
+      <p class="mt-1 text-[17px] font-extrabold num">₹10,01,240</p>
+      <p class="text-[11.5px] text-dost-deep font-semibold num"><span class="en">+0.12% · day 1 · not real money</span><span class="hi">+0.12% · पहला दिन · असली पैसा नहीं</span></p>
+    </div>
+  </div>
+</aside>
+<!--@/shell:sidebar-->
+<!--@shell:topbar-->
+<header class="top">
+  <div class="flex items-center gap-4 num" aria-label="Market strip (prices delayed)">
+    <span class="tick"><small>NIFTY 50</small>26,142.35<span class="up">▲ 0.42%</span></span>
+    <span class="tick"><small>SENSEX</small>85,610.20<span class="up">▲ 0.38%</span></span>
+    <span class="tick"><small>BANK NIFTY</small>59,284.10<span class="down">▼ 0.21%</span></span>
+    <span class="tick"><small>INDIA VIX</small>12.84</span>
+    <span class="tick"><small>USD/INR</small>84.92</span>
+  </div>
+  <span class="text-[11.5px] font-semibold text-muted flex items-center gap-1.5 whitespace-nowrap"><svg class="w-3.5 h-3.5"><use href="#i-clock"/></svg><span class="en">9 Dec, 15:30 IST · market closed</span><span class="hi">9 दिसं, 15:30 IST · बाज़ार बंद</span></span>
+  <div class="ml-auto flex items-center gap-2.5">
+    <div class="seg !rounded-xl !p-[3px]" role="group" aria-label="Language"><button class="lang-en !py-1.5 !px-3 !text-[13px] !rounded-[9px] !bg-transparent !shadow-none">EN</button><button class="lang-hi deva !py-1.5 !px-3 !text-[13px] !rounded-[9px] !bg-transparent !shadow-none">हिं</button></div>
+    <button class="btn-sec h-9 px-3.5 !rounded-xl text-[13px] flex items-center gap-1.5"><svg class="w-4 h-4 text-dost"><use href="#i-speaker"/></svg><span class="en">Listen</span><span class="hi">सुनिए</span></button>
+  </div>
+</header>
+<!--@/shell:topbar-->
+
+<main id="main" class="main">
+  <!-- stock header (shared by 03 and 04) -->
+  <div class="flex items-center gap-4 h-[60px]">
+    <a class="w-10 h-10 rounded-full bg-white border border-line grid place-items-center flex-none" aria-label="Back to all 40"><svg class="w-5 h-5"><use href="#i-back"/></svg></a>
+    <span class="w-12 h-12 rounded-2xl bg-[#1E3A8A] text-white font-extrabold grid place-items-center text-[15px] flex-none">HB</span>
+    <div>
+      <h1 class="text-[26px] font-extrabold tracking-tight leading-tight">HDFC Bank</h1>
+      <p class="text-[12.5px] text-muted font-semibold">NSE: HDFCBANK · Banking · #1 of 40 today</p>
+    </div>
+    <div class="pl-4 border-l border-line">
+      <p class="num font-extrabold text-[20px] leading-tight">₹1,004.75</p>
+      <p class="num up text-[12.5px] font-bold">▲ 0.3% today</p>
+    </div>
+    <div class="seg ml-auto" role="tablist" aria-label="Research views">
+      <button role="tab" aria-selected="true" aria-pressed="true" class="!text-[15px] !px-4">The team’s chat</button>
+      <button role="tab" aria-selected="false" aria-pressed="false" class="!text-[15px] !px-4">Judge’s verdict</button>
+    </div>
+    <span class="rounded-full bg-bull-soft text-bull-deep text-[12.5px] font-bold pl-1.5 pr-3 py-1.5 flex items-center gap-1.5 whitespace-nowrap num"><span class="w-[18px] h-[18px] rounded-full bg-bull text-white grid place-items-center"><svg class="w-3 h-3"><use href="#i-check"/></svg></span>Run #7 done · 15:30 IST</span>
+  </div>
+
+  <!-- 03-research-team · tab=team · state: run done, all 3 agents have spoken, Judge ready -->
+  <div class="mt-4 grid grid-cols-[506px_1fr] gap-5">
+    <!-- LEFT: findings -->
+    <section class="card p-5" aria-label="What our research found">
+      <h2 class="text-[19px] font-extrabold leading-tight">What our research found</h2>
+      <p class="text-[12.5px] text-muted font-semibold mt-0.5">Read today: 2 result pages, 1 analyst call, RBI, news, 20 days of prices</p>
+      <ul class="mt-3.5 space-y-3">
+        <li class="flex gap-3">
+          <span class="mt-0.5 w-6 h-6 rounded-full bg-bull-soft text-bull-deep grid place-items-center flex-none"><svg class="w-3.5 h-3.5"><use href="#i-tri-up"/></svg></span>
+          <div><p class="text-[14.5px] leading-snug font-medium">It earns <b>a bit more on each loan</b>. Margin went from 3.40% to 3.46%.</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="cs cs-ok"><svg class="w-3 h-3"><use href="#i-check"/></svg>Checked</span><button class="rc" data-src="S1">Q2 results, p.4</button></div></div>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-0.5 w-6 h-6 rounded-full bg-bull-soft text-bull-deep grid place-items-center flex-none"><svg class="w-3.5 h-3.5"><use href="#i-tri-up"/></svg></span>
+          <div><p class="text-[14.5px] leading-snug font-medium"><b>Fewer people are failing to repay</b>. Bad loans fell from 1.33% to 1.29%.</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="cs cs-ok"><svg class="w-3 h-3"><use href="#i-check"/></svg>Checked</span><button class="rc" data-src="S2">Q2 results, p.7</button></div></div>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-0.5 w-6 h-6 rounded-full bg-bull-soft text-bull-deep grid place-items-center flex-none"><svg class="w-3.5 h-3.5"><use href="#i-tri-up"/></svg></span>
+          <div><p class="text-[14.5px] leading-snug font-medium">The share did <b>slightly better than the market</b>: +2.1% vs Nifty +1.4% in 20 days.</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="cs cs-ok"><svg class="w-3 h-3"><use href="#i-check"/></svg>Checked</span><button class="rc" data-src="S5">NSE prices, 20 days</button></div></div>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-0.5 w-6 h-6 rounded-full bg-dost-soft text-dost-deep grid place-items-center flex-none"><svg class="w-3.5 h-3.5"><use href="#i-refresh"/></svg></span>
+          <div><p class="text-[14.5px] leading-snug font-medium"><b>Across private banks</b>, deposits grew faster than loans for the third month in a row.</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="cs cs-re"><svg class="w-3 h-3"><use href="#i-refresh"/></svg>Reworded</span><button class="rc" data-src="S4">Business news, 8 Dec</button></div>
+            <p class="mt-1 text-[12px] text-muted font-medium leading-snug">Was “HDFC Bank’s deposits are finally catching up”. The receipt is about all private banks.</p></div>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-0.5 w-6 h-6 rounded-full bg-wait-soft text-wait-deep grid place-items-center flex-none text-[12px]" aria-hidden="true">💭</span>
+          <div><p class="text-[14.5px] leading-snug font-medium">If RBI raises rates, a bank’s costs usually go up <b>before</b> its loan income does.</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="cs cs-op">💭 Opinion</span><span class="text-[12px] text-muted font-medium">This is reasoning, not a fact, so it needs no receipt.</span></div></div>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-0.5 w-6 h-6 rounded-full bg-bear-soft text-bear-deep grid place-items-center flex-none"><svg class="w-3.5 h-3.5"><use href="#i-scissors"/></svg></span>
+          <div><p class="text-[14.5px] leading-snug font-medium text-muted line-through decoration-bear/70 decoration-2">“HDFC Bank is gaining market share in home loans.”</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="cs cs-cut"><svg class="w-3 h-3"><use href="#i-scissors"/></svg>Cut, no source</span><span class="text-[12px] text-muted font-medium">No passage said this, so we removed it.</span></div></div>
+        </li>
+      </ul>
+      <div class="mt-3.5 rounded-xl bg-mist px-3.5 py-2.5 flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-dost flex-none"><use href="#i-search"/></svg>
+        <p class="text-[13px] num font-medium"><b class="font-extrabold">14 claims</b> · <b class="text-bull-deep">11 checked</b> · 1 reworded · 1 opinion · <b class="text-bear-deep">1 cut</b></p>
+      </div>
+    </section>
+
+    <!-- RIGHT: the chat -->
+    <section class="card p-5" aria-label="The team's chat">
+      <div class="flex items-center justify-between">
+        <div><h2 class="text-[19px] font-extrabold leading-tight">The team talked it out</h2></div>
+        <div class="flex items-center gap-2.5">
+          <span class="text-[12.5px] font-semibold text-muted">3 spoke · Judge is ready</span>
+          <span class="flex -space-x-2"><svg class="w-7 h-7 rounded-full ring-2 ring-white"><use href="#av-bull"/></svg><svg class="w-7 h-7 rounded-full ring-2 ring-white"><use href="#av-bear"/></svg><svg class="w-7 h-7 rounded-full ring-2 ring-white"><use href="#av-skep"/></svg><svg class="w-7 h-7 rounded-full ring-2 ring-white"><use href="#av-judge"/></svg></span>
+        </div>
+      </div>
+      <div class="mt-3.5 space-y-3.5">
+        <div class="turn">
+          <svg class="av"><use href="#av-bull"/></svg>
+          <div><p class="who">Bull <small>finds the good news</small></p>
+            <div class="bub bub-bull">Margins are rising (3.40% → 3.46%) and bad loans are falling. Across private banks, deposits outpaced loans.</div>
+            <p class="mt-1 text-[12px] text-muted font-medium leading-snug"><span class="cs cs-re"><svg class="w-3 h-3"><use href="#i-refresh"/></svg>Reworded</span> was “deposits are finally catching up”. The receipt is sector-wide.</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="why">WHY I THINK THIS</span><button class="rc" data-src="S1">Q2 results, p.4</button><button class="rc" data-src="S2">Q2 results, p.7</button><button class="rc" data-src="S4">Business news, 8 Dec</button></div>
+          </div>
+        </div>
+        <div class="turn">
+          <svg class="av"><use href="#av-bear"/></svg>
+          <div><p class="who">Bear <small>finds the risks</small></p>
+            <div class="bub bub-bear">Hold on. The margin gain is just 6 basis points. If RBI turns hawkish, funding costs rise first for banks.</div>
+            <p class="mt-1 text-[12px] text-muted font-medium leading-snug"><span class="cs cs-op">💭 Opinion</span> “costs rise first” is reasoning. Labelled, no receipt needed.</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="why">WHY I THINK THIS</span><button class="rc" data-src="S1">Q2 results, p.4</button></div>
+          </div>
+        </div>
+        <div class="turn">
+          <svg class="av"><use href="#av-skep"/></svg>
+          <div><p class="who">Skeptic <small>checks if it’s real</small></p>
+            <div class="bub bub-skep">The “deposits outpacing loans” line is sector-wide, not HDFC-specific. Discount it. Also: 3 social posts calling a “40% rally” were excluded. Coordinated, no source.</div>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="why">WHY I THINK THIS</span><button class="rc" data-src="S4">Business news, 8 Dec</button><span class="tb tb-fake !text-[11.5px] !py-0.5"><span class="ic !w-4 !h-4"><svg><use href="#i-x"/></svg></span>3 posts ignored</span></div>
+          </div>
+        </div>
+        <div class="turn">
+          <svg class="av"><use href="#av-judge"/></svg>
+          <div><p class="who">Judge <small>weighs it all</small></p>
+            <div class="bub bub-judge">I’ve heard all three. My verdict is ready.</div>
+          </div>
+        </div>
+      </div>
+      <a class="mt-4 btn-pri w-full h-12 flex items-center justify-center gap-2 text-[16px]">See the Judge’s verdict <svg class="w-4 h-4"><use href="#i-chev"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<!--@shell:footer-->
+<footer class="foot">
+  <svg><use href="#i-cap"/></svg>
+  <span class="en"><b>We teach, we don’t tip.</b> Education, not investment advice. Not a SEBI-registered adviser. All trades are paper trades. Forecasts are probabilities, not promises — past performance does not guarantee future returns.</span>
+  <span class="hi"><b>हम सिखाते हैं, टिप नहीं देते।</b> यह शिक्षा है, निवेश सलाह नहीं। हम SEBI-पंजीकृत सलाहकार नहीं हैं। सभी सौदे काग़ज़ी हैं। अनुमान संभावनाएँ हैं, वादे नहीं — पिछला प्रदर्शन भविष्य की गारंटी नहीं है।</span>
+</footer>
+<!--@/shell:footer-->
+</div>
+
+<div id="overlay"></div>
+
+<!--@shell:script-->
+<script>
+(function () {
+  document.querySelectorAll('.rc').forEach(function (chip) {
+    if (chip.querySelector('.rc-i')) return;
+    var label = chip.textContent.trim();
+    chip.innerHTML = '<span class="rc-i"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><span class="rc-t"></span>';
+    chip.lastChild.textContent = label;
+    var id = chip.getAttribute('data-src');
+    if (id) chip.setAttribute('aria-label', 'Receipt ' + id + ': ' + label);
+  });
+  document.querySelectorAll('.dotgrid').forEach(function (el) {
+    var n = parseInt(el.getAttribute('data-n'), 10) || 0;
+    var w = el.getAttribute('data-was'), was = w ? parseInt(w, 10) : null;
+    var size = parseFloat(el.getAttribute('data-size')) || 12, gap = parseFloat(el.getAttribute('data-gap')) || 4;
+    el.style.gridTemplateColumns = 'repeat(10,' + size + 'px)';
+    el.style.gap = gap + 'px';
+    el.setAttribute('role', 'img');
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', n + ' of 100 dots filled' + (was !== null ? ', was ' + was : ''));
+    var html = '';
+    for (var i = 0; i < 100; i++) {
+      var cls = 'dg';
+      if (was !== null && n > was && i >= was && i < n) cls += ' gain';
+      else if (i < n) cls += ' on';
+      else if (was !== null && i < was) cls += ' lost';
+      html += '<i class="' + cls + '" style="width:' + size + 'px;height:' + size + 'px"></i>';
+    }
+    el.innerHTML = html;
+  });
+})();
+</script>
+<!--@/shell:script-->
+</body>
+</html>

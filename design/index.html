@@ -14,6 +14,10 @@
   <p class="text-xs font-semibold tracking-widest uppercase text-stone-500">Signal in the Noise · design review</p>
   <h1 class="text-4xl font-bold mt-2">Three design directions</h1>
   <p class="mt-3 text-stone-600 max-w-2xl">Each direction covers the Desk, Company research and the Market Shock flow at high fidelity, and the Source viewer, Feed &amp; trust, Paper portfolio and Explain mode at lower fidelity. All three use the same sample data (HDFC Bank, RBI rate-hike shock, Reliance fraud rumour, TCS injected PDF) so they compare like for like.</p>
+  <div class="mt-5 max-w-3xl rounded-lg border border-stone-300 bg-white p-4 text-sm text-stone-700">
+    <p class="font-semibold text-stone-900">Revision 2: aimed at the scoring</p>
+    <p class="mt-1">The handbook says "Results win, not demos", and 85% of the score is outcomes. Each direction now adds a <b>Forecast ledger</b> (all 40 forecasts, append-only, versioned, exportable for the README), a <b>backtest calibration</b> chart that replaces the invented live track record, <b>live vs backtest</b> portfolio figures, a <b>support status</b> on every claim, and a <b>cost panel</b>. Desktop is the build target because judging happens on a projector.</p>
+  </div>
 
   <div class="grid md:grid-cols-3 gap-5 mt-10">
     <a href="a-editorial.html" class="group block rounded-xl overflow-hidden border border-stone-300 bg-[#FAF7F2] hover:shadow-lg transition">
@@ -68,6 +72,12 @@
           <td class="p-4"><b>High.</b> Very memorable and on-brief for the target user; phone frames need the projector view to read at distance.</td>
         </tr>
         <tr>
+          <td class="p-4 font-semibold">Fit to scoring (85% outcomes)</td>
+          <td class="p-4"><b>Good.</b> Footnote citations and the ledger read like an audit trail, so faithfulness and calibration are easy to check.</td>
+          <td class="p-4"><b>Best.</b> Support chips, verify checks, costs and the versioned ledger are all on screen; the strongest case for manipulation resistance and engineering.</td>
+          <td class="p-4"><b>Fair.</b> The report card is friendly, but detail is hidden behind taps; weakest for showing rigour to judges.</td>
+        </tr>
+        <tr>
           <td class="p-4 font-semibold">Build effort (React + Tailwind, 2 days)</td>
           <td class="p-4"><b>Low-medium.</b> Mostly typography and layout; few custom widgets.</td>
           <td class="p-4"><b>Medium-high.</b> Many panels, gauges, sparklines and a streaming log to wire to the API.</td>
@@ -76,7 +86,7 @@
       </tbody>
     </table>
   </div>
-  <p class="mt-4 text-sm text-stone-600"><b>Possible mix:</b> B's shock-flow pipeline and diff for the live judging moment, A's citation footnotes and thesis layout for research pages, and C's Explain mode (dot grid, Hindi, voice) for beginners.</p>
+  <p class="mt-4 text-sm text-stone-600"><b>Recommended mix:</b> B as the base (Desk, Forecast ledger, Market Shock pipeline and diff, cost panel), A's footnote citations and thesis layout for the research page, and C's Explain mode (dot grid, Hindi, voice) for beginners.</p>
 
   <footer class="mt-14 pt-6 border-t border-stone-300 text-xs text-stone-500">
     Education, not investment advice. Signal in the Noise is not a SEBI-registered adviser. All trades are paper trades. Forecasts are probabilities, not promises — past performance does not guarantee future returns. All figures on these pages are illustrative sample data.
