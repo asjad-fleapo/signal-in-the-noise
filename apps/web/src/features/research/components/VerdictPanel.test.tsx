@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import strings from "@/i18n/strings/research";
 import { jsonResponse } from "@/test/fixtures";
 import type { Research } from "@/types";
-import { DOC, PAGE_TEST, ready, renderResearch, ROUTES, WAIT_MS, where } from "./__fixtures__/harness";
+import { calls, DOC, PAGE_TEST, ready, renderResearch, ROUTES, WAIT_MS, where } from "./__fixtures__/harness";
 import { FORECAST, RESEARCH, sectionOf } from "./__fixtures__/research";
 
 const EN = strings.en;
@@ -129,6 +129,36 @@ describe("Verdict tab", PAGE_TEST, () => {
     await waitFor(() => {
       expect(within(dialog).getByText("रसीद 3 में से 2")).toBeInTheDocument();
     });
+  });
+
+  it("adds on paper, toasts, refreshes the shell and links to the portfolio", async () => {
+    const user = userEvent.setup();
+    const { fetch } = renderResearch(VERDICT_URL, {
+      ...ROUTES,
+      "/api/portfolio/paper-trades": () => jsonResponse({ portfolio: {}, trade: {} }),
+    });
+    await ready();
+    const before = calls(fetch, "/api/portfolio");
+    await user.click(await screen.findByRole("button", { name: EN.add }, { timeout: WAIT_MS }));
+    expect(await screen.findByText("Added on paper: HDFC Bank at 4%.")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(calls(fetch, "/api/portfolio")).toBeGreaterThan(before);
+    });
+    await user.click(screen.getByRole("button", { name: EN.viewPortfolio }));
+    await where(/^\/portfolio$/);
+  });
+
+  it("toasts a failed add and lets the toast be dismissed", async () => {
+    const user = userEvent.setup();
+    renderResearch(VERDICT_URL, {
+      ...ROUTES,
+      "/api/portfolio/paper-trades": () => jsonResponse({ detail: "down", code: "internal" }, 503),
+    });
+    await ready();
+    await user.click(await screen.findByRole("button", { name: EN.add }, { timeout: WAIT_MS }));
+    expect(await screen.findByText(EN.addFailed)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(screen.queryByText(EN.addFailed)).not.toBeInTheDocument();
   });
 
   it("has no trade-call words on the page", async () => {
