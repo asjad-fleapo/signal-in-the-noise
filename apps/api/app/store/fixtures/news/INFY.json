@@ -1,0 +1,30 @@
+[
+ {
+  "fetched_at": "2026-12-09T18:01:59+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "What's driving Microsoft's latest stock market rally?\n\nMicrosoft shares gained nearly 4% as technology stocks rebounded. Renewed software buying, an AI regulatory push, increased institutional investment and collaboration with Nvidia and OpenAI boosted investor optimism."
+  ],
+  "published_at": "2026-12-09T07:09:40+00:00",
+  "publisher": "The Economic Times",
+  "tickers": [],
+  "title": "What's driving Microsoft's latest stock market rally?",
+  "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/whats-driving-microsofts-latest-stock-market-rally/slideshow/136583951.cms"
+ },
+ {
+  "fetched_at": "2026-12-09T18:01:59+00:00",
+  "issuer": "news",
+  "kind": "news",
+  "paged": false,
+  "pages": [
+   "Stocks to buy in 2027: Nomura bullish on these 10 sectors, lists top picks\n\nNomura expects the Nifty to reach 28,000 by the end of 2027, implying around 9% upside from current levels. The brokerage is bullish on 10 sectors, including banks, telecom, power, pharmaceuticals and IT services. Here is a look at its preferred sectors and top stock picks."
+  ],
+  "published_at": "2026-12-08T08:24:56+00:00",
+  "publisher": "The Economic Times",
+  "tickers": [],
+  "title": "Stocks to buy in 2027: Nomura bullish on these 10 sectors, lists top picks",
+  "url": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-to-buy-in-2027-nomura-bullish-on-these-10-sectors-lists-top-picks/slideshow/136554362.cms"
+ }
+]
