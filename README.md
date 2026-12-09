@@ -2,6 +2,9 @@
 
 **An autonomous AI research desk for first-time Indian investors.**
 
+[![CI](https://github.com/asjad-fleapo/signal-in-the-noise/actions/workflows/ci.yml/badge.svg)](https://github.com/asjad-fleapo/signal-in-the-noise/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 > Built for promptwaves (jsmyn.labs, 9–10 Dec 2026). Education and research only: paper trades, no real money, not investment advice.
 
 ## The problem
@@ -31,9 +34,9 @@ First-time retail investors in India often act on tips, Telegram forwards and so
 
 ## What it does
 
-| # | Requirement | How Signal in the Noise meets it | Where (`apps/api`) |
+| # | Requirement | How Signal in the Noise meets it | Where (`apps/api/app`) |
 | --- | --- | --- | --- |
-| 1 | **Research** real NSE companies | Pulls prices, news and corporate filings, and saves each source as a snapshot | `data/` (`prices.py`, `news.py`, `filings.py`) |
+| 1 | **Research** real NSE companies | Pulls prices, news and corporate filings, and saves each source as a snapshot | `data/` (prices and the index strip now; news and filings next) |
 | 2 | **Debate** between agents with different views | **Bull**, **Bear** and **Skeptic** agents argue from the same evidence; a **Judge** weighs the arguments and writes the thesis | `agents/` |
 | 3 | **Forecast** with a probability | The Judge gives a probability with a horizon and benchmark, e.g. "62% to beat the Nifty 50 over 4 weeks" | `agents/` (Judge) |
 | 4 | **Cite everything** | Every claim links to a document ID and passage; the desk rejects claims it can't source | `citations/` |
@@ -75,6 +78,8 @@ flowchart LR
 
 **The re-run loop.** A judge adds an item to the news feed from the UI. It goes through the guardrails, joins the snapshot store with a trust state, and the analysis re-runs. The UI then shows how the thesis, forecast and portfolio changed, and why.
 
+**In code.** The API is one Python package, `app`, in layers that only import downwards: `api/` (thin routers) → `services/` (caching, fallbacks, orchestration) → `agents/`, `citations/`, `guardrails/`, `portfolio/`, `explain/` → `data/` (yfinance, NSE calendar) and `store/` (SQLite, append-only ledger) → `domain/` (the contract) and `core/` (settings, errors). The web app keeps one folder per product area in `src/features/`, shared shell and UI in `src/components/`, and the route table in `src/app/routes.tsx`. Details, request flow and diagrams: [docs/architecture.md](docs/architecture.md).
+
 ## Trust design
 
 | Principle | How it works |
@@ -108,125 +113,79 @@ The organisers confirmed that live, public data is allowed. Nothing here uses a 
 | RBI press releases | Policy-rate decisions and macro events |
 | Judge-added feed items | Live demo input, which passes through the same guardrails |
 
-## Tech stack and deploy
+## Tech stack
 
 | Layer | Stack |
 | --- | --- |
-| Web | React 19, Vite, TypeScript, Tailwind CSS v4, React Router |
-| API | Python 3.12, FastAPI, uvicorn, yfinance, feedparser, httpx, pydantic |
+| Web | React 19, Vite, TypeScript (strict), Tailwind CSS 4, React Router |
+| API | Python 3.12, FastAPI, uvicorn, pydantic, SQLite (stdlib), yfinance, feedparser, httpx |
 | LLM | Provider-agnostic, chosen by env var (Anthropic or OpenAI) |
+| Quality | pytest + coverage, ruff, mypy strict; Vitest + React Testing Library + coverage, ESLint strict, Prettier; GitHub Actions |
 | Hosting | Render: one Blueprint (`render.yaml`) with a Python web service and a static site |
 
-### Repository layout
+## Repository layout
 
 ```
 apps/
-  api/                 FastAPI service
-    main.py            app wiring, /health, /prices/{ticker}
-    llm.py             env-driven LLM provider config
-    routers/           /api routes (market strip so far)
-    store/             SQLite schema, append-only forecast ledger
-    agents/            Researcher, Bull, Bear, Skeptic, Judge, Explainer
-    data/              prices.py, market.py (index strip), universe.py (NSE calendar)
-    tests/             pytest suite
-    citations/         snapshot store, claim-to-passage links
-    portfolio/         paper portfolio, risk limits, stress test
-    guardrails/        rumour / hype / injection detection, disclosures
-  web/                 React app (Dost design): shell, i18n, formatting; tests sit next to the code (*.test.ts[x])
-.github/workflows/     CI: lint and tests for both apps on every push
-render.yaml            Render Blueprint
-package.json           root scripts: dev, lint, test, check; ESLint + Prettier live here
+  api/                    FastAPI service (Render root: apps/api, start: uvicorn app.main:app)
+    app/
+      main.py             create_app(): CORS, disclaimer header, error handler, routers
+      api/                routers: health, prices, market
+      services/           use cases: market strip cache and stale fallback
+      agents/             Researcher, Bull, Bear, Skeptic, Verifier, Judge, Explainer
+      citations/          source snapshots, claim-to-passage checks
+      guardrails/         trust states, rumour and injection checks, disclosures
+      portfolio/          paper portfolio, risk limits, stress tests
+      explain/            plain-language text in English and Hindi (market mood now)
+      data/               yfinance adapters, NSE trading calendar
+      store/              SQLite schema, append-only forecast ledger
+      domain/             pydantic contract models (mirror web types.ts)
+      core/               typed settings from env, ApiError
+    tests/                mirrors app/ (api, services, data, store, domain, core, explain)
+  web/                    React app (Dost design)
+    src/
+      app/                route table, screen placeholder
+      features/           one folder per product area (market now; research, shock, … next)
+      components/         shell (sidebar, top bar, footer) and shared UI
+      i18n/  lib/  test/  English/Hindi strings, api client and formatters, test fixtures
+design/dost/              product, screen and logic specs; API contract (read-only)
+docs/                     architecture, API reference, testing, deploy, decision records
+scripts/                  setup and the Python launcher used by root scripts
+.github/                  CI, issue and pull request templates
+render.yaml               Render Blueprint
 ```
 
-### Local setup
+## Getting started
 
 Requires Node 22+ and Python 3.12.
 
 ```bash
-npm install
-```
-
-```bash
-python3.12 -m venv apps/api/.venv
-```
-
-```bash
-apps/api/.venv/bin/pip install -r apps/api/requirements-dev.txt
-```
-
-```bash
-cp apps/api/.env.example apps/api/.env && cp apps/web/.env.example apps/web/.env
+npm run setup
 ```
 
 ```bash
 npm run dev
 ```
 
-- Web: http://localhost:5173 (the Desk page shows the API health response)
-- API: http://localhost:8000 (try `/health` and `/prices/RELIANCE.NS`)
+- Web: http://localhost:5173
+- API: http://localhost:8000 (interactive docs at `/docs`; try `/health` and `/api/market`)
 
-`npm install` at the root also installs `apps/web`. `npm run dev` uses `apps/api/.venv` if it exists, otherwise `python3` on your PATH.
-
-### Environment variables
-
-| Variable | Service | Meaning |
-| --- | --- | --- |
-| `LLM_PROVIDER` | api | `anthropic` or `openai` |
-| `LLM_MODEL` | api | Model ID (optional; there's a default per provider in `llm.py`) |
-| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | api | Key for the chosen provider |
-| `CORS_ORIGINS` | api | Comma-separated browser origins allowed to call the API |
-| `VITE_API_URL` | web | Public base URL of the API, read at build time |
-
-### Deploy to Render
-
-1. Push the repo to GitHub.
-2. In Render, choose **New → Blueprint** and pick the repo. Render reads `render.yaml` and creates:
-   - `promptwars-api`, a Python web service from `apps/api`, health-checked at `/health`;
-   - `promptwars-web`, a static site from `apps/web` that rewrites all paths to `/index.html`.
-3. Fill in the values marked `sync: false`:
-   - `VITE_API_URL` (web): the API's public URL, e.g. `https://promptwars-api.onrender.com`. You enter it by hand because a Blueprint `fromService` reference only exposes the API's private-network host, which a browser can't reach. Vite reads it at build time, so redeploy the site after changing it.
-   - `CORS_ORIGINS` (api): the static site's URL.
-   - `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `LLM_MODEL` (api): as needed.
-4. If you didn't know the URLs when you created the Blueprint, set them under each service's **Environment** tab and redeploy.
+`npm run setup` installs the Node packages, creates `apps/api/.venv`, and copies both `.env.example` files to `.env`. Environment variables and the Render deploy are described in [docs/deploy.md](docs/deploy.md); the endpoints in [docs/api.md](docs/api.md).
 
 ## Testing and quality
-
-Tests are part of every phase: each new piece of logic lands with its tests. CI (`.github/workflows/ci.yml`) runs everything below on every push.
-
-Run everything (lint, type checks, both test suites) from the repo root:
 
 ```bash
 npm run check
 ```
 
-Or one part at a time:
+runs everything CI runs: ruff, mypy strict, ESLint, Prettier and `tsc`; pytest and Vitest with coverage gates; the web build. CI also boots the API with Render's start command and checks `/health`.
 
-```bash
-npm test
-```
-
-```bash
-npm run lint
-```
-
-```bash
-cd apps/api && .venv/bin/python -m pytest
-```
-
-```bash
-cd apps/web && npm test
-```
-
-`npm run format` applies Prettier and `ruff format`.
-
-| App | Tools | What is tested |
+| App | Tests | Coverage (gate) |
 | --- | --- | --- |
-| API (`apps/api/tests`, pytest) | ruff (lint + format), mypy `--strict` | SQLite schema creation; the forecast ledger's triggers block UPDATE and DELETE, revisions need a reason, probabilities stay in range; kv store; pydantic contract validation; `/health`, `/prices`, the `X-Disclaimer` header, CORS origin parsing, the `{detail, code}` error shape; `/api/market` fresh fetch, cache hit, TTL expiry, stale fallback to the last good snapshot, and 502 when nothing is saved; index-strip parsing with symbol fallback; NSE calendar (market hours, holidays, last close); the mood rule; LLM config from env |
-| Web (`apps/web/src/**/*.test.ts[x]`, Vitest + React Testing Library) | ESLint (typescript-eslint strict, type-checked, jsx-a11y, react-hooks), Prettier, `tsc` strict | Indian number and ₹ formatting, percentages, chances, IST dates in EN and HI; `apiGet` error mapping (network, JSON error body, non-JSON error); the EN ⇄ HI switch and its persistence; the app shell: sidebar nav links, footer disclaimer, market strip from mocked data, stale and error states |
+| API | 128 pytest tests in `apps/api/tests/`, one folder per layer: routes, services (cache, TTLs, stale fallback), data parsing, the NSE calendar, the append-only ledger, contract validation, settings, app wiring | 100% lines and branches (95%) |
+| Web | 78 Vitest + React Testing Library tests next to the code: formatting, the API client, i18n, market polling, the app shell, every route | 99% statements, 96% branches (95% / 90%) |
 
-Tests make no network calls: yfinance is blocked in `apps/api/tests/conftest.py` and `fetch` is stubbed in the web tests. Each API test gets a temporary SQLite file through `DB_PATH`.
-
-ESLint runs from the repo root because typescript-eslint needs the TypeScript JS API (TypeScript 6), while `apps/web` builds with the native TypeScript 7 compiler.
+Tests never touch the network. What each suite covers and how to add tests: [docs/testing.md](docs/testing.md). How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). Reporting a security issue: [SECURITY.md](SECURITY.md).
 
 ## Status and roadmap
 
@@ -239,7 +198,8 @@ ESLint runs from the repo root because typescript-eslint needs the TypeScript JS
 - [x] SQLite store with an append-only forecast ledger (database triggers block UPDATE and DELETE)
 - [x] Live `GET /api/market` endpoint (NIFTY 50 and market status)
 - [x] Full screen-by-screen design and spec set in `design/dost/`
-- [x] Module layout for agents, data, citations, portfolio and guardrails
+- [x] Layered API package (`apps/api/app`) and feature folders in the web app, ready for parallel phases
+- [x] Tests with coverage gates for both apps, lint and strict type checks, CI on every push
 
 **Planned before the 10 Dec final**
 
@@ -264,6 +224,10 @@ _To be populated by the final submission._
 ## Disclaimer
 
 Signal in the Noise is for **education and research only**. It is **not investment advice** and not a recommendation to buy or sell any security. All trades are **paper trades** in a simulated portfolio; no real money is used and no real orders are placed. Forecasts are probabilities and can be wrong, and past performance does not predict future returns. Consult a SEBI-registered investment adviser before making investment decisions.
+
+## License
+
+[MIT](LICENSE)
 
 ## AI tools used
 

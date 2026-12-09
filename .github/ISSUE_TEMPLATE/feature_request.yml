@@ -1,0 +1,28 @@
+name: Feature or build task
+description: A screen, endpoint or piece of logic to build.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What a first-time investor (or a judge) can do once this is done.
+    validations:
+      required: true
+  - type: textarea
+    id: owns
+    attributes:
+      label: Owns
+      description: Files and folders this task creates or changes, e.g. `apps/api/app/api/runs.py`, `apps/web/src/features/research/`.
+  - type: textarea
+    id: read-first
+    attributes:
+      label: Read first
+      description: Specs in `design/dost/` and code to read before starting.
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Checks that prove it works, including the tests to add.
+    validations:
+      required: true

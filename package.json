@@ -1,6 +1,8 @@
 {
   "name": "promptwars",
   "private": true,
+  "description": "Signal in the Noise: a multi-agent AI research desk for first-time Indian investors (education only, paper trades).",
+  "license": "MIT",
   "scripts": {
     "setup": "sh scripts/setup.sh",
     "postinstall": "npm --prefix apps/web install",
