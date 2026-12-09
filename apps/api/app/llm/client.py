@@ -24,6 +24,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import logging
 import time
 from typing import Literal
 from weakref import WeakKeyDictionary
@@ -36,6 +37,8 @@ from app.llm.cost import CallRecord, RunId, record_call
 from app.llm.errors import LLMTimeout, StageFailed
 from app.llm.providers import Effort, Message, ProviderRequest, ProviderResult, Usage, get_provider
 from app.store.db import session
+
+logger = logging.getLogger(__name__)
 
 Tier = Literal["cheap", "strong"]
 
@@ -160,6 +163,8 @@ async def call[M: BaseModel](
                 parsed = _parse(result, schema)
             except ValueError as exc:
                 if repaired:
+                    # The reason is otherwise lost: the run log only says the stage failed twice.
+                    logger.warning("%s:%s output failed validation twice: %s", agent, ticker or "-", exc)
                     raise StageFailed(agent, str(exc)) from exc
                 repaired = True
                 messages += [Message("assistant", result.text), Message("user", REPAIR_PROMPT.format(error=exc))]
