@@ -69,6 +69,14 @@ def test_post_paper_trade_returns_the_book_and_the_queued_trade(client: TestClie
     assert body["trade"]["ticker"] == "TCS"
     assert body["trade"]["to_pct"] == 5.0
     assert body["portfolio"]["trades"][0] == body["trade"]
+    queued = body["portfolio"]["queued"][0]
+    assert {k: queued[k] for k in ("ticker", "side", "from_pct", "to_pct", "fill_date")} == {
+        "ticker": "TCS",
+        "side": "add",
+        "from_pct": 3.0,
+        "to_pct": 5.0,
+        "fill_date": "2026-12-10",
+    }
 
 
 def test_post_over_the_position_limit_is_422_with_the_most_allowed(client: TestClient) -> None:

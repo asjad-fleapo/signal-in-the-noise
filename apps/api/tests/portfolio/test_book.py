@@ -203,6 +203,89 @@ def test_a_newer_queued_trade_replaces_the_older_one(conn: sqlite3.Connection) -
     assert (weights, cash) == ({"TCS": 4.0, "INFY": 9.0}, 87.0)
 
 
+def stored(conn: sqlite3.Connection, ticker: str) -> tuple[str, float, float]:
+    """(side, from_pct, to_pct) of the stock's queued trade."""
+    q = next(q for q in book.queued(conn) if q.ticker == ticker)
+    return q.side, q.from_pct, q.to_pct
+
+
+def weight_after_fill(conn: sqlite3.Connection, ticker: str) -> float:
+    prices = closes([*TICKERS, ticker], DAYS[:2])
+    book.catch_up(conn, prices, today=DAYS[1])
+    assert book.queued(conn) == []
+    return book.filled_weights(conn, prices, DAYS[1]).get(ticker, 0.0)
+
+
+AT = datetime(2026, 12, 10, 11, 0, tzinfo=IST)  # fills at the 10 Dec close (DAYS[1])
+
+
+def test_adding_a_stock_not_held_is_an_add_from_zero(conn: sqlite3.Connection) -> None:
+    opened(conn)
+    book.queue_trade(conn, PlannedTrade("SBIN", 0.0, 3.8, "Your practice change."), at=AT)
+    assert stored(conn, "SBIN") == ("add", 0.0, 3.8)
+    assert weight_after_fill(conn, "SBIN") == pytest.approx(3.8, abs=0.1)
+
+
+def test_adding_to_a_stock_with_a_queued_add_starts_from_zero_not_the_queued_target(
+    conn: sqlite3.Connection,
+) -> None:
+    """Regression: the caller passes the post-trade weight (3.8, the queued target) as the start; the
+    stored trade was a 3.8 → 3.8 trim that replaced the queued add and bought nothing."""
+    opened(conn)
+    book.queue_trade(conn, PlannedTrade("SBIN", 0.0, 3.8, "Full-run rebalance."), at=AT)
+    book.queue_trade(conn, PlannedTrade("SBIN", 3.8, 3.8, "Your practice change."), at=AT)
+    assert stored(conn, "SBIN") == ("add", 0.0, 3.8)
+    assert len(book.queued(conn)) == 1
+    assert weight_after_fill(conn, "SBIN") == pytest.approx(3.8, abs=0.1)
+
+
+def test_a_lower_target_on_a_queued_add_is_still_an_add_from_the_filled_weight(conn: sqlite3.Connection) -> None:
+    opened(conn)  # TCS is held at 3%
+    book.queue_trade(conn, PlannedTrade("TCS", 3.0, 6.0, "r"), at=AT)
+    book.queue_trade(conn, PlannedTrade("TCS", 6.0, 4.0, "r"), at=AT)
+    assert stored(conn, "TCS") == ("add", 3.0, 4.0)
+    assert weight_after_fill(conn, "TCS") == pytest.approx(4.0, abs=0.1)
+
+
+def test_a_trim_moves_from_the_filled_weight(conn: sqlite3.Connection) -> None:
+    opened(conn)
+    book.queue_trade(conn, PlannedTrade("TCS", 3.0, 1.0, "r"), at=AT)
+    assert stored(conn, "TCS") == ("trim", 3.0, 1.0)
+    assert weight_after_fill(conn, "TCS") == pytest.approx(1.0, abs=0.1)
+
+
+def test_an_exit_trims_to_zero_and_removes_the_position(conn: sqlite3.Connection) -> None:
+    opened(conn)
+    book.queue_trade(conn, PlannedTrade("TCS", 3.0, 0.0, "r"), at=AT)
+    assert stored(conn, "TCS") == ("trim", 3.0, 0.0)
+    assert weight_after_fill(conn, "TCS") == 0.0
+    assert "TCS" not in book.positions(conn)
+
+
+def test_exiting_a_stock_with_only_a_queued_add_cancels_the_add(conn: sqlite3.Connection) -> None:
+    opened(conn)
+    book.queue_trade(conn, PlannedTrade("SBIN", 0.0, 3.8, "r"), at=AT)
+    book.queue_trade(conn, PlannedTrade("SBIN", 3.8, 0.0, "r"), at=AT)
+    assert stored(conn, "SBIN") == ("trim", 0.0, 0.0)
+    assert weight_after_fill(conn, "SBIN") == 0.0
+
+
+def test_pending_trades_list_newest_first_with_name_and_fill_date(conn: sqlite3.Connection) -> None:
+    opened(conn)
+    book.queue_trade(conn, PlannedTrade("TCS", 3.0, 1.0, "Full-run rebalance."), at=AT)
+    book.queue_trade(
+        conn, PlannedTrade("SBIN", 0.0, 3.8, "Your practice change."), at=datetime(2026, 12, 10, 16, 0, tzinfo=IST)
+    )
+    pending = book.pending_trades(conn)
+    assert [(p.ticker, p.side, p.from_pct, p.to_pct, p.fill_date) for p in pending] == [
+        ("SBIN", "add", 0.0, 3.8, "2026-12-11"),
+        ("TCS", "trim", 3.0, 1.0, "2026-12-10"),
+    ]
+    assert pending[0].name == "State Bank of India"
+    assert pending[0].reason == "Your practice change."
+    assert pending[1].at.startswith("2026-12-10T11:00")
+
+
 def test_adds_never_take_cash_below_zero(conn: sqlite3.Connection) -> None:
     opened(conn)
     at = datetime(2026, 12, 10, 11, 0, tzinfo=IST)

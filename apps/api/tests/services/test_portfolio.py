@@ -153,3 +153,28 @@ def test_load_closes_falls_back_to_the_snapshot_when_the_fetch_fails(monkeypatch
 
     monkeypatch.setattr(svc, "download_history", down)
     assert svc.load_closes(["INFY"])["INFY"][-1]["date"] == "2026-12-09"
+
+
+def test_adding_a_stock_the_rebalance_already_queued_is_recorded_as_an_add_from_zero() -> None:
+    """Regression for the live record {"ticker":"ITC","side":"trim","from_pct":3.8,"to_pct":3.8}."""
+    seed_run()
+    svc.get_portfolio()
+    run2 = seed_run({**P_YES, "SBIN": 58})  # SBIN (not held) now sizes to 4.5%
+    svc.rebuild_after_run(run2, now=datetime(2026, 12, 10, 16, 0, tzinfo=IST))
+    p, trade = svc.paper_trade("SBIN", 4.5, universe.forecast_id(run2, "SBIN"))
+    assert (trade.ticker, trade.side, trade.from_pct, trade.to_pct) == ("SBIN", "add", 0.0, 4.5)
+    sbin = [q for q in p.queued if q.ticker == "SBIN"]
+    assert [(q.side, q.from_pct, q.to_pct, q.fill_date) for q in sbin] == [("add", 0.0, 4.5, "2026-12-10")]
+    assert p.queued[0].ticker == "SBIN"  # newest first
+
+
+def test_the_book_lists_every_queued_trade_with_its_fill_date() -> None:
+    run_id = seed_run()
+    assert svc.get_portfolio().queued == []
+    svc.paper_trade("TCS", 1.0, universe.forecast_id(run_id, "TCS"))
+    p, _ = svc.paper_trade("SBIN", 3.0, universe.forecast_id(run_id, "SBIN"))
+    assert [(q.ticker, q.name, q.side, q.from_pct, q.to_pct) for q in p.queued] == [
+        ("SBIN", "State Bank of India", "add", 0.0, 3.0),
+        ("TCS", "Tata Consultancy Services", "trim", 3.0, 1.0),
+    ]
+    assert {q.fill_date for q in p.queued} == {"2026-12-10"}

@@ -13,7 +13,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from app.data import universe
-from app.domain.models import EquityPoint, Holding, Limit, Portfolio, SectorWeight, Trade
+from app.domain.models import EquityPoint, Holding, Limit, PendingTrade, Portfolio, SectorWeight, Trade
 
 TRADING_DAYS_PER_YEAR = 252
 RISK_FREE_RATE = 0.065  # a year, the Indian T-bill rate used for the excess return
@@ -96,6 +96,7 @@ def build_portfolio(
     trades: Sequence[Trade],
     limits: list[Limit],
     drawdown: float,
+    queued: Sequence[PendingTrade] = (),
 ) -> Portfolio:
     """Assemble the live `Portfolio` (contract §16) from the book, its equity series and the limit meters."""
     values = [p.value for p in equity]
@@ -141,4 +142,5 @@ def build_portfolio(
         sectors=[SectorWeight(name=n, weight_pct=round(w, 2)) for n, w in sorted(sectors.items(), key=_by_weight)],
         equity=[EquityPoint(date=p.date, value=round(p.value), nifty=round(p.nifty)) for p in equity],
         trades=list(trades),
+        queued=list(queued),
     )

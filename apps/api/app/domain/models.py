@@ -436,6 +436,19 @@ class Trade(BaseModel):
     reason: str
 
 
+class PendingTrade(BaseModel):
+    """A paper trade waiting for the close it fills at (portfolio-and-risk.md §4)."""
+
+    at: str
+    ticker: str
+    name: str
+    side: Literal["add", "trim"]
+    from_pct: float  # the filled weight it moves from
+    to_pct: float  # the target weight
+    fill_date: str  # ISO date of the close it fills at
+    reason: str
+
+
 class Portfolio(BaseModel):
     mode: Literal["live"] = "live"
     started_on: str
@@ -454,6 +467,7 @@ class Portfolio(BaseModel):
     sectors: list[SectorWeight]
     equity: list[EquityPoint]
     trades: list[Trade]
+    queued: list[PendingTrade] = Field(default_factory=list)  # trades waiting to fill, newest first
 
 
 class DrawdownPoint(BaseModel):
