@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LangProvider } from "@/i18n";
 import en from "@/i18n/en";
+import behind from "@/i18n/strings/behind";
 import onboarding from "@/i18n/strings/onboarding";
 import report from "@/i18n/strings/report";
 import stateStrings from "@/i18n/strings/state";
@@ -11,6 +12,7 @@ import { saveConsent } from "@/lib/consent";
 import { lastTicker } from "@/lib/lastTicker";
 import { mockFetch } from "@/test/fixtures";
 import AppRoutes from "./routes";
+import ScreenPlaceholder from "./ScreenPlaceholder";
 
 function renderRoutes(path: string) {
   return render(
@@ -57,7 +59,7 @@ describe("AppRoutes", () => {
     ["/portfolio", en["page.portfolio"]],
     ["/portfolio/what-if", en["page.whatIf"]],
     ["/explain/TCS", en["page.explain"]],
-    ["/behind", en["page.behind"]],
+    ["/behind", behind.en.titleNone], // every API call 404s here, so no run is named
     ["/kit", en["page.kit"]], // dev-only route; Vitest runs in dev mode
     ["/states", stateStrings.en.sheetTitle], // dev-only reference sheet
     ["/no-such-page", en["page.notFound"]],
@@ -122,8 +124,14 @@ describe("AppRoutes", () => {
     expect(navLink(en["nav.research"])).toHaveAttribute("href", "/research/INFY");
   });
 
-  it("labels a screen without params by its design frame", async () => {
-    renderAt("/behind");
-    expect(await screen.findByText("Frame 19-behind-scenes")).toBeInTheDocument();
+  it("labels a placeholder screen without params by its design frame", () => {
+    render(
+      <LangProvider>
+        <MemoryRouter>
+          <ScreenPlaceholder title="page.behind" frame="19-behind-scenes" phase={7} />
+        </MemoryRouter>
+      </LangProvider>,
+    );
+    expect(screen.getByText("Frame 19-behind-scenes")).toBeInTheDocument();
   });
 });
