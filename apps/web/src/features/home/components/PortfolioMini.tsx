@@ -39,7 +39,9 @@ export default function PortfolioMini({ portfolio, failed, onRetry }: Props) {
       <div className="flex items-center gap-2">
         <h2 className="text-[16px] font-extrabold whitespace-nowrap">{t("home.pfTitle")}</h2>
         <LiveTag />
-        {portfolio ? (
+        {portfolio && portfolio.queued.length > 0 ? (
+          <Waiting portfolio={portfolio} />
+        ) : portfolio ? (
           <span className="text-[12px] font-semibold text-muted">{t("home.pfDay", { n: portfolio.day })}</span>
         ) : null}
         <Link to="/portfolio" className="ml-auto text-[13px] font-bold text-dost flex items-center gap-1">
@@ -91,12 +93,14 @@ function Book({ portfolio }: { portfolio: Portfolio }) {
           />
         ))}
       </div>
-      <Waiting portfolio={portfolio} />
     </>
   );
 }
 
-/** "3 practice changes waiting · next fill at the close on 11 Dec", or nothing when no trade waits. */
+/**
+ * A compact "⏳ 3 waiting" chip in place of the day count while paper trades wait for their fill close (a full
+ * line would push Home past 900px). Screen readers get the whole sentence with the next fill date.
+ */
 function Waiting({ portfolio }: { portfolio: Portfolio }) {
   const { t, lang } = useLang();
   const { queued } = portfolio;
@@ -104,12 +108,13 @@ function Waiting({ portfolio }: { portfolio: Portfolio }) {
   if (next === null) return null;
   const date = dayMonth(next, lang);
   return (
-    <p className="mt-2 flex items-center gap-1.5 text-[12.5px] font-bold text-wait-deep">
-      <Icon id="i-hourglass" className="w-4 h-4 flex-none" />
-      <span className="truncate">
+    <span className="inline-flex items-center gap-1 rounded-full bg-wait-soft px-2 py-0.5 text-[12px] font-bold text-wait-deep whitespace-nowrap">
+      <Icon id="i-hourglass" className="w-3.5 h-3.5 flex-none" />
+      <span aria-hidden="true">{t("home.pfQueuedChip", { n: queued.length })}</span>
+      <span className="sr-only">
         {queued.length === 1 ? t("home.pfQueuedOne", { date }) : t("home.pfQueuedMany", { n: queued.length, date })}
       </span>
-    </p>
+    </span>
   );
 }
 

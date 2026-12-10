@@ -20,10 +20,17 @@ function renderMini(portfolio: Portfolio, lang: "en" | "hi" = "en") {
   );
 }
 
-describe("PortfolioMini waiting line", () => {
-  it("says nothing about waiting changes when none is queued", () => {
+describe("PortfolioMini waiting chip", () => {
+  it("shows the day count and nothing about waiting changes when none is queued", () => {
     renderMini(PORTFOLIO);
+    expect(screen.getByText("day 1")).toBeInTheDocument();
     expect(screen.queryByText(/waiting/)).toBeNull();
+  });
+
+  it("shows a compact count in place of the day while trades wait", () => {
+    renderMini({ ...PORTFOLIO, queued: QUEUED });
+    expect(screen.getByText("3 waiting")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByText("day 1")).toBeNull();
   });
 
   it("says one change waits and the close it fills at", () => {

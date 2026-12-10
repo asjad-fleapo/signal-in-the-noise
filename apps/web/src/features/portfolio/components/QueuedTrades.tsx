@@ -7,6 +7,8 @@ import { nextFillDate } from "./bookModel";
 
 /** How many waiting changes the collapsed line names before "+N more". */
 export const PREVIEW = 2;
+/** Holdings-table rows the collapsed line takes the room of (the table shows that many fewer). */
+export const LINE_ROWS = 3;
 
 const SIDE = {
   add: { key: "portfolio.queuedAdd", glyph: "▲", cls: "text-bull-deep bg-bull-soft" },

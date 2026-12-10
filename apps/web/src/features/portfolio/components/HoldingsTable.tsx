@@ -5,7 +5,7 @@ import { useLang } from "@/i18n";
 import { pct } from "@/lib/format";
 import type { Holding, PendingTrade } from "@/types";
 import { MAX_ROWS, collapseHoldings, direction, sortHoldings } from "./bookModel";
-import QueuedTrades from "./QueuedTrades";
+import QueuedTrades, { LINE_ROWS } from "./QueuedTrades";
 
 /** 10% of the book draws a 40px bar (spec 15 Logic 4), capped so a large cash row never widens the table. */
 const PX_PER_PT = 4;
@@ -33,11 +33,13 @@ const TD = "px-2 h-[22px] border-b border-[#F4EEE4] whitespace-nowrap";
 export default function HoldingsTable({ holdings, queued, cashPct, dayChange, positionNear }: Props) {
   const { t } = useLang();
   const [expanded, setExpanded] = useState(false);
+  // The waiting line takes the room of a few rows, so fewer holdings show and cash stays in view at 1440×900.
+  const maxRows = queued.length > 0 ? MAX_ROWS - LINE_ROWS : MAX_ROWS;
   const { rows, rest } = expanded
     ? { rows: sortHoldings(holdings), rest: null }
-    : collapseHoldings(holdings, dayChange, MAX_ROWS);
+    : collapseHoldings(holdings, dayChange, maxRows);
   const largest = rows[0]?.ticker;
-  const canExpand = holdings.length > MAX_ROWS;
+  const canExpand = holdings.length > maxRows;
   return (
     <section className="card px-[14px] pt-3 pb-2 flex flex-col min-h-0 min-w-0" aria-label={t("portfolio.holdTitle")}>
       <div className="flex items-center justify-between gap-2 h-[26px] px-2 flex-none">
