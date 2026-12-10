@@ -32,6 +32,15 @@ services:
         sync: false
       - key: OPENAI_API_KEY
         sync: false
+      # Spend guard (docs/api.md): the secret needed in X-Run-Token to start a paid run.
+      # Unset locks runs. Set it by hand in the dashboard; never commit it.
+      - key: RUN_TRIGGER_TOKEN
+        sync: false
+      # Optional overrides; the defaults are safe (30 min, ₹150/day, 5 live shocks/IP/hour, 20/day).
+      - key: RUN_COOLDOWN_MIN
+        sync: false
+      - key: DAILY_SPEND_CAP_INR
+        sync: false
 
   - type: web
     name: promptwars-web

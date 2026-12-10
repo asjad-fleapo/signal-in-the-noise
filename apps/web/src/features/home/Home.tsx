@@ -61,6 +61,9 @@ export default function Home() {
   // The forecasts' own run stands in until GET /api/runs/latest answers.
   const lastRun = latest.data ?? forecasts.data?.run ?? null;
   const canRun = !app.offline && run.active === null;
+  // A run spends paid AI calls and needs the owner's key (issue #70), so the start and retry buttons only
+  // show in admin mode (`?admin=1`); everyone else sees the latest run.
+  const canStart = canRun && admin;
   // 404 `no_run_yet` is the empty state, not a failure.
   const noRunYet = forecasts.error?.code === NO_RUN_CODE;
 
@@ -74,7 +77,7 @@ export default function Home() {
             forecasts={forecasts}
             forced={app.forced}
             active={run.active}
-            canRun={canRun}
+            canRun={canStart}
             onStart={run.ask}
           />
         </div>

@@ -19,7 +19,9 @@ from app.core.config import (
     llm_config_from_env,
     parse_cors_origins,
     parse_csv,
+    parse_non_negative_float,
     parse_positive_float,
+    spend_guard_from_env,
 )
 
 
@@ -146,3 +148,38 @@ def test_shock_replay_is_off_unless_truthy(value: str) -> None:
 def test_cheap_model_defaults_per_provider() -> None:
     assert llm_config_from_env({"LLM_PROVIDER": "openai"}).model_cheap == DEFAULT_CHEAP_MODELS["openai"]
     assert llm_config_from_env({"LLM_PROVIDER": "mystery"}).model_cheap == ""
+
+
+def test_spend_guard_defaults_are_safe() -> None:
+    guard = Settings.from_env({}).guard
+    assert guard.run_trigger_token == ""  # no token: runs are locked
+    assert (guard.run_cooldown_min, guard.daily_spend_cap_inr) == (30.0, 150.0)
+    assert (guard.shock_live_per_ip_per_hour, guard.shock_live_per_day) == (5, 20)
+
+
+def test_spend_guard_reads_env_and_hides_the_token() -> None:
+    guard = spend_guard_from_env(
+        {
+            "RUN_TRIGGER_TOKEN": " owner-key ",
+            "RUN_COOLDOWN_MIN": "0",
+            "DAILY_SPEND_CAP_INR": "80",
+            "SHOCK_LIVE_PER_IP_PER_HOUR": "2",
+            "SHOCK_LIVE_PER_DAY": "9",
+        }
+    )
+    assert (guard.run_trigger_token, guard.run_cooldown_min, guard.daily_spend_cap_inr) == ("owner-key", 0.0, 80.0)
+    assert (guard.shock_live_per_ip_per_hour, guard.shock_live_per_day) == (2, 9)
+    assert "owner-key" not in repr(guard)
+    assert "run_trigger_token=set" in repr(guard)
+
+
+@pytest.mark.parametrize("raw", ["-5", "abc", "0", "1.5"])
+def test_bad_limits_fall_back_to_defaults(raw: str) -> None:
+    guard = spend_guard_from_env({"SHOCK_LIVE_PER_DAY": raw, "DAILY_SPEND_CAP_INR": raw if raw != "1.5" else "-1"})
+    assert guard.shock_live_per_day == 20
+    assert guard.daily_spend_cap_inr == 150.0
+
+
+@pytest.mark.parametrize(("raw", "expected"), [(None, 30.0), ("", 30.0), ("x", 30.0), ("-1", 30.0), ("0", 0.0)])
+def test_parse_non_negative_float(raw: str | None, expected: float) -> None:
+    assert parse_non_negative_float(raw, 30.0) == expected
