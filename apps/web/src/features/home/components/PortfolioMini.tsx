@@ -4,7 +4,8 @@ import Meter from "@/components/ui/Meter";
 import Skeleton from "@/components/ui/Skeleton";
 import { Icon } from "@/components/ui/Sprite";
 import { useLang } from "@/i18n";
-import { inr, pct } from "@/lib/format";
+import { nextFillDate } from "@/features/portfolio/components/bookModel";
+import { dayMonth, inr, pct } from "@/lib/format";
 import type { Limit, Portfolio } from "@/types";
 import CardError from "./CardError";
 import { direction, limitDetail } from "./homeModel";
@@ -27,7 +28,10 @@ interface Props {
   onRetry: () => void;
 }
 
-/** The live paper book: value, change since start and the three limit meters, with the paper-only line. */
+/**
+ * The live paper book: value, change since start, the three limit meters, how many paper trades wait for their
+ * fill close, and the paper-only line.
+ */
 export default function PortfolioMini({ portfolio, failed, onRetry }: Props) {
   const { t } = useLang();
   return (
@@ -87,7 +91,25 @@ function Book({ portfolio }: { portfolio: Portfolio }) {
           />
         ))}
       </div>
+      <Waiting portfolio={portfolio} />
     </>
+  );
+}
+
+/** "3 practice changes waiting · next fill at the close on 11 Dec", or nothing when no trade waits. */
+function Waiting({ portfolio }: { portfolio: Portfolio }) {
+  const { t, lang } = useLang();
+  const { queued } = portfolio;
+  const next = nextFillDate(queued);
+  if (next === null) return null;
+  const date = dayMonth(next, lang);
+  return (
+    <p className="mt-2 flex items-center gap-1.5 text-[12.5px] font-bold text-wait-deep">
+      <Icon id="i-hourglass" className="w-4 h-4 flex-none" />
+      <span className="truncate">
+        {queued.length === 1 ? t("home.pfQueuedOne", { date }) : t("home.pfQueuedMany", { n: queued.length, date })}
+      </span>
+    </p>
   );
 }
 

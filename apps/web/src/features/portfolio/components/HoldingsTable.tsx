@@ -3,8 +3,9 @@ import { Link } from "react-router";
 import { LiveTag } from "@/components/ui/BacktestTag";
 import { useLang } from "@/i18n";
 import { pct } from "@/lib/format";
-import type { Holding } from "@/types";
+import type { Holding, PendingTrade } from "@/types";
 import { MAX_ROWS, collapseHoldings, direction, sortHoldings } from "./bookModel";
+import QueuedTrades from "./QueuedTrades";
 
 /** 10% of the book draws a 40px bar (spec 15 Logic 4), capped so a large cash row never widens the table. */
 const PX_PER_PT = 4;
@@ -12,6 +13,8 @@ const MAX_BAR = 80;
 
 interface Props {
   holdings: Holding[];
+  /** Paper trades waiting for their fill close: the table itself shows filled weights only. */
+  queued: readonly PendingTrade[];
   cashPct: number;
   /** Today's change by ticker, from the latest forecasts; empty when they could not load. */
   dayChange: Readonly<Record<string, number>>;
@@ -27,7 +30,7 @@ const TD = "px-2 h-[22px] border-b border-[#F4EEE4] whitespace-nowrap";
  * What the practice book holds (spec 15 §3.4): a real table, largest first, the top nine then one summary row,
  * cash always last. A stock name opens that stock's research; "Show all" expands the table in place.
  */
-export default function HoldingsTable({ holdings, cashPct, dayChange, positionNear }: Props) {
+export default function HoldingsTable({ holdings, queued, cashPct, dayChange, positionNear }: Props) {
   const { t } = useLang();
   const [expanded, setExpanded] = useState(false);
   const { rows, rest } = expanded
@@ -61,7 +64,8 @@ export default function HoldingsTable({ holdings, cashPct, dayChange, positionNe
           ) : null}
         </p>
       </div>
-      <div className={`mt-1 min-h-0 ${expanded ? "overflow-y-auto" : ""}`}>
+      <QueuedTrades queued={queued} />
+      <div className={`mt-1 min-h-0 ${expanded || queued.length > 0 ? "overflow-y-auto" : ""}`}>
         <table className="w-full border-collapse text-[13px] num">
           <thead>
             <tr>

@@ -10,7 +10,7 @@ import strings from "@/i18n/strings/portfolio";
 import { saveConsent } from "@/lib/consent";
 import { jsonResponse, mockFetch } from "@/test/fixtures";
 import type { Portfolio } from "@/types";
-import { BACKTEST, BOOK, LIMITS } from "./components/__fixtures__/portfolio";
+import { BACKTEST, BOOK, LIMITS, QUEUED } from "./components/__fixtures__/portfolio";
 import { BACKTEST_PATH, FORECASTS_PATH, PORTFOLIO_PATH } from "./components/paths";
 
 const S = strings.en;
@@ -279,6 +279,18 @@ describe("Portfolio", { timeout: 20_000 }, () => {
     const panel = await live();
     expect(await within(panel).findByText(`· ${S.waiting}`)).toBeInTheDocument();
     expect(screen.getByText(S.holdEmpty)).toBeInTheDocument();
+  });
+
+  it("shows queued paper trades under the holdings title, even before anything has filled", async () => {
+    renderAt(withBook({ holdings: [], sectors: [], cash_pct: 100, queued: QUEUED }));
+    const table = await screen.findByRole("region", { name: S.holdTitle }, { timeout: 10_000 });
+    expect(
+      within(table).getByText("3 practice changes waiting · the next ones fill at the close on 10 Dec"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(S.holdEmpty)).toBeNull();
+    await userEvent.click(within(table).getByRole("button", { name: S.queuedShow }));
+    expect(within(table).getAllByRole("listitem")).toHaveLength(3);
+    expect(within(table).getByRole("cell", { name: "100.0%" })).toBeInTheDocument(); // all cash until the close
   });
 
   it("switches every label to Hindi and keeps Latin digits", async () => {

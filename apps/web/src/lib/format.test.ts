@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { chance, clampChance, dateLong, duration, inr, istShort, num, opposite, pct } from "./format";
+import { chance, clampChance, dateLong, dayMonth, duration, inr, istShort, num, opposite, pct } from "./format";
 
 const MINUS = "−";
 
@@ -76,6 +76,11 @@ describe("dates in IST", () => {
 
   it("rolls over to the next IST day", () => {
     expect(istShort("2026-12-31T20:00:00Z")).toBe("1 Jan, 01:30 IST");
+  });
+
+  it("formats a calendar date as day and month, without a zone shift", () => {
+    expect(dayMonth("2026-12-10")).toBe("10 Dec");
+    expect(dayMonth("2027-01-04", "hi")).toBe("4 जन");
   });
 
   it("formats a long date in both languages", () => {

@@ -75,6 +75,8 @@ export default defineStrings(
     pfGuardLead: "Paper trades only.",
     pfGuard: "No real money. Not investment advice.",
     pfError: "We could not load the practice portfolio.",
+    pfQueuedOne: "1 practice change waiting · fills at the close on {date}",
+    pfQueuedMany: "{n} practice changes waiting · next fill at the close on {date}",
     // Last run card
     lastRun: "Last run",
     runDone: "Run #{id} done · {time}",
@@ -176,6 +178,8 @@ export default defineStrings(
     pfGuardLead: "सिर्फ़ काग़ज़ी सौदे।",
     pfGuard: "असली पैसा नहीं। निवेश सलाह नहीं।",
     pfError: "अभ्यास पोर्टफ़ोलियो लोड नहीं हो पाया।",
+    pfQueuedOne: "1 अभ्यास बदलाव बाक़ी · {date} के बंद भाव पर भरेगा",
+    pfQueuedMany: "{n} अभ्यास बदलाव बाक़ी · अगला {date} के बंद भाव पर",
     lastRun: "पिछला रन",
     runDone: "रन #{id} पूरा · {time}",
     runPartial: "रन #{id} आधा-अधूरा · {time}",

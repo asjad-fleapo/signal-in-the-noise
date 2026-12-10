@@ -1,5 +1,5 @@
 /** Test data for the portfolio screens: the design book (spec 15 / 16 frames) in the contract shapes. */
-import type { Backtest, Holding, Limit, Portfolio, StressResult } from "@/types";
+import type { Backtest, Holding, Limit, PendingTrade, Portfolio, StressResult } from "@/types";
 
 function holding(ticker: string, name: string, sector: string, weight_pct: number, p_yes: number): Holding {
   return {
@@ -62,6 +62,7 @@ export const BOOK: Portfolio = {
   ],
   equity: [],
   trades: [],
+  queued: [],
 };
 
 export const BACKTEST: Backtest = {
@@ -143,3 +144,23 @@ export const CUSTOM: StressResult = {
   plan: null,
   after_plan_pct: null,
 };
+
+function pending(ticker: string, name: string, from_pct: number, to_pct: number, fill_date: string): PendingTrade {
+  return {
+    at: "2026-12-10T16:05:00+05:30",
+    ticker,
+    name,
+    side: to_pct > from_pct ? "add" : "trim",
+    from_pct,
+    to_pct,
+    fill_date,
+    reason: "Your practice change.",
+  };
+}
+
+/** Newest first, as the API sends them: a practice add on a stock not held, then a queued rebalance. */
+export const QUEUED: PendingTrade[] = [
+  pending("ITC", "ITC", 0, 3.8, "2026-12-11"),
+  pending("HDFCBANK", "HDFC Bank", 6, 3, "2026-12-11"),
+  pending("TCS", "Tata Consultancy Services", 3, 4.5, "2026-12-10"),
+];
