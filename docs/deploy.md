@@ -4,7 +4,7 @@ Both apps deploy from one Blueprint, [`render.yaml`](../render.yaml). Pushing to
 
 | Service | Type | Root | Build | Start |
 | --- | --- | --- | --- | --- |
-| `promptwars-api` | Python web service (free plan) | `apps/api` | `pip install -r requirements.txt` | `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check `/health` |
+| `promptwars-api` | Python web service (free plan) | `apps/api` | `pip install -r requirements.txt` | `python -m scripts.snapshot seed` (fills an empty DB from the committed run snapshot), then `uvicorn app.main:app --host 0.0.0.0 --port $PORT`; health check `/health` |
 | `promptwars-web` | Static site | `apps/web` | `npm ci && npm run build` | serves `dist/`, rewriting every path to `/index.html` |
 
 ## First deploy
@@ -24,7 +24,7 @@ Both apps deploy from one Blueprint, [`render.yaml`](../render.yaml). Pushing to
 | Variable | Service | Meaning |
 | --- | --- | --- |
 | `CORS_ORIGINS` | api | Comma-separated browser origins allowed to call the API (default `http://localhost:5173`) |
-| `DB_PATH` | api | SQLite file (default `apps/api/var/dost.db`). Point it at a persistent disk, or the ledger is lost on redeploy. |
+| `DB_PATH` | api | SQLite file (default `apps/api/var/dost.db`). The free plan has no disk, so it is empty after each deploy or restart and is re-seeded from `apps/api/snapshots/run-snapshot.json.gz` (see the README, "Keeping the run across redeploys"). |
 | `LLM_PROVIDER` | api | `mesh` (default), `anthropic` or `openai` |
 | `LLM_MODEL` | api | Strong-tier model ID (Judge, Skeptic). Default for `mesh`: `openai/gpt-4.1-mini`; other defaults are in `apps/api/app/core/config.py` |
 | `LLM_MODEL_CHEAP` | api | Cheap-tier model ID (every other agent). Default for `mesh`: `openai/gpt-4.1-nano` |

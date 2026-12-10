@@ -141,7 +141,9 @@ apps/
       store/              SQLite schema, append-only forecast ledger
       domain/             pydantic contract models (mirror web types.ts)
       core/               typed settings from env, ApiError
-    tests/                mirrors app/ (api, services, data, store, domain, core, explain)
+    scripts/              run_full, snapshot (export/seed), demo_reset, resolve, backtest, dev seed
+    snapshots/            run-snapshot.json.gz: the committed final run, restored on each Render start
+    tests/                mirrors app/ and scripts/
   web/                    React app (Dost design)
     src/
       app/                route table, screen placeholder
@@ -183,8 +185,8 @@ runs everything CI runs: ruff, mypy strict, ESLint, Prettier and `tsc`; pytest a
 
 | App | Tests | Coverage (gate) |
 | --- | --- | --- |
-| API | 132 pytest tests in `apps/api/tests/`, one folder per layer: routes, services (cache, TTLs, stale fallback), data parsing, the NSE calendar, the append-only ledger, contract validation, settings, app wiring | 100% lines and branches (95%) |
-| Web | 78 Vitest + React Testing Library tests next to the code: formatting, the API client, i18n, market polling, the app shell, every route | 99% statements, 96% branches (95% / 90%) |
+| API | 1,887 pytest tests in `apps/api/tests/`, mirroring `app/` and `scripts/`: routes, services, agents with a fake model, citations, guardrails, the append-only ledger, portfolio limits, shocks, the run snapshot and demo reset | 99% lines and branches (gate 95%) |
+| Web | 1,084 Vitest + React Testing Library tests next to the code: every screen, hooks, the API client, i18n (EN/HI), accessibility paths | 99% statements, 96% branches (gates 95% / 90%) |
 
 Tests never touch the network. What each suite covers and how to add tests: [docs/testing.md](docs/testing.md). How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). Reporting a security issue: [SECURITY.md](SECURITY.md).
 
@@ -202,25 +204,74 @@ Tests never touch the network. What each suite covers and how to add tests: [doc
 - [x] Layered API package (`apps/api/app`) and feature folders in the web app, ready for parallel phases
 - [x] Tests with coverage gates for both apps, lint and strict type checks, CI on every push
 
-**Planned before the 10 Dec final**
+**Done for the 10 Dec final**
 
-- [ ] News RSS, filings and RBI ingestion into the source snapshot store
-- [ ] Researcher, Bull, Bear, Skeptic and Judge agents, with debate orchestration
-- [ ] Citation check that rejects unsourced claims
-- [ ] Probabilistic forecasts against `^NSEI`, with Brier scoring and point-in-time mode
-- [ ] Guardrails: trust states, rumour and hype checks, prompt-injection detection, audit log
-- [ ] Paper portfolio with position, sector and drawdown limits, plus a stress test
-- [ ] Plain-language explainer; Hindi and voice as stretch goals
-- [ ] Live "add feed item → re-run" demo and the Market Shock scenarios
-- [ ] Final UI design
+- [x] News RSS, filings and RBI ingestion into the source snapshot store
+- [x] Researcher, Bull, Bear, Skeptic, Verifier and Judge agents, with debate orchestration over 40 stocks
+- [x] Citation check that rejects unsourced claims
+- [x] Probabilistic forecasts against `^NSEI`, with Brier scoring and a labelled BACKTEST
+- [x] Guardrails: trust states, rumour and hype checks, prompt-injection detection, audit log
+- [x] Paper portfolio with position, sector and drawdown limits, plus "What if…" stress tests
+- [x] Plain-language explainer in English and Hindi, with voice
+- [x] Live "add feed item → re-run" demo and the three Market Shock scenarios
+- [x] Dost UI for every screen, and a committed run snapshot that survives redeploys
 
-## Forecast outputs
+**Pending**
 
-_To be populated by the final submission._
+- [ ] Final full run, exported and committed (its numbers fill the Outputs section above)
+- [ ] Rehearsal of the three shocks on the deployed URL at 1440×900
 
-## Paper portfolio outputs
+## Outputs
 
-_To be populated by the final submission._
+> **Pending the final full run.** The block between the markers below is pasted verbatim from `GET /api/export/readme`, which builds it from the committed database (ledger, equity table and `backtest.json`). Nothing here is typed by hand, and no number is shown until it is measured.
+
+<!-- OUTPUTS:START (paste the output of GET /api/export/readme here, unedited) -->
+
+_Placeholder: forecast outputs for the final run (40 stocks, P(beat NIFTY 50) with band and version), the BACKTEST calibration line and the paper-portfolio line go here after the final run._
+
+<!-- OUTPUTS:END -->
+
+### Measured cost
+
+Figures come from the `llm_calls` table of the committed run (shown on **Behind the scenes** and printed by `scripts.run_full`). Gateway cache hits cost ₹0.
+
+| What | LLM calls | Tokens (in / out) | Cost | Time |
+| --- | --- | --- | --- | --- |
+| Full run, 40 stocks | _pending_ | _pending_ | _pending_ | _pending_ |
+| Shock: `rate_hike` (real change) | _pending_ | _pending_ | _pending_ | _pending_ |
+| Shock: `fake_fraud` (stopped at verify) | _pending_ | _pending_ | _pending_ | _pending_ |
+| Shock: `trick_pdf` (stopped at scan) | _pending_ | _pending_ | _pending_ | _pending_ |
+
+### How forecasts are resolved and scored
+
+- Each forecast asks: will the stock's total return beat the NIFTY 50 (`^NSEI`) over the next 4 weeks? The chance is an integer out of 100, with the opposite chance stated.
+- On the resolution date, `scripts.resolve` compares the stock's adjusted return with the index return over the same window, both from the same yfinance series. The outcome is 1 only if the stock is strictly ahead. Resolutions are final; the database refuses to change them.
+- Resolved forecasts are scored with the **Brier score** (0 is perfect, 0.25 is a coin flip). The first live resolution is on 6 Jan 2027, so until then every calibration number is a labelled **BACKTEST** from `scripts.backtest`, never a live track record.
+- The ledger is append-only (SQL triggers block UPDATE and DELETE). A shock adds version N+1 with a reason and a timestamp; `forecasts.csv` holds every version.
+
+### Market Shock presets and labels
+
+The three quick picks on the Market Shock page send `preset: rate_hike | fake_fraud | trick_pdf`:
+
+| Preset | Expected outcome |
+| --- | --- |
+| `rate_hike` | Confirmed, so the affected forecasts get a new version and the practice portfolio is re-checked |
+| `fake_fraud` | Stopped at verify: no filing, no trusted outlet, a coordinated burst of posts |
+| `trick_pdf` | Stopped at scan: hidden instructions found before any model sees the file |
+
+A preset is a sample item, and the result carries the tag **"Sample item, checked against saved copies"**: its trust checks read saved evidence, while the scanner, every model call, the ledger write and the portfolio re-check are real. Free-form items are always checked live. With `SHOCK_REPLAY=1` and the model provider unreachable, a preset replays a recorded run under a visible **"Replay of a recorded run"** banner and writes nothing to the ledger or the book.
+
+## Keeping the run across redeploys
+
+Render's free plan has no persistent disk, so the API's SQLite file is empty after every deploy or restart. The finished run is therefore committed to the repo as a snapshot and restored on start:
+
+1. Run the full desk locally with the model key in `apps/api/.env`: `cd apps/api && ../../scripts/py -m scripts.run_full`.
+2. Export it: `../../scripts/py -m scripts.snapshot export`. This writes `apps/api/snapshots/run-snapshot.json.gz` (forecasts and every version, research documents, sources and passages, the run record with its cost and stages, model calls, the paper book and the feed). It refuses a database with a run still in progress, the fixture demo seed, or no finished full run.
+3. Commit the file. On start, `render.yaml` runs `python -m scripts.snapshot seed` before uvicorn. It fills the database only when it is empty, restores every row exactly as committed (same ids and timestamps, never re-dated) with the ledger triggers on, and checks the file's format and SHA-256 first.
+
+New runs and shocks on the deployed app write to SQLite as normal, and last until the next restart.
+
+**Demo reset between rehearsals:** `cd apps/api && ../../scripts/py -m scripts.demo_reset` rebuilds `DB_PATH` from the snapshot in a second or two, dropping rehearsal shock versions without editing the ledger in place (the whole file is replaced). It refuses a read-only target, so keep the pre-judging copy read-only (`chmod a-w`); it also refuses a non-`.db` path, a bad snapshot, or a run in progress (unless `--force`). On Render, a restart does the same.
 
 ## Disclaimer
 

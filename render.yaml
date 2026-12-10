@@ -6,7 +6,12 @@ services:
     plan: free
     rootDir: apps/api
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    # The free plan has no persistent disk: SQLite (DB_PATH, default apps/api/var/dost.db) starts empty on
+    # every deploy or restart. Before the server starts, seed it from the committed run snapshot
+    # (apps/api/snapshots/run-snapshot.json.gz, written by `scripts.snapshot export` after the final run).
+    # The seed only fills an empty database and restores rows exactly as committed; if it fails, the API
+    # still starts (empty) and the log says why. New runs write to SQLite as normal until the next restart.
+    startCommand: python -m scripts.snapshot seed || echo "snapshot seed failed; starting with an empty database"; exec uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
