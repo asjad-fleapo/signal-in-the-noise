@@ -76,6 +76,12 @@ export function istShort(iso: string, lang: Lang = "en"): string {
   return `${p.d} ${MONTHS[lang][p.m]}, ${String(p.hh).padStart(2, "0")}:${String(p.mm).padStart(2, "0")} IST`;
 }
 
+/** "10 Dec" / "10 दिसं" for a calendar date such as "2026-12-10" (no time-zone shift: it is already a date). */
+export function dayMonth(isoDate: string, lang: Lang = "en"): string {
+  const [, month = "1", day = "1"] = isoDate.split("-");
+  return `${String(Number(day))} ${MONTHS[lang][Number(month) - 1] ?? ""}`;
+}
+
 /** "9 Dec 2026" / "9 दिसंबर 2026" */
 export function dateLong(iso: string, lang: Lang = "en"): string {
   const p = istParts(iso);

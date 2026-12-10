@@ -2,7 +2,7 @@
  * Pure helpers for the practice portfolio screen (spec 15). The page computes nothing about risk itself: limit
  * states, Sharpe and drawdown all come from the API. These only sort, sum and size what the API sent.
  */
-import type { Holding, Limit, Portfolio } from "@/types";
+import type { Holding, Limit, PendingTrade, Portfolio } from "@/types";
 
 /** Spec 15 Logic 5: the table shows the top nine holdings, the rest collapse into one row. */
 export const MAX_ROWS = 9;
@@ -132,4 +132,9 @@ export function round(n: number, dp: number): number {
 
 function largest<T>(items: readonly T[], weight: (item: T) => number): T | undefined {
   return items.reduce<T | undefined>((best, item) => (best && weight(best) >= weight(item) ? best : item), undefined);
+}
+
+/** The earliest close any queued trade fills at (ISO date), or null when nothing is waiting. */
+export function nextFillDate(queued: readonly PendingTrade[]): string | null {
+  return queued.reduce<string | null>((min, q) => (min === null || q.fill_date < min ? q.fill_date : min), null);
 }

@@ -151,6 +151,7 @@ export const PORTFOLIO: Portfolio = {
   ],
   equity: [],
   trades: [],
+  queued: [],
 };
 
 export const RUNNING: Run = { ...RUN, id: 8, status: "running", committed_at: null, stocks_done: 3 };

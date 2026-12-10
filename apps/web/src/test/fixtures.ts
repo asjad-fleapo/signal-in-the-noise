@@ -48,6 +48,7 @@ export const PORTFOLIO: Portfolio = {
   sectors: [],
   equity: [],
   trades: [],
+  queued: [],
 };
 
 export const FEED: FeedResponse = {

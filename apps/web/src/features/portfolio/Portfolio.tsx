@@ -79,9 +79,10 @@ export default function Portfolio() {
       {data ? <LimitMeters portfolio={data} /> : <div className="card h-[118px] flex-none" aria-hidden="true" />}
 
       <div className="grid grid-cols-[minmax(0,1fr)_486px] gap-[14px] flex-1 min-h-0">
-        {data && data.holdings.length > 0 ? (
+        {data && (data.holdings.length > 0 || data.queued.length > 0) ? (
           <HoldingsTable
             holdings={data.holdings}
+            queued={data.queued}
             cashPct={data.cash_pct}
             dayChange={dayChange}
             positionNear={data.limits.some((l) => l.key === "position" && l.state !== "ok")}

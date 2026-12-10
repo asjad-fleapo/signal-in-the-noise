@@ -127,6 +127,7 @@ def _assemble(conn: sqlite3.Connection) -> Portfolio:
         trades=book.recent_trades(conn, last_prices),
         limits=meters,
         drawdown=dd,
+        queued=book.pending_trades(conn),
     )
 
 

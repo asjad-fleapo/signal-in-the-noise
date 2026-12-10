@@ -22,9 +22,10 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
+from app.data import universe
 from app.data.prices import Close
 from app.data.universe import IST, MARKET_CLOSE, is_trading_day
-from app.domain.models import EquityPoint, Trade
+from app.domain.models import EquityPoint, PendingTrade, Trade
 from app.portfolio import limits, sizing
 from app.portfolio.metrics import drawdown_pct
 from app.store import ledger
@@ -154,14 +155,34 @@ class QueuedTrade:
     side: str
     from_pct: float
     to_pct: float
+    reason: str = ""
 
 
 def queued(conn: sqlite3.Connection) -> list[QueuedTrade]:
     """Trades waiting to fill, oldest first."""
     rows = conn.execute(
-        "SELECT id, at, ticker, side, from_pct, to_pct FROM trades WHERE status = 'queued' ORDER BY id"
+        "SELECT id, at, ticker, side, from_pct, to_pct, reason FROM trades WHERE status = 'queued' ORDER BY id"
     ).fetchall()
-    return [QueuedTrade(r[0], datetime.fromisoformat(r[1]), r[2], r[3], float(r[4]), float(r[5])) for r in rows]
+    return [
+        QueuedTrade(r[0], datetime.fromisoformat(r[1]), r[2], r[3], float(r[4]), float(r[5]), r[6] or "") for r in rows
+    ]
+
+
+def pending_trades(conn: sqlite3.Connection) -> list[PendingTrade]:
+    """Every trade waiting for its fill close, newest first, with the close it fills at (contract §16 `queued`)."""
+    return [
+        PendingTrade(
+            at=ledger.ist_iso(q.at),
+            ticker=q.ticker,
+            name=universe.get(q.ticker).name,
+            side="add" if q.side == "add" else "trim",
+            from_pct=q.from_pct,
+            to_pct=q.to_pct,
+            fill_date=fill_date_for(q.at).isoformat(),
+            reason=q.reason,
+        )
+        for q in reversed(queued(conn))
+    ]
 
 
 def recent_trades(conn: sqlite3.Connection, last_prices: Mapping[str, float]) -> list[Trade]:
@@ -199,10 +220,31 @@ def effective_weights(conn: sqlite3.Connection, filled: Mapping[str, float]) -> 
 # ---- writes -----------------------------------------------------------------------------------
 
 
+def start_weight(conn: sqlite3.Connection, ticker: str, current: float) -> float:
+    """The weight a newly queued trade for `ticker` moves from: what is filled, never a queued target.
+
+    A new trade replaces any queued one for the stock, so the queued target is not a starting point:
+    0 for a stock not held, else the replaced trade's own start, else `current` (the filled weight).
+    """
+    if ticker not in positions(conn):
+        return 0.0
+    row = conn.execute(
+        "SELECT from_pct FROM trades WHERE status = 'queued' AND ticker = ? ORDER BY id DESC LIMIT 1", (ticker,)
+    ).fetchone()
+    return current if row is None else float(row[0])
+
+
 def queue_trade(
     conn: sqlite3.Connection, plan: sizing.PlannedTrade, *, at: datetime, forecast_id: str | None = None
 ) -> int:
-    """Queue one trade (an earlier queued trade for the same stock is replaced). Returns its id."""
+    """Queue one trade, replacing an earlier queued trade for the same stock. Returns its id.
+
+    Callers pass the post-trade weight as `plan.from_pct`; the stored row starts from `start_weight`
+    instead, and `side` follows from comparing that with the target, so an add to a stock with a queued
+    add is stored as an add and fills (it was once stored as a 3.8 → 3.8 trim that bought nothing).
+    """
+    from_pct = round(start_weight(conn, plan.ticker, plan.from_pct), 2)
+    to_pct = round(plan.to_pct, 2)
     conn.execute("UPDATE trades SET status = 'replaced' WHERE status = 'queued' AND ticker = ?", (plan.ticker,))
     cur = conn.execute(
         """INSERT INTO trades (at, ticker, side, from_pct, to_pct, qty, price, reason, forecast_id, status)
@@ -210,9 +252,9 @@ def queue_trade(
         (
             ledger.ist_iso(at),
             plan.ticker,
-            plan.side,
-            round(plan.from_pct, 2),
-            round(plan.to_pct, 2),
+            "add" if to_pct > from_pct else "trim",
+            from_pct,
+            to_pct,
             plan.reason,
             forecast_id,
         ),

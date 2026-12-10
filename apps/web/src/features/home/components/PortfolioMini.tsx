@@ -4,7 +4,8 @@ import Meter from "@/components/ui/Meter";
 import Skeleton from "@/components/ui/Skeleton";
 import { Icon } from "@/components/ui/Sprite";
 import { useLang } from "@/i18n";
-import { inr, pct } from "@/lib/format";
+import { nextFillDate } from "@/features/portfolio/components/bookModel";
+import { dayMonth, inr, pct } from "@/lib/format";
 import type { Limit, Portfolio } from "@/types";
 import CardError from "./CardError";
 import { direction, limitDetail } from "./homeModel";
@@ -27,7 +28,10 @@ interface Props {
   onRetry: () => void;
 }
 
-/** The live paper book: value, change since start and the three limit meters, with the paper-only line. */
+/**
+ * The live paper book: value, change since start, the three limit meters, how many paper trades wait for their
+ * fill close, and the paper-only line.
+ */
 export default function PortfolioMini({ portfolio, failed, onRetry }: Props) {
   const { t } = useLang();
   return (
@@ -35,7 +39,9 @@ export default function PortfolioMini({ portfolio, failed, onRetry }: Props) {
       <div className="flex items-center gap-2">
         <h2 className="text-[16px] font-extrabold whitespace-nowrap">{t("home.pfTitle")}</h2>
         <LiveTag />
-        {portfolio ? (
+        {portfolio && portfolio.queued.length > 0 ? (
+          <Waiting portfolio={portfolio} />
+        ) : portfolio ? (
           <span className="text-[12px] font-semibold text-muted">{t("home.pfDay", { n: portfolio.day })}</span>
         ) : null}
         <Link to="/portfolio" className="ml-auto text-[13px] font-bold text-dost flex items-center gap-1">
@@ -88,6 +94,27 @@ function Book({ portfolio }: { portfolio: Portfolio }) {
         ))}
       </div>
     </>
+  );
+}
+
+/**
+ * A compact "⏳ 3 waiting" chip in place of the day count while paper trades wait for their fill close (a full
+ * line would push Home past 900px). Screen readers get the whole sentence with the next fill date.
+ */
+function Waiting({ portfolio }: { portfolio: Portfolio }) {
+  const { t, lang } = useLang();
+  const { queued } = portfolio;
+  const next = nextFillDate(queued);
+  if (next === null) return null;
+  const date = dayMonth(next, lang);
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-wait-soft px-2 py-0.5 text-[12px] font-bold text-wait-deep whitespace-nowrap">
+      <Icon id="i-hourglass" className="w-3.5 h-3.5 flex-none" />
+      <span aria-hidden="true">{t("home.pfQueuedChip", { n: queued.length })}</span>
+      <span className="sr-only">
+        {queued.length === 1 ? t("home.pfQueuedOne", { date }) : t("home.pfQueuedMany", { n: queued.length, date })}
+      </span>
+    </span>
   );
 }
 

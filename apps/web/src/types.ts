@@ -238,6 +238,17 @@ export interface Limit {
   detail: string;
   state: "ok" | "near" | "breach";
 }
+/** A paper trade waiting for the close it fills at (newest first in `Portfolio.queued`). */
+export interface PendingTrade {
+  at: string;
+  ticker: string;
+  name: string;
+  side: "add" | "trim";
+  from_pct: number; // the filled weight it moves from
+  to_pct: number; // the target weight
+  fill_date: string; // ISO date of the close it fills at
+  reason: string;
+}
 export interface Portfolio {
   mode: "live";
   started_on: string;
@@ -264,6 +275,7 @@ export interface Portfolio {
     price: number;
     reason: string;
   }[];
+  queued: PendingTrade[];
 }
 export interface Backtest {
   label: "Backtest";

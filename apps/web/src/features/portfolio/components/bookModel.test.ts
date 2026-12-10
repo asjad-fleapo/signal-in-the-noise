@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Limit } from "@/types";
-import { BOOK, HOLDINGS, LIMITS } from "./__fixtures__/portfolio";
+import { BOOK, HOLDINGS, LIMITS, QUEUED } from "./__fixtures__/portfolio";
 import {
   DEFAULT_STOP,
   LIMIT_MARK,
@@ -12,6 +12,7 @@ import {
   limitSubject,
   meterFill,
   monthsBetween,
+  nextFillDate,
   round,
   sharpeDaysDone,
   sortHoldings,
@@ -120,5 +121,13 @@ describe("helpers", () => {
     expect(sum([1, 2.5])).toBe(3.5);
     expect(round(1.005, 2)).toBe(1);
     expect(round(-6.95, 1)).toBe(-6.9);
+  });
+});
+
+describe("nextFillDate", () => {
+  it("is the earliest close any queued trade fills at, or null when none waits", () => {
+    expect(nextFillDate(QUEUED)).toBe("2026-12-10");
+    expect(nextFillDate(QUEUED.slice(0, 2))).toBe("2026-12-11");
+    expect(nextFillDate([])).toBeNull();
   });
 });
