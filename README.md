@@ -227,7 +227,73 @@ Tests never touch the network. What each suite covers and how to add tests: [doc
 
 <!-- OUTPUTS:START (paste the output of GET /api/export/readme here, unedited) -->
 
-_Placeholder: forecast outputs for the final run (40 stocks, P(beat NIFTY 50) with band and version), the BACKTEST calibration line and the paper-portfolio line go here after the final run._
+## Forecast outputs (run #1, 10 Dec 2026 13:43 IST, horizon 4w, resolves 6 Jan 2027)
+
+Question: will the stock's total return beat the NIFTY 50 (^NSEI) over the next 4 weeks?
+
+| Stock | P(beat NIFTY 50) | Band | Version |
+|---|---|---|---|
+| HDFCBANK | 55% | 40–70 | v1 |
+| ICICIBANK | 50% | 42–57 | v1 |
+| RELIANCE | 47% | 32–62 | v1 |
+| TCS | 55% | 42–67 | v1 |
+| INFY | 55% | 47–62 | v1 |
+| BHARTIARTL | 47% | 32–62 | v1 |
+| ITC | 55% | 40–70 | v1 |
+| SUNPHARMA | 47% | 40–53 | v1 |
+| LT | 45% | 30–60 | v1 |
+| SBIN | 50% | 42–57 | v1 |
+| AXISBANK | 55% | 41–69 | v1 |
+| KOTAKBANK | 53% | 39–67 | v1 |
+| HINDUNILVR | 55% | 43–66 | v1 |
+| BAJFINANCE | 47% | 35–58 | v1 |
+| MARUTI | 56% | 42–70 | v1 |
+| M&M | 46% | 34–57 | v1 |
+| NTPC | 50% | 42–57 | v1 |
+| POWERGRID | 45% | 38–51 | v1 |
+| TITAN | 47% | 39–54 | v1 |
+| ASIANPAINT | 47% | 32–62 | v1 |
+| ULTRACEMCO | 53% | 39–67 | v1 |
+| TATASTEEL | 47% | 32–62 | v1 |
+| JSWSTEEL | 45% | 39–50 | v1 |
+| HCLTECH | 55% | 40–70 | v1 |
+| WIPRO | 47% | 36–57 | v1 |
+| TECHM | 55% | 41–69 | v1 |
+| NESTLEIND | 47% | 43–51 | v1 |
+| DRREDDY | 53% | 41–64 | v1 |
+| CIPLA | 55% | 40–70 | v1 |
+| ONGC | 47% | 33–61 | v1 |
+| COALINDIA | 45% | 31–59 | v1 |
+| BAJAJFINSV | 45% | 31–59 | v1 |
+| ADANIPORTS | 47% | 39–54 | v1 |
+| GRASIM | 47% | 40–53 | v1 |
+| HINDALCO | 47% | 35–58 | v1 |
+| EICHERMOT | 50% | 42–57 | v1 |
+| HEROMOTOCO | 45% | 32–57 | v1 |
+| TATACONSUM | 55% | 47–62 | v1 |
+| BPCL | 50% | 42–57 | v1 |
+| INDUSINDBK | 55% | 51–59 | v1 |
+
+Append-only ledger: forecasts.csv holds every version (0 revised). Live Brier: pending (first resolution 6 Jan 2027).
+
+Benchmark: NIFTY 50 price index (^NSEI). The stock side includes dividends and the index side does not, a gap of about 0.1 point over 4 weeks.
+
+BACKTEST (2 Jan 2024 – 6 Oct 2026, 1,480 forecasts, no-LLM baseline rule on price momentum): Brier 0.259 vs 0.250 coin flip. Backtests can flatter, see caveat.
+
+> Caveat: Backtests can flatter. The language model may already know what happened after some past dates, so treat these as an upper bound. Live forecasts resolve from 6 Jan 2027.
+
+## Paper portfolio (live since 9 Dec 2026): ₹9,99,548
+
+| BACKTEST | Ours | NIFTY 50 |
+|---|---|---|
+| CAGR | 1.9% | 2.7% |
+| Sharpe | -0.59 | -0.21 |
+| Max drawdown | -8.8% | n/a |
+| Worst month | -5.5% | n/a |
+
+Backtest period 1 Jan 2024 – 2 Nov 2026, paper trades with 0.1% costs. Backtests can flatter.
+
+_Education, not investment advice. Signal in the Noise is not a SEBI-registered adviser. All trades are paper trades. Forecasts are probabilities, not promises. Past performance does not guarantee future returns._
 
 <!-- OUTPUTS:END -->
 

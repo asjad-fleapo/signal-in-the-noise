@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 
@@ -14,8 +16,9 @@ from tests.fixtures.runs.desk import DeskFake, go_offline
 
 
 @pytest.fixture
-def desk(monkeypatch: pytest.MonkeyPatch) -> Iterator[DeskFake]:
+def desk(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterator[DeskFake]:
     go_offline(monkeypatch)
+    monkeypatch.setattr(run_full, "ENV_FILE", tmp_path / "missing.env")  # never the developer's real key file
     fake = DeskFake()
     set_provider(fake)
     yield fake
@@ -45,3 +48,20 @@ def test_main_exit_codes(desk: DeskFake) -> None:
     assert run_full.main(["--tickers", "NOPE"]) == 2
     desk.fail = {t: LLMUnavailable() for t in ("HDFCBANK", "TCS", "ITC")}
     assert run_full.main(["--tickers", "HDFCBANK,TCS,ITC"]) == 1
+
+
+def test_main_loads_the_env_file_without_overriding_the_shell(
+    desk: DeskFake, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    env_file = tmp_path / ".env"
+    env_file.write_text("RUN_FULL_TEST_FROM_FILE=file\nRUN_FULL_TEST_SHELL_WINS=file\n")
+    monkeypatch.setenv("RUN_FULL_TEST_FROM_FILE", "")  # recorded first, so teardown removes what the file sets
+    monkeypatch.delenv("RUN_FULL_TEST_FROM_FILE")
+    monkeypatch.setenv("RUN_FULL_TEST_SHELL_WINS", "shell")
+    assert run_full.main(["--tickers", "TCS", "--offline", "--env-file", str(env_file)]) == 0
+    assert os.environ["RUN_FULL_TEST_FROM_FILE"] == "file"
+    assert os.environ["RUN_FULL_TEST_SHELL_WINS"] == "shell"
+
+
+def test_main_runs_without_an_env_file(desk: DeskFake, tmp_path: Path) -> None:
+    assert run_full.main(["--tickers", "TCS", "--offline", "--env-file", str(tmp_path / "none.env")]) == 0
