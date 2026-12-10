@@ -4,18 +4,27 @@
  * - `confirm()` sends one POST /api/runs (a second click while it is in flight is ignored), then follows
  *   GET /api/runs/{id}/events: `stock_done` counts "n of 40", `cost` ticks the tiles, `done` calls `onFinished`.
  * - 409 `run_in_progress` starts nothing: a toast says so and `onBusy` lets the page find the running run.
+ * - 401/403 (only the owner may start a paid run, issue #70) and 429 (cooldown, daily ₹ cap) say why.
  * - A full run already going (`running`) is followed the same way; if the stream gives up, the run is polled.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSSE } from "@/hooks/useSSE";
 import { useLang } from "@/i18n";
 import { apiGet, apiPost, toApiError } from "@/lib/api";
+import { type RunRefusal, runRefusal } from "@/lib/runRefusal";
+import type { StringKey } from "@/i18n";
 import type { Cost, Run } from "@/types";
 
 /** How often to poll the run when its event stream gave up. */
 export const RUN_POLL_MS = 5_000;
 const BUSY_CODE = "run_in_progress";
 const STILL_GOING: readonly Run["status"][] = ["queued", "running"];
+const REFUSAL_TOAST: Readonly<Record<RunRefusal, StringKey>> = {
+  locked: "behind.toastLocked",
+  badKey: "behind.toastBadKey",
+  cooldown: "behind.toastCooldown",
+  cap: "behind.toastCap",
+};
 
 interface RunEventMap {
   stock_start: { ticker: string; index: number; total: number };
@@ -168,9 +177,13 @@ export function useRunAgain({ running, total, onFinished, onBusy }: Options): Ru
           setOwnId(run_id);
         },
         (e: unknown) => {
-          if (toApiError(e).code === BUSY_CODE) {
+          const { code } = toApiError(e);
+          const refusal = runRefusal(code);
+          if (code === BUSY_CODE) {
             setToast({ message: t("behind.toastBusy"), tone: "info" });
             onBusy();
+          } else if (refusal) {
+            setToast({ message: t(REFUSAL_TOAST[refusal]), tone: "info" });
           } else {
             setToast({ message: t("behind.toastFailed"), tone: "error" });
           }

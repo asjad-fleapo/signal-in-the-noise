@@ -257,6 +257,20 @@ describe("BehindScenes", { timeout: 20_000 }, () => {
     expect(runButton()).toBeEnabled();
   });
 
+  it.each([
+    [401, "run_token_required", S.toastLocked],
+    [403, "run_token_invalid", S.toastBadKey],
+    [429, "run_cooldown", S.toastCooldown],
+    [429, "daily_spend_cap", S.toastCap],
+  ])("a %i %s says why the run was refused (only the owner starts paid runs)", async (status, code, message) => {
+    renderPage({ ...ROUTES, "/api/runs": () => jsonResponse({ detail: "no", code }, status) });
+    await screen.findByTestId("run-7");
+    await userEvent.click(runButton());
+    await userEvent.click(screen.getByRole("button", { name: "Yes, run" }));
+    expect(await screen.findByText(message)).toBeInTheDocument();
+    expect(runButton()).toBeEnabled();
+  });
+
   it("with the API down: 'API not reachable', the button disabled and n/a instead of figures", async () => {
     const down = () => {
       throw new TypeError("Failed to fetch");

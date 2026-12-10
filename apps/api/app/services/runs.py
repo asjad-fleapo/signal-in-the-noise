@@ -1,5 +1,8 @@
 """Runs: start a full run, commit what it found, and read runs back (api-contract.md §3–5, pipeline.md §8).
 
+- `start_guarded(tickers, token)` is what `POST /api/runs` calls: it checks the spend guard first (the
+  owner's run token, then one run at a time, the cooldown between full runs and the daily ₹ cap; see
+  `app.services.spend_guard`), then calls `start_run`.
 - `start_run(tickers)` inserts a `queued` row and starts the run in the background. One run at a time:
   a second start while one is going is a 409 `run_in_progress`.
 - `execute` drives `app.agents.orchestrator.run_full`, then `commit_run` writes, in ONE transaction, the
@@ -44,6 +47,7 @@ from app.domain.models import (
 from app.forecast.calibrate import load_shrink
 from app.portfolio import sizing
 from app.services import portfolio as portfolio_service
+from app.services import spend_guard
 from app.services.research import calibration_note
 from app.store import ledger, research_repo
 from app.store.db import session
@@ -251,6 +255,26 @@ def commit_run(run_id: int, outcome: RunOutcome, rec: Recorder, *, rerun: bool, 
 
 
 # ---------- start and execute ----------
+
+
+def is_full(tickers: Sequence[str] | None) -> bool:
+    """A run of every stock: no list, or a list naming all of them."""
+    return tickers is None or len(set(tickers)) >= universe.UNIVERSE_SIZE
+
+
+async def start_guarded(tickers: Sequence[str] | None, token: str | None) -> int:
+    """Start a run only for the owner, one at a time, after the cooldown and under today's ₹ cap.
+
+    401/403 from the token check, 409 `run_in_progress`, 429 `run_cooldown` (full runs only) or 429
+    `daily_spend_cap`; nothing is written or spent before all of them pass.
+    """
+    spend_guard.check_run_token(token)
+    if _state.active is not None or _state.starting:
+        raise RunInProgressError()
+    if is_full(tickers):
+        await asyncio.to_thread(spend_guard.check_run_cooldown)
+    await asyncio.to_thread(spend_guard.check_daily_cap)
+    return await start_run(tickers)
 
 
 async def start_run(tickers: Sequence[str] | None = None, *, fetchers: packs.Fetchers | None = None) -> int:

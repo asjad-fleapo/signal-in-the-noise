@@ -7,6 +7,11 @@ is not a PDF is 415 `unsupported_file`. One shock runs at a time in this process
 `shock_in_progress`, with its `shock_id`), none starts during a full run (409 `run_in_progress`), and the
 same content again returns the earlier `shock_id` with "Already counted".
 
+Only the live path spends paid AI calls, so only it is limited (`app.services.spend_guard`): per client IP
+per hour, per IST day, and under the daily ₹ cap (429 `shock_rate_limited` / `daily_spend_cap`). The
+"Already counted" answer and recorded replays are free and never limited; a preset that hits a limit
+plays its recording instead (with the replay banner).
+
 Saved evidence is chosen here and only for presets; free-form input is always checked live.
 """
 
@@ -33,6 +38,7 @@ from app.feed.evidence import Gatherer
 from app.feed.ingest import MAX_CLAIMED_SOURCE_CHARS, RawItem
 from app.guardrails import injection_scanner as scanner
 from app.guardrails.trust_ladder import Claim, Evidence
+from app.services import spend_guard
 from app.shock import presets, replay, store
 from app.shock.models import ALREADY_COUNTED, ShockView, Submitted
 from app.shock.runner import run_shock
@@ -243,7 +249,22 @@ def _start_replay(preset: presets.Preset) -> Submitted:
     return Submitted(shock_id=shock_id)
 
 
-async def submit(form: ShockInput, now: datetime | None = None) -> tuple[Submitted, int]:
+def _guard_live(client_ip: str, preset: presets.Preset | None) -> Submitted | None:
+    """None when a live check may start (and counts it); a replay when a limited preset has a recording."""
+    try:
+        spend_guard.check_shock_live(client_ip)
+    except ApiError as limited:
+        if preset is None:
+            raise
+        try:
+            return _start_replay(preset)
+        except ApiError:
+            raise limited from None
+    spend_guard.record_shock_live(client_ip)
+    return None
+
+
+async def submit(form: ShockInput, now: datetime | None = None, *, client_ip: str = "unknown") -> tuple[Submitted, int]:
     """Accept one item and start its check. Returns the body and status (202 new, 200 already counted)."""
     global _active
     received_at = (now or universe.now_ist()).replace(microsecond=0)
@@ -261,6 +282,10 @@ async def submit(form: ShockInput, now: datetime | None = None) -> tuple[Submitt
                 raise ShockBusyError(_active)
             if store.full_run_active(conn):
                 raise ApiError(409, "run_in_progress", "A full re-run is writing forecasts. Try again when it ends.")
+        played = _guard_live(client_ip, preset)
+        if played is not None:
+            return played, 202
+        with session() as conn:
             opened = store.open_shock(conn, _first_item(raw), sha, received_at)
             row = store.get(conn, opened.shock_id)
         _active = opened.shock_id
@@ -336,8 +361,9 @@ def event_frames(shock_id: str) -> AsyncIterator[str]:
 
 
 def reset() -> None:
-    """Forget the running shock and replays (tests only; a real process never needs it)."""
+    """Forget the running shock, replays and per-IP limits (tests only; a real process never needs it)."""
     global _active
     with _lock:
         _active = None
     _replays.clear()
+    spend_guard.reset()

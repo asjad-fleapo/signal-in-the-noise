@@ -1,8 +1,10 @@
 /**
  * `useRun`: start a full run from Home and follow its progress (spec 02 §5.11, spec 20 Home row).
- * - `ask()` opens the confirmation (it states the cost); nothing is sent until `confirm()`.
- * - POST /api/runs → 202 `{run_id}`, then GET /api/runs/{id}/events (SSE) counts `stock_done` and the running ₹.
+ * - `ask()` opens the confirmation (it states the cost); nothing is sent until `confirm(key)`.
+ * - POST /api/runs with the owner's run key in `X-Run-Token` (issue #70: a run spends paid AI calls; the key
+ *   is never stored) → 202 `{run_id}`, then GET /api/runs/{id}/events (SSE) counts `stock_done` and the running ₹.
  * - 409 `run_in_progress` shows "A run is already going." and starts nothing; `onBusy` lets the page find it.
+ * - 401/403 (no or wrong key, runs locked) and 429 (cooldown, daily ₹ cap) start nothing and say why.
  * - A run already going when the page loads (`running`) is followed the same way.
  * - If the stream gives up, the run is polled every few seconds until it is no longer running.
  */
@@ -10,12 +12,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useSSE } from "@/hooks/useSSE";
 import { useLang } from "@/i18n";
 import { apiGet, apiPost, toApiError } from "@/lib/api";
+import { RUN_TOKEN_HEADER, type RunRefusal, runRefusal } from "@/lib/runRefusal";
+import type { StringKey } from "@/i18n";
 import type { Cost, Run } from "@/types";
 
 /** How often to poll the run when its event stream gave up. */
 export const RUN_POLL_MS = 5_000;
 const BUSY_CODE = "run_in_progress";
 const STILL_GOING: readonly Run["status"][] = ["queued", "running"];
+const REFUSAL_TOAST: Readonly<Record<RunRefusal, StringKey>> = {
+  locked: "home.toastLocked",
+  badKey: "home.toastBadKey",
+  cooldown: "home.toastCooldown",
+  cap: "home.toastCap",
+};
 
 export interface ActiveRun {
   /** Null while the POST has not answered yet. */
@@ -57,7 +67,8 @@ export interface RunControl {
   pending: string[] | null | undefined;
   ask: (tickers?: string[]) => void;
   cancel: () => void;
-  confirm: () => void;
+  /** Send the run with the owner's run key. */
+  confirm: (key: string) => void;
   toast: RunToast | null;
   dismissToast: () => void;
 }
@@ -158,19 +169,24 @@ export function useRun({ running, total, onFinished, onBusy }: Options): RunCont
     setToast(null);
   }, []);
 
-  const confirm = () => {
+  const confirm = (key: string) => {
     const tickers = pending;
     setPending(undefined);
     setOwn({ id: null, done: 0, total: tickers?.length ?? total, inr: null });
-    apiPost<{ run_id: number }>("/api/runs", tickers ? { tickers } : {}).then(
+    const headers = { [RUN_TOKEN_HEADER]: key };
+    apiPost<{ run_id: number }>("/api/runs", tickers ? { tickers } : {}, { headers }).then(
       ({ run_id }) => {
         setOwn((o) => o && { ...o, id: run_id });
       },
       (e: unknown) => {
         setOwn(null);
-        if (toApiError(e).code === BUSY_CODE) {
+        const { code } = toApiError(e);
+        const refusal = runRefusal(code);
+        if (code === BUSY_CODE) {
           setToast({ message: t("home.toastBusy"), tone: "info" });
           onBusy();
+        } else if (refusal) {
+          setToast({ message: t(REFUSAL_TOAST[refusal]), tone: refusal === "badKey" ? "error" : "info" });
         } else {
           setToast({ message: t("home.toastFailed"), tone: "error" });
         }

@@ -1,25 +1,35 @@
-"""Routes for runs (api-contract.md §3–5): start, 409 while running, reads, SSE framing and replay."""
+"""Routes for runs (api-contract.md §3–5): start (owner token, cooldown, ₹ cap), 409 while running, reads, SSE."""
 
 from __future__ import annotations
 
 import json
+import secrets
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
+from datetime import timedelta
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 
+from app.data import universe
 from app.llm.providers import set_provider
 from app.services import runs as service
+from app.store.db import session
 from tests.fixtures.runs.desk import DeskFake, go_offline
 
 EVENTS = {"stock_start", "stage", "turn", "stock_done", "cost", "done", "error"}
 
 
+TOKEN = secrets.token_hex(12)  # a fresh owner key per test session, never a literal
+
+
 @pytest.fixture(autouse=True)
-def offline(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+def offline(monkeypatch: pytest.MonkeyPatch, set_env: Callable[..., None], client: TestClient) -> Iterator[None]:
+    """No network, a fake desk, and the owner's run token on every request (tests below remove it)."""
     go_offline(monkeypatch)
+    set_env(RUN_TRIGGER_TOKEN=TOKEN, RUN_COOLDOWN_MIN="30", DAILY_SPEND_CAP_INR="150")
+    client.headers["X-Run-Token"] = TOKEN
     fake = DeskFake()
     set_provider(fake)
     yield
@@ -130,3 +140,114 @@ def test_post_without_a_body_runs_every_stock(client: TestClient, monkeypatch: p
     monkeypatch.setattr(service, "start_run", fake_start)
     assert client.post("/api/runs").json() == {"run_id": 3}
     assert seen == [0]
+
+
+# ---------- the spend guard (issue #70) ----------
+
+
+def _past_run(minutes_ago: float, *, total: int = universe.UNIVERSE_SIZE, inr: float = 0.0) -> None:
+    started = universe.now_ist() - timedelta(minutes=minutes_ago)
+    with session() as conn:
+        cur = conn.execute(
+            "INSERT INTO runs (kind, status, started_at, stocks_total, model_json, data_sources_json, cost_json)"
+            " VALUES ('full', 'done', ?, ?, '{}', '[]', '{}')",
+            (started.isoformat(timespec="seconds"), total),
+        )
+        conn.execute("INSERT INTO llm_calls (run_id, agent, inr) VALUES (?, 'judge', ?)", (cur.lastrowid, inr))
+
+
+def _no_start(monkeypatch: pytest.MonkeyPatch) -> list[object]:
+    started: list[object] = []
+
+    async def fake_start(tickers: list[str] | None = None) -> int:
+        started.append(tickers)
+        return 99
+
+    monkeypatch.setattr(service, "start_run", fake_start)
+    return started
+
+
+def test_no_token_is_401_and_starts_nothing(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    started = _no_start(monkeypatch)
+    del client.headers["X-Run-Token"]
+    response = client.post("/api/runs", json={})
+    assert response.status_code == 401
+    assert response.json()["code"] == "run_token_required"
+    assert started == []
+
+
+@pytest.mark.parametrize("bad", ["wrong", TOKEN[:-1], TOKEN + "x", TOKEN.upper(), " " + TOKEN])
+def test_wrong_token_is_403(client: TestClient, monkeypatch: pytest.MonkeyPatch, bad: str) -> None:
+    started = _no_start(monkeypatch)
+    client.headers["X-Run-Token"] = bad
+    response = client.post("/api/runs", json={"tickers": ["ITC"]})
+    assert response.status_code == 403
+    assert response.json()["code"] == "run_token_invalid"
+    assert started == []
+
+
+def test_server_without_a_token_is_locked(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, set_env: Callable[..., None]
+) -> None:
+    started = _no_start(monkeypatch)
+    set_env(RUN_TRIGGER_TOKEN=None)
+    response = client.post("/api/runs", json={})
+    assert response.status_code == 403
+    assert response.json()["code"] == "runs_locked"
+    assert started == []
+
+
+def test_overlong_token_is_422(client: TestClient) -> None:
+    client.headers["X-Run-Token"] = "a" * 300
+    assert client.post("/api/runs", json={}).status_code == 422
+
+
+def test_full_run_within_cooldown_is_429(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    started = _no_start(monkeypatch)
+    _past_run(minutes_ago=10)
+    response = client.post("/api/runs", json={})
+    assert response.status_code == 429
+    assert response.json()["code"] == "run_cooldown"
+    assert 1 <= int(response.headers["Retry-After"]) <= 20 * 60
+    assert started == []
+    every = client.post("/api/runs", json={"tickers": list(universe.TICKERS)})  # all 40 by name is a full run
+    assert every.json()["code"] == "run_cooldown"
+    retry = client.post("/api/runs", json={"tickers": ["ITC"]})  # a small re-run is not held by the cooldown
+    assert retry.status_code == 202
+    assert started == [["ITC"]]
+
+
+def test_cooldown_ends_and_ignores_small_reruns(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    started = _no_start(monkeypatch)
+    _past_run(minutes_ago=31)
+    _past_run(minutes_ago=1, total=2)  # a re-run of two stocks does not restart the clock
+    assert client.post("/api/runs", json={}).status_code == 202
+    assert started == [None]
+
+
+def test_cooldown_zero_switches_it_off(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, set_env: Callable[..., None]
+) -> None:
+    started = _no_start(monkeypatch)
+    set_env(RUN_COOLDOWN_MIN="0")
+    _past_run(minutes_ago=1)
+    assert client.post("/api/runs", json={}).status_code == 202
+    assert started == [None]
+
+
+def test_daily_cap_is_429_for_any_run(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    started = _no_start(monkeypatch)
+    _past_run(minutes_ago=120, inr=90.0)
+    _past_run(minutes_ago=60, inr=60.0)  # ₹150 today: the cap
+    for body in ({}, {"tickers": ["ITC"]}):
+        response = client.post("/api/runs", json=body)
+        assert response.status_code == 429
+        assert response.json()["code"] == "daily_spend_cap"
+        assert int(response.headers["Retry-After"]) >= 1
+    assert started == []
+
+
+def test_busy_wins_over_cooldown(client: TestClient) -> None:
+    _past_run(minutes_ago=1)
+    service._state.active = 12
+    assert client.post("/api/runs", json={}).json()["code"] == "run_in_progress"

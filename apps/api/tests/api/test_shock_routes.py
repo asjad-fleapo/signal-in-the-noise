@@ -1,13 +1,15 @@
-"""app/api/shock.py: multipart POST, limits, 409 bodies, dedupe, the SSE stream and the result."""
+"""app/api/shock.py: multipart POST, limits, 409 bodies, dedupe, live-check rate limits, SSE and the result."""
 
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
+from app.data import universe
 from app.services import shock as service
 from app.shock.models import ALREADY_COUNTED
 from app.store.db import session
@@ -120,3 +122,61 @@ def test_no_route_serves_the_quarantine_folder(client: TestClient, env: ShockEnv
 def test_json_responses_carry_the_disclaimer(client: TestClient) -> None:
     res = client.get("/api/shock/shk_0404")
     assert res.headers["x-disclaimer"] == "education-not-advice; paper-trades-only"
+
+
+# ---------- live-check rate limits (issue #70) ----------
+
+
+def _from(ip: str) -> dict[str, str]:
+    return {"X-Forwarded-For": f"203.0.113.9, {ip}"}  # the last hop is the one our proxy added
+
+
+def test_live_checks_are_limited_per_ip_but_repeats_are_free(client: TestClient, set_env: Callable[..., None]) -> None:
+    set_env(SHOCK_LIVE_PER_IP_PER_HOUR="1")
+    first = client.post("/api/shock", data={"text": "TCS wins a deal."}, headers=_from("198.51.100.1"))
+    assert first.status_code == 202
+    _events(client, first.json()["shock_id"])
+    again = client.post("/api/shock", data={"text": "Infosys wins a deal."}, headers=_from("198.51.100.1"))
+    assert again.status_code == 429
+    assert again.json()["code"] == "shock_rate_limited"
+    assert 1 <= int(again.headers["Retry-After"]) <= 3600
+    repeat = client.post("/api/shock", data={"text": "TCS wins a deal."}, headers=_from("198.51.100.1"))
+    assert repeat.status_code == 200  # "already counted" spends nothing, so it is never limited
+    assert repeat.json()["shock_id"] == first.json()["shock_id"]
+    other = client.post("/api/shock", data={"text": "Infosys wins a deal."}, headers=_from("198.51.100.2"))
+    assert other.status_code == 202
+
+
+def test_live_checks_are_limited_per_day(client: TestClient, set_env: Callable[..., None]) -> None:
+    set_env(SHOCK_LIVE_PER_DAY="1")
+    first = client.post("/api/shock", data={"text": "TCS wins a deal."}, headers=_from("198.51.100.1"))
+    _events(client, first.json()["shock_id"])
+    res = client.post("/api/shock", data={"text": "Infosys wins a deal."}, headers=_from("198.51.100.2"))
+    assert res.status_code == 429
+    assert res.json()["code"] == "shock_rate_limited"
+    with session() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM shocks").fetchone()[0] == 1
+
+
+def test_a_limited_preset_plays_its_recording(client: TestClient, set_env: Callable[..., None]) -> None:
+    set_env(SHOCK_LIVE_PER_IP_PER_HOUR="1")
+    first = client.post("/api/shock", data={"text": "TCS wins a deal."}, headers=_from("198.51.100.1"))
+    _events(client, first.json()["shock_id"])
+    res = client.post("/api/shock", data={"preset": "rate_hike"}, headers=_from("198.51.100.1"))
+    assert res.status_code == 202
+    assert res.json()["shock_id"].startswith("shk_replay_")
+    with session() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM shocks").fetchone()[0] == 1  # the replay wrote nothing
+
+
+def test_daily_spend_cap_stops_live_checks(client: TestClient, set_env: Callable[..., None]) -> None:
+    set_env(DAILY_SPEND_CAP_INR="10")
+    with session() as conn:
+        cur = conn.execute(
+            "INSERT INTO runs (kind, status, started_at) VALUES ('shock', 'done', ?)",
+            (universe.now_ist().isoformat(timespec="seconds"),),
+        )
+        conn.execute("INSERT INTO llm_calls (run_id, agent, inr) VALUES (?, 'judge', 12.5)", (cur.lastrowid,))
+    res = client.post("/api/shock", data={"text": "TCS wins a deal."})
+    assert res.status_code == 429
+    assert res.json()["code"] == "daily_spend_cap"

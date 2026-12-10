@@ -55,3 +55,33 @@ Daily closes for one ticker (scaffold route). `ticker` is a yfinance symbol such
 | --- | --- | --- |
 | 404 | `no_price_data` | yfinance returned no rows |
 | 502 | `price_fetch_failed` | yfinance raised (network or parse error) |
+
+## Paid endpoints: the spend guard
+
+Two routes can start paid model calls on a Mesh key with a small spend cap, so both are guarded (`apps/api/app/services/spend_guard.py`, issue #70). Every ₹ figure is measured from `llm_calls`, never estimated. Refusals use the normal error shape; 429s also carry `Retry-After` (seconds).
+
+### `POST /api/runs` (owner only)
+
+Starts a research run: body `{}` for all 40 stocks, or `{"tickers": [...]}` to re-run some. 202 `{"run_id": n}`; follow it at `GET /api/runs/{id}/events`. Checks, in order:
+
+| Status | `code` | When |
+| --- | --- | --- |
+| 403 | `runs_locked` | The server has no `RUN_TRIGGER_TOKEN` set: nobody can start a run (fail closed) |
+| 401 | `run_token_required` | No `X-Run-Token` header |
+| 403 | `run_token_invalid` | `X-Run-Token` does not match `RUN_TRIGGER_TOKEN` (compared in constant time) |
+| 409 | `run_in_progress` | A run is already going |
+| 429 | `run_cooldown` | A full (40-stock) run started less than `RUN_COOLDOWN_MIN` minutes ago. Small re-runs are not held |
+| 429 | `daily_spend_cap` | Today's (IST) model spend, runs and Market Shock together, has reached `DAILY_SPEND_CAP_INR` |
+
+The web app sends the key only from Home in admin mode (`/?admin=1`): the confirm dialog asks for it and never stores it. Everyone else sees the latest run.
+
+### `POST /api/shock` (rate-limited live path)
+
+Free and never limited: the same content again (200 "Already counted") and recorded replays. Only a live check, which calls the model, is limited:
+
+| Status | `code` | When |
+| --- | --- | --- |
+| 429 | `shock_rate_limited` | This client IP ran `SHOCK_LIVE_PER_IP_PER_HOUR` live checks in the last hour, or `SHOCK_LIVE_PER_DAY` live checks ran today |
+| 429 | `daily_spend_cap` | Today's model spend has reached `DAILY_SPEND_CAP_INR` |
+
+A sample (preset) that hits a limit plays its recording instead, with the replay banner, so the demo keeps working. The client IP is the last `X-Forwarded-For` hop (added by Render's proxy, so a client cannot forge it), else the socket peer.

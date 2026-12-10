@@ -33,6 +33,12 @@ const posts = (fetchMock: { mock: { calls: unknown[][] } }): RequestInit[] =>
 const calls = (fetchMock: { mock: { calls: unknown[][] } }, path: string) =>
   fetchMock.mock.calls.filter(([u]) => typeof u === "string" && u.endsWith(path)).length;
 const where = () => screen.getByTestId("where").textContent;
+const KEY = "owner-key-123";
+/** Type the owner's run key into the open dialog and start the run. */
+const startWithKey = async (key = KEY) => {
+  await userEvent.type(screen.getByLabelText(S.runKey), key);
+  await userEvent.click(screen.getByRole("button", { name: S.confirmStart }));
+};
 
 beforeEach(() => {
   FakeEventSource.all = [];
@@ -283,12 +289,63 @@ describe("Last run and Run again", () => {
       routes: homeRoutes({ "/api/runs": () => jsonResponse({ detail: "busy", code: "run_in_progress" }, 409) }),
     });
     await userEvent.click(await screen.findByRole("button", { name: S.runAgain }));
-    await userEvent.click(screen.getByRole("button", { name: S.confirmStart }));
+    await startWithKey();
     expect(await screen.findByText(S.toastBusy)).toBeInTheDocument();
     expect(posts(fetchMock)).toHaveLength(1);
     expect(FakeEventSource.all).toHaveLength(0);
     expect(screen.getByRole("button", { name: S.runAgain })).toBeEnabled();
     expect(calls(fetchMock, RUNS_PATH)).toBeGreaterThan(1);
+  });
+
+  it("asks for the owner's key: Start stays off until one is typed, and the key is never stored", async () => {
+    const { fetchMock } = renderHome({
+      path: "/?admin=1",
+      routes: homeRoutes({ "/api/runs": () => jsonResponse({ run_id: 8 }, 202) }),
+    });
+    await userEvent.click(await screen.findByRole("button", { name: S.runAgain }));
+    const dialog = screen.getByRole("dialog", { name: S.confirmTitle });
+    expect(dialog).toHaveTextContent(S.confirmOwner);
+    const field = within(dialog).getByLabelText(S.runKey);
+    expect(field).toHaveAttribute("type", "password");
+    expect(field).toHaveAccessibleDescription(S.confirmOwner);
+    const start = within(dialog).getByRole("button", { name: S.confirmStart });
+    expect(start).toBeDisabled();
+    await userEvent.type(field, "   ");
+    expect(start).toBeDisabled();
+    await userEvent.clear(field);
+    await userEvent.type(field, ` ${KEY} {Enter}`); // Enter submits; spaces around the key are dropped
+    expect(posts(fetchMock)).toHaveLength(1);
+    expect(new Headers(posts(fetchMock)[0].headers).get("X-Run-Token")).toBe(KEY);
+    for (const store of [sessionStorage, localStorage]) {
+      const values = Array.from({ length: store.length }, (_, i) => store.getItem(store.key(i) ?? "") ?? "");
+      expect(values.join("\n")).not.toContain(KEY);
+    }
+  });
+
+  it("offers the latest run instead to anyone without the key", async () => {
+    const { fetchMock } = renderHome({ path: "/?admin=1" });
+    await userEvent.click(await screen.findByRole("button", { name: S.runAgain }));
+    await userEvent.click(within(screen.getByRole("dialog")).getByRole("link", { name: S.seeLatest }));
+    expect(where()).toBe("/behind");
+    expect(posts(fetchMock)).toHaveLength(0);
+  });
+
+  it.each([
+    [401, "run_token_required", S.toastLocked],
+    [403, "runs_locked", S.toastLocked],
+    [403, "run_token_invalid", S.toastBadKey],
+    [429, "run_cooldown", S.toastCooldown],
+    [429, "daily_spend_cap", S.toastCap],
+  ])("a %i %s says why and starts nothing", async (status, code, message) => {
+    renderHome({
+      path: "/?admin=1",
+      routes: homeRoutes({ "/api/runs": () => jsonResponse({ detail: "no", code }, status) }),
+    });
+    await userEvent.click(await screen.findByRole("button", { name: S.runAgain }));
+    await startWithKey();
+    expect(await screen.findByText(message)).toBeInTheDocument();
+    expect(FakeEventSource.all).toHaveLength(0);
+    expect(screen.getByRole("button", { name: S.runAgain })).toBeEnabled();
   });
 
   it("says when a run could not start", async () => {
@@ -297,7 +354,7 @@ describe("Last run and Run again", () => {
       routes: homeRoutes({ "/api/runs": () => jsonResponse({ detail: "down", code: "llm_unavailable" }, 503) }),
     });
     await userEvent.click(await screen.findByRole("button", { name: S.runAgain }));
-    await userEvent.click(screen.getByRole("button", { name: S.confirmStart }));
+    await startWithKey();
     expect(await screen.findByText(S.toastFailed)).toBeInTheDocument();
   });
 
@@ -307,7 +364,7 @@ describe("Last run and Run again", () => {
       routes: homeRoutes({ "/api/runs": () => jsonResponse({ run_id: 8 }, 202) }),
     });
     await userEvent.click(await screen.findByRole("button", { name: S.runAgain }));
-    await userEvent.click(screen.getByRole("button", { name: S.confirmStart }));
+    await startWithKey();
     await waitFor(() => {
       expect(FakeEventSource.all).toHaveLength(1);
     });
@@ -338,7 +395,7 @@ describe("Last run and Run again", () => {
   it("says when a run stopped early", async () => {
     renderHome({ path: "/?admin=1", routes: homeRoutes({ "/api/runs": () => jsonResponse({ run_id: 8 }, 202) }) });
     await userEvent.click(await screen.findByRole("button", { name: S.runAgain }));
-    await userEvent.click(screen.getByRole("button", { name: S.confirmStart }));
+    await startWithKey();
     await waitFor(() => {
       expect(FakeEventSource.all).toHaveLength(1);
     });
@@ -408,8 +465,9 @@ describe("Home states (spec 20)", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(S.greeting);
   });
 
-  it("no run yet: offers to start one, then shows the team reading n of 40", async () => {
+  it("no run yet: offers the owner a start, then shows the team reading n of 40", async () => {
     const { fetchMock } = renderHome({
+      path: "/?admin=1",
       routes: homeRoutes({
         [FORECASTS_PATH]: noRun,
         [LATEST_RUN_PATH]: noRun,
@@ -421,7 +479,7 @@ describe("Home states (spec 20)", () => {
     expect(screen.getByText(S.runNone)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: S.startRun }));
     expect(screen.getByRole("dialog")).toHaveTextContent(S.confirmBodyFirst);
-    await userEvent.click(screen.getByRole("button", { name: S.confirmStart }));
+    await startWithKey();
     expect(await screen.findByRole("heading", { name: "Run #1 · 0 of 40 stocks" })).toBeInTheDocument();
     await waitFor(() => {
       expect(FakeEventSource.all).toHaveLength(1);
@@ -433,6 +491,15 @@ describe("Home states (spec 20)", () => {
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
     const init = posts(fetchMock)[0];
     expect(init.body).toBe("{}");
+    expect(new Headers(init.headers).get("X-Run-Token")).toBe(KEY);
+  });
+
+  it("no run yet for a public visitor: no start button, and honest copy about who starts runs", async () => {
+    const { fetchMock } = renderHome({ routes: homeRoutes({ [FORECASTS_PATH]: noRun }) });
+    expect(await screen.findByText(S.emptyTitle)).toBeInTheDocument();
+    expect(screen.getByText(S.emptyBody)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: S.startRun })).toBeNull();
+    expect(posts(fetchMock)).toHaveLength(0);
   });
 
   it("no run yet while offline: no start button", async () => {
@@ -450,6 +517,7 @@ describe("Home states (spec 20)", () => {
     const run = { ...RUN, id: 8, status: "partial" as const, stocks_done: 38 };
     const list = forty().map((f, i) => ({ ...f, run_id: i < 2 ? 7 : 8 }));
     const { fetchMock } = renderHome({
+      path: "/?admin=1",
       routes: homeRoutes({
         [FORECASTS_PATH]: () => jsonResponse({ run, forecasts: list }),
         [LATEST_RUN_PATH]: () => jsonResponse(run),
@@ -464,7 +532,7 @@ describe("Home states (spec 20)", () => {
     expect(screen.getByRole("heading", { name: "Run #8 partly done · 09:36 IST" })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: S.retry }));
     expect(screen.getByRole("dialog")).toHaveTextContent(fill(S.confirmRetry, { names: "HDFCBANK, T02" }));
-    await userEvent.click(screen.getByRole("button", { name: S.confirmStart }));
+    await startWithKey();
     const init = posts(fetchMock)[0];
     expect(JSON.parse(init.body as string)).toEqual({ tickers: ["HDFCBANK", "T02"] });
   });

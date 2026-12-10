@@ -32,6 +32,10 @@ DEFAULT_CHEAP_MODELS = {  # cheap tier: every other agent
     "openai": "gpt-4o-mini",
 }
 DEFAULT_RUN_BUDGET_INR = 100.0  # hard stop for one full run (pipeline.md §7); sized for the small Mesh budget
+DEFAULT_RUN_COOLDOWN_MIN = 30.0  # minutes between two full (40-stock) runs
+DEFAULT_DAILY_SPEND_CAP_INR = 150.0  # all LLM spend in one IST day, runs and Market Shock together
+DEFAULT_SHOCK_LIVE_PER_IP_PER_HOUR = 5  # live (paid) Market Shock checks per client IP per hour
+DEFAULT_SHOCK_LIVE_PER_DAY = 20  # live (paid) Market Shock checks per IST day, all clients
 DEFAULT_USD_INR = 84.92  # USD -> INR for cost accounting when USD_INR is unset (pipeline.md §7)
 TRUE_VALUES = {"1", "true", "yes", "on"}
 
@@ -52,6 +56,26 @@ class LLMConfig:
         return f"{self.provider.upper()}_API_KEY"
 
 
+@dataclass(frozen=True, repr=False)
+class SpendGuardConfig:
+    """Who may start paid LLM work, and how often. The run token's value is kept out of `repr`."""
+
+    run_trigger_token: str = ""
+    run_cooldown_min: float = DEFAULT_RUN_COOLDOWN_MIN
+    daily_spend_cap_inr: float = DEFAULT_DAILY_SPEND_CAP_INR
+    shock_live_per_ip_per_hour: int = DEFAULT_SHOCK_LIVE_PER_IP_PER_HOUR
+    shock_live_per_day: int = DEFAULT_SHOCK_LIVE_PER_DAY
+
+    def __repr__(self) -> str:
+        token = "set" if self.run_trigger_token else "unset"
+        return (
+            f"SpendGuardConfig(run_trigger_token={token}, run_cooldown_min={self.run_cooldown_min},"
+            f" daily_spend_cap_inr={self.daily_spend_cap_inr},"
+            f" shock_live_per_ip_per_hour={self.shock_live_per_ip_per_hour},"
+            f" shock_live_per_day={self.shock_live_per_day})"
+        )
+
+
 @dataclass(frozen=True)
 class Settings:
     """Everything configurable, typed. Build with `Settings.from_env`; read with `get_settings()`."""
@@ -63,6 +87,7 @@ class Settings:
     usd_inr: float = DEFAULT_USD_INR
     shock_replay: bool = False
     official_mirror_hosts: list[str] = field(default_factory=list)
+    guard: SpendGuardConfig = field(default_factory=SpendGuardConfig)
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> Settings:
@@ -75,6 +100,7 @@ class Settings:
             usd_inr=parse_positive_float(env.get("USD_INR"), DEFAULT_USD_INR),
             shock_replay=(env.get("SHOCK_REPLAY") or "").strip().lower() in TRUE_VALUES,
             official_mirror_hosts=parse_csv(env.get("OFFICIAL_MIRROR_HOSTS")),
+            guard=spend_guard_from_env(env),
         )
 
 
@@ -95,6 +121,40 @@ def parse_positive_float(raw: str | None, default: float) -> float:
     except ValueError:
         return default
     return value if value > 0 else default
+
+
+def parse_non_negative_float(raw: str | None, default: float) -> float:
+    """A number >= 0 from the environment (0 switches a limit off); unset or malformed gives `default`."""
+    try:
+        value = float(raw) if raw else default
+    except ValueError:
+        return default
+    return value if value >= 0 else default
+
+
+def parse_positive_int(raw: str | None, default: int) -> int:
+    """A whole number >= 1 from the environment; unset, malformed or < 1 gives `default`."""
+    try:
+        value = int(raw) if raw else default
+    except ValueError:
+        return default
+    return value if value >= 1 else default
+
+
+def spend_guard_from_env(env: Mapping[str, str]) -> SpendGuardConfig:
+    """RUN_TRIGGER_TOKEN, RUN_COOLDOWN_MIN, DAILY_SPEND_CAP_INR, SHOCK_LIVE_PER_IP_PER_HOUR, SHOCK_LIVE_PER_DAY.
+
+    Unset or malformed values fall back to the safe defaults above. An unset token locks full runs.
+    """
+    return SpendGuardConfig(
+        run_trigger_token=(env.get("RUN_TRIGGER_TOKEN") or "").strip(),
+        run_cooldown_min=parse_non_negative_float(env.get("RUN_COOLDOWN_MIN"), DEFAULT_RUN_COOLDOWN_MIN),
+        daily_spend_cap_inr=parse_positive_float(env.get("DAILY_SPEND_CAP_INR"), DEFAULT_DAILY_SPEND_CAP_INR),
+        shock_live_per_ip_per_hour=parse_positive_int(
+            env.get("SHOCK_LIVE_PER_IP_PER_HOUR"), DEFAULT_SHOCK_LIVE_PER_IP_PER_HOUR
+        ),
+        shock_live_per_day=parse_positive_int(env.get("SHOCK_LIVE_PER_DAY"), DEFAULT_SHOCK_LIVE_PER_DAY),
+    )
 
 
 def llm_config_from_env(env: Mapping[str, str]) -> LLMConfig:

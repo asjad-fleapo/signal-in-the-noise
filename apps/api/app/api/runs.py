@@ -1,13 +1,18 @@
 """Runs: start a full run, follow it live, read it back (design/dost/api-contract.md §3–5).
 
-POST /api/runs → 202 {run_id} (409 `run_in_progress` while one is going; `tickers` re-runs only those),
+POST /api/runs → 202 {run_id} (409 `run_in_progress` while one is going; `tickers` re-runs only those).
+It spends paid AI calls, so it needs the owner's `X-Run-Token` (401 `run_token_required`, 403
+`run_token_invalid` or `runs_locked`) and respects a cooldown and a daily ₹ cap (429 `run_cooldown`,
+`daily_spend_cap`; see `app.services.spend_guard`).
 GET /api/runs/latest, GET /api/runs?limit=, GET /api/runs/{id} (with stages and log), and
 GET /api/runs/{id}/events (SSE). The work is in `app.services.runs`.
 """
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Query
+from typing import Annotated
+
+from fastapi import APIRouter, Header, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -51,10 +56,26 @@ class RunList(BaseModel):
     runs: list[Run]
 
 
-@router.post("", status_code=202, response_model=RunStarted, responses={409: {"description": "run_in_progress"}})
-async def start(body: RunIn | None = None) -> RunStarted:
-    """Start a run in the background; follow it at /api/runs/{run_id}/events."""
-    return RunStarted(run_id=await service.start_run(body.tickers if body else None))
+TOKEN_MAX = 256
+
+
+@router.post(
+    "",
+    status_code=202,
+    response_model=RunStarted,
+    responses={
+        401: {"description": "run_token_required"},
+        403: {"description": "run_token_invalid or runs_locked"},
+        409: {"description": "run_in_progress"},
+        429: {"description": "run_cooldown or daily_spend_cap (with Retry-After)"},
+    },
+)
+async def start(
+    body: RunIn | None = None,
+    x_run_token: Annotated[str | None, Header(max_length=TOKEN_MAX)] = None,
+) -> RunStarted:
+    """Start a run in the background (owner only); follow it at /api/runs/{run_id}/events."""
+    return RunStarted(run_id=await service.start_guarded(body.tickers if body else None, x_run_token))
 
 
 @router.get("/latest", response_model=Run, responses={404: {"description": "no_run_yet"}})
