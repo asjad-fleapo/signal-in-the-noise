@@ -28,6 +28,16 @@ from tests.fakes import FakeProvider
 
 
 @pytest.fixture(autouse=True)
+def no_real_model_keys(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Blank every model key, so a developer's real apps/api/.env (loaded by app.main) never reaches a test.
+
+    Tests that need a key set their own with monkeypatch after this runs.
+    """
+    for key_env in ("MESH_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
+        monkeypatch.setenv(key_env, "")
+
+
+@pytest.fixture(autouse=True)
 def temp_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     """Point DB_PATH at a fresh file, re-read settings, and create the schema."""
     path = tmp_path / "test.db"
